@@ -51,20 +51,6 @@
 		$$('.mave-dropdown[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
 	});
 
-	// Product gallery thumbnails
-	var main = $('.mave-main-image');
-	$$('.mave-thumb').forEach(function (t) {
-		t.addEventListener('click', function () {
-			if (main) main.src = t.getAttribute('data-full');
-			$$('.mave-thumb').forEach(function (o) {
-				var on = o === t;
-				o.classList.toggle('border-champagne', on);
-				o.classList.toggle('border-transparent', !on);
-				o.setAttribute('aria-pressed', on ? 'true' : 'false');
-			});
-		});
-	});
-
 	// − / + buttons around WooCommerce quantity inputs (product page and cart)
 	function addQtyButtons(root) {
 		$$('.quantity', root).forEach(function (q) {
@@ -94,49 +80,140 @@
 		window.jQuery(document.body).on('updated_wc_div', function () { addQtyButtons($('.mave-wc')); });
 	}
 
-	// Colours: buttons instead of a dropdown, and the chosen colour's photo in the main image
-	$$('.mave-buy table.variations select').forEach(function (select) {
-		var group = document.createElement('div');
-		group.className = 'mave-swatches';
-		group.setAttribute('role', 'radiogroup');
-		var label = select.closest('tr') && select.closest('tr').querySelector('label');
-		if (label) group.setAttribute('aria-label', label.textContent.trim());
-		Array.prototype.forEach.call(select.options, function (o) {
-			if (!o.value) return;
-			var b = document.createElement('button');
-			b.type = 'button';
-			b.className = 'mave-swatch';
-			b.textContent = o.textContent;
-			b.dataset.value = o.value;
-			b.setAttribute('role', 'radio');
-			b.addEventListener('click', function () {
-				select.value = select.value === o.value ? '' : o.value;
-				if (window.jQuery) window.jQuery(select).trigger('change'); else select.dispatchEvent(new Event('change', { bubbles: true }));
-			});
-			group.appendChild(b);
-		});
-		function sync() {
-			$$('.mave-swatch', group).forEach(function (b) {
-				var on = b.dataset.value === select.value;
-				b.classList.toggle('is-selected', on);
-				b.setAttribute('aria-checked', on ? 'true' : 'false');
-			});
-		}
-		select.addEventListener('change', sync);
-		if (window.jQuery) window.jQuery(select).on('change', sync);
-		select.classList.add('mave-visually-hidden');
-		select.parentNode.insertBefore(group, select);
-		sync();
-	});
-	if (window.jQuery && main) {
-		var firstSrc = main.src;
-		window.jQuery('.mave-buy .variations_form')
-			.on('found_variation', function (e, v) {
-				if (v && v.image && v.image.src) {
-					main.src = v.image.full_src || v.image.src;
-					main.removeAttribute('srcset');
+	/* ---------- Product page: photo slider ---------- */
+	var gallery = $('.mave-gallery');
+	var slider = null;
+	if (gallery) {
+		var img = $('.mave-main-image', gallery), tag = $('.mave-colour-tag', gallery);
+		var prev = $('.mave-arrow-prev', gallery), next = $('.mave-arrow-next', gallery);
+		var dotsBox = $('.mave-dots', gallery), count = $('.mave-count', gallery);
+		var slides = JSON.parse(gallery.getAttribute('data-slides') || '[]');
+		var index = 0, colourName = '';
+		slider = {
+			show: function (i) {
+				if (!slides.length) return;
+				index = (i + slides.length) % slides.length;
+				var src = slides[index];
+				if (img.getAttribute('src') !== src) {
+					img.classList.add('is-loading');
+					var pre = new Image();
+					pre.onload = pre.onerror = function () { img.src = src; img.removeAttribute('srcset'); img.classList.remove('is-loading'); };
+					pre.src = src;
 				}
-			})
-			.on('reset_image', function () { main.src = firstSrc; });
+				// preload the neighbours so arrows feel instant
+				[index + 1, index - 1].forEach(function (k) { (new Image()).src = slides[(k + slides.length) % slides.length]; });
+				var many = slides.length > 1;
+				prev.hidden = next.hidden = !many;
+				dotsBox.innerHTML = '';
+				if (many) slides.forEach(function (_, k) {
+					var d = document.createElement('span');
+					if (k === index) d.className = 'is-active';
+					dotsBox.appendChild(d);
+				});
+				count.textContent = many ? 'صورة ' + (index + 1) + ' من ' + slides.length : '';
+				// the colour name sits on the colour's own photo
+				tag.hidden = !(colourName && index === 0);
+				tag.textContent = colourName;
+			},
+			setColour: function (src, name) {
+				colourName = name || '';
+				if (src) slides[0] = src;
+				this.show(0);
+			}
+		};
+		prev.addEventListener('click', function () { slider.show(index - 1); });
+		next.addEventListener('click', function () { slider.show(index + 1); });
+		gallery.tabIndex = 0;
+		gallery.addEventListener('keydown', function (e) {
+			// right-to-left page: the left arrow goes forward
+			if (e.key === 'ArrowLeft') { slider.show(index + 1); e.preventDefault(); }
+			if (e.key === 'ArrowRight') { slider.show(index - 1); e.preventDefault(); }
+		});
+		var startX = null, startY = 0;
+		gallery.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; startY = e.touches[0].clientY; }, { passive: true });
+		gallery.addEventListener('touchend', function (e) {
+			if (startX === null) return;
+			var dx = e.changedTouches[0].clientX - startX, dy = e.changedTouches[0].clientY - startY;
+			startX = null;
+			if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) slider.show(index + (dx > 0 ? 1 : -1)); // swipe right = next (RTL)
+		});
+		slider.show(0);
+	}
+
+	/* ---------- Product page: colours as photo tiles with their names ---------- */
+	var form = $('.mave-buy .variations_form');
+	if (form) {
+		var variations = [];
+		try { variations = JSON.parse(form.getAttribute('data-product_variations') || '[]') || []; } catch (e) {}
+		$$('table.variations select', form).forEach(function (select) {
+			var row = select.closest('tr');
+			var attrName = select.getAttribute('data-attribute_name') || select.name;
+			var title = row && row.querySelector('th label') ? row.querySelector('th label').textContent.trim() : 'اللون';
+			if (row && row.querySelector('th')) row.querySelector('th').classList.add('mave-visually-hidden');
+
+			var heading = document.createElement('p');
+			heading.className = 'mave-colour-label';
+			heading.innerHTML = '<span></span> <strong></strong>';
+			heading.firstChild.textContent = title + ':';
+			var chosen = heading.lastChild;
+
+			var group = document.createElement('div');
+			group.className = 'mave-swatches';
+			group.setAttribute('role', 'radiogroup');
+			group.setAttribute('aria-label', title);
+
+			Array.prototype.forEach.call(select.options, function (o) {
+				if (!o.value) return;
+				var v = variations.filter(function (x) { return x.attributes && x.attributes[attrName] === o.value; })[0];
+				var b = document.createElement('button');
+				b.type = 'button';
+				b.className = 'mave-swatch';
+				b.dataset.value = o.value;
+				b.setAttribute('role', 'radio');
+				b.setAttribute('aria-label', o.textContent + (v && !v.is_in_stock ? ' (نفد)' : ''));
+				if (v && v.image && (v.image.gallery_thumbnail_src || v.image.thumb_src)) {
+					var t = document.createElement('img');
+					t.src = v.image.gallery_thumbnail_src || v.image.thumb_src;
+					t.alt = '';
+					t.loading = 'lazy';
+					b.appendChild(t);
+				}
+				var n = document.createElement('span');
+				n.textContent = o.textContent;
+				b.appendChild(n);
+				if (v && !v.is_in_stock) b.classList.add('is-out');
+				b.addEventListener('click', function () {
+					if (select.value === o.value) return; // a colour stays chosen
+					select.value = o.value;
+					if (window.jQuery) window.jQuery(select).trigger('change'); else select.dispatchEvent(new Event('change', { bubbles: true }));
+				});
+				group.appendChild(b);
+			});
+
+			function sync() {
+				var current = select.options[select.selectedIndex];
+				chosen.textContent = select.value && current ? current.textContent : 'اختاري لون';
+				$$('.mave-swatch', group).forEach(function (b) {
+					var on = b.dataset.value === select.value;
+					b.classList.toggle('is-selected', on);
+					b.setAttribute('aria-checked', on ? 'true' : 'false');
+				});
+			}
+			select.addEventListener('change', sync);
+			if (window.jQuery) window.jQuery(select).on('change', sync);
+			select.classList.add('mave-visually-hidden');
+			select.parentNode.insertBefore(heading, select);
+			select.parentNode.insertBefore(group, select);
+			sync();
+		});
+		if (window.jQuery && slider) {
+			window.jQuery(form)
+				.on('found_variation', function (e, v) {
+					var sel = $('table.variations select', form);
+					var name = sel && sel.value ? sel.options[sel.selectedIndex].textContent : '';
+					slider.setColour(v && v.image && v.image.src, name);
+				})
+				.on('reset_image', function () { slider.setColour(null, ''); });
+		}
 	}
 })();

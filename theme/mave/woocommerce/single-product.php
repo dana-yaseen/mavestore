@@ -12,25 +12,38 @@ while ( have_posts() ) :
 	$product = wc_get_product( get_the_ID() );
 	$terms   = get_the_terms( $product->get_id(), 'product_cat' );
 	$cat     = ( $terms && ! is_wp_error( $terms ) ) ? $terms[0] : null;
-	$images  = array_filter( array_merge( array( $product->get_image_id() ), $product->get_gallery_image_ids() ) );
-	$main    = $images ? wp_get_attachment_image_url( reset( $images ), 'woocommerce_single' ) : wc_placeholder_img_src( 'woocommerce_single' );
+	// Photos for the slider: the product photo, then extra photos. For products with colours,
+	// each colour's own photo is shown when that colour is chosen (in mave.js), so it isn't repeated here.
+	$colour_imgs = array();
+	if ( $product->is_type( 'variable' ) ) {
+		foreach ( $product->get_children() as $vid ) {
+			$v = wc_get_product( $vid );
+			if ( $v && $v->get_image_id() ) {
+				$colour_imgs[] = (int) $v->get_image_id();
+			}
+		}
+	}
+	$extra  = array_values( array_diff( array_map( 'intval', $product->get_gallery_image_ids() ), $colour_imgs, array( (int) $product->get_image_id() ) ) );
+	$slides = array();
+	foreach ( array_filter( array_merge( array( $product->get_image_id() ), $extra ) ) as $id ) {
+		$slides[] = wp_get_attachment_image_url( $id, 'woocommerce_single' );
+	}
+	if ( ! $slides ) {
+		$slides[] = wc_placeholder_img_src( 'woocommerce_single' );
+	}
 	$details = trim( $product->get_description() );
 	?>
 	<div class="container-boutique py-6 md:py-9">
 		<?php do_action( 'woocommerce_before_single_product' ); ?>
 		<a class="inline-flex items-center gap-2 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground" href="<?php echo esc_url( $cat ? get_term_link( $cat ) : mave_shop_url() ); ?>"><?php echo mave_icon( 'arrow-left', 'size-3.5' ); ?> <?php echo esc_html( $cat ? $cat->name : 'المتجر' ); ?></a>
 		<div id="product-<?php the_ID(); ?>" <?php wc_product_class( 'mt-6 grid gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16', $product ); ?>>
-			<div class="grid min-w-0 gap-3 sm:grid-cols-[5rem_1fr]">
-				<div class="hide-scrollbar order-2 flex min-w-0 gap-3 overflow-x-auto sm:order-1 sm:max-h-[40rem] sm:flex-col sm:overflow-y-auto">
-					<?php if ( count( $images ) > 1 ) : foreach ( $images as $i => $id ) : ?>
-						<button type="button" class="mave-thumb w-20 shrink-0 border bg-card p-1 transition-colors sm:w-full <?php echo 0 === $i ? 'border-champagne' : 'border-transparent'; ?>" aria-label="<?php echo esc_attr( 'صورة ' . ( $i + 1 ) ); ?>" aria-pressed="<?php echo 0 === $i ? 'true' : 'false'; ?>" data-full="<?php echo esc_url( wp_get_attachment_image_url( $id, 'woocommerce_single' ) ); ?>">
-							<img src="<?php echo esc_url( wp_get_attachment_image_url( $id, 'woocommerce_gallery_thumbnail' ) ); ?>" alt="" class="aspect-square w-full object-cover">
-						</button>
-					<?php endforeach; endif; ?>
-				</div>
-				<div class="order-1 min-w-0 overflow-hidden bg-card sm:order-2 <?php echo count( $images ) > 1 ? '' : 'sm:col-span-2'; ?>">
-					<img src="<?php echo esc_url( $main ); ?>" alt="<?php echo esc_attr( $product->get_name() ); ?>" class="mave-main-image aspect-square w-full object-cover" fetchpriority="high">
-				</div>
+			<div class="mave-gallery relative min-w-0 self-start overflow-hidden bg-card" data-slides="<?php echo esc_attr( wp_json_encode( $slides ) ); ?>" aria-roledescription="معرض صور" aria-label="<?php echo esc_attr( 'صور ' . $product->get_name() ); ?>">
+				<img src="<?php echo esc_url( $slides[0] ); ?>" alt="<?php echo esc_attr( $product->get_name() ); ?>" class="mave-main-image aspect-square w-full object-cover" fetchpriority="high" draggable="false">
+				<span class="mave-colour-tag" hidden></span>
+				<button type="button" class="mave-arrow mave-arrow-prev" aria-label="الصورة السابقة" hidden><?php echo mave_icon( 'chevron-down', 'size-5', '1.5' ); ?></button>
+				<button type="button" class="mave-arrow mave-arrow-next" aria-label="الصورة التالية" hidden><?php echo mave_icon( 'chevron-down', 'size-5', '1.5' ); ?></button>
+				<div class="mave-dots" aria-hidden="true"></div>
+				<span class="mave-count" aria-live="polite"></span>
 			</div>
 			<div class="min-w-0 lg:py-5">
 				<div class="flex items-center justify-between gap-4">

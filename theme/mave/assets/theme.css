@@ -153,15 +153,61 @@
 .self-start { align-self: flex-start; }
 @media (min-width: 40rem) { .sm\:col-span-2 { grid-column: span 2 / span 2; } }
 
-/* ---------- Colour buttons on the product page ---------- */
-.mave-visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.mave-swatches { display: flex; flex-wrap: wrap; gap: .5rem; }
+/* ---------- Product page: colours ---------- */
+.mave-visually-hidden { position: absolute !important; inset: 0 auto auto 0 !important; width: 1px !important; min-width: 0 !important; height: 1px !important; padding: 0 !important; border: 0 !important; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.mave-buy table.variations, .mave-buy table.variations tbody, .mave-buy table.variations tr, .mave-buy table.variations td { display: block; width: 100%; padding: 0; }
+.mave-colour-label { margin: 0 0 .85rem; font-size: .78rem; color: var(--muted-foreground); }
+.mave-colour-label strong { color: var(--foreground); font-weight: 600; }
+.mave-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.25rem, 1fr)); gap: .9rem .6rem; margin-bottom: .5rem; }
 .mave-swatch {
-	min-height: 2.5rem; padding: 0 1rem; border: 1px solid var(--border); background: transparent;
-	font-size: .75rem; transition: border-color .2s, background .2s, color .2s; cursor: pointer;
+	display: flex; flex-direction: column; align-items: center; gap: .4rem; padding: 0; border: 0;
+	background: none; cursor: pointer; font: inherit; color: var(--muted-foreground);
 }
-.mave-swatch:hover { border-color: var(--champagne, #b08d63); }
-.mave-swatch.is-selected { border-color: var(--primary); background: var(--primary); color: var(--primary-foreground); }
-.mave-buy table.variations td.value { position: relative; }
-.mave-buy .reset_variations { display: inline-block; margin-top: .5rem; }
-@media (min-width: 40rem) { .sm\:max-h-\[40rem\] { max-height: 40rem; } .sm\:overflow-y-auto { overflow-y: auto; } }
+.mave-swatch img {
+	width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--card);
+	outline: 1px solid var(--border); outline-offset: 0; transition: outline-color .2s, outline-offset .2s;
+}
+.mave-swatch span { font-size: .7rem; line-height: 1.3; text-align: center; }
+.mave-swatch:hover img { outline-color: var(--champagne, #b08d63); }
+.mave-swatch.is-selected { color: var(--foreground); }
+.mave-swatch.is-selected img { outline: 1.5px solid var(--primary); outline-offset: 3px; }
+.mave-swatch.is-selected span { font-weight: 600; }
+.mave-swatch:focus-visible { outline: none; }
+.mave-swatch:focus-visible img { outline: 2px solid var(--champagne, #b08d63); outline-offset: 3px; }
+.mave-swatch.is-out img { opacity: .45; }
+.mave-swatch.is-out span { text-decoration: line-through; }
+/* a colour is always chosen, so WooCommerce's "clear" link isn't needed */
+.mave-buy .reset_variations { display: none !important; }
+.mave-buy .single_variation_wrap .woocommerce-variation-availability:empty,
+.mave-buy .single_variation_wrap .woocommerce-variation-description:empty { display: none; }
+
+/* ---------- Product page: photo slider ---------- */
+.mave-gallery { outline: none; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+.mave-gallery:focus-visible { box-shadow: 0 0 0 2px var(--champagne, #b08d63); }
+.mave-main-image { transition: opacity .25s ease; }
+.mave-main-image.is-loading { opacity: .35; }
+.mave-arrow {
+	position: absolute; top: 50%; translate: 0 -50%; display: flex; width: 2.6rem; height: 2.6rem;
+	align-items: center; justify-content: center; border-radius: 50%; border: 0;
+	background: color-mix(in oklab, var(--background) 88%, transparent); color: var(--foreground);
+	box-shadow: 0 2px 14px rgb(0 0 0 / .07); cursor: pointer; transition: opacity .25s, background .2s;
+}
+.mave-arrow[hidden] { display: none; }
+.mave-arrow:hover { background: var(--background); }
+.mave-arrow-prev { right: .85rem; }   /* page is right-to-left: previous on the right */
+.mave-arrow-next { left: .85rem; }
+.mave-arrow-prev svg { rotate: -90deg; }
+.mave-arrow-next svg { rotate: 90deg; }
+@media (hover: hover) {
+	.mave-arrow { opacity: 0; }
+	.mave-gallery:hover .mave-arrow, .mave-gallery:focus-within .mave-arrow { opacity: 1; }
+}
+.mave-dots { position: absolute; inset-inline: 0; bottom: .9rem; display: flex; justify-content: center; gap: .4rem; pointer-events: none; }
+.mave-dots span { width: .4rem; height: .4rem; border-radius: 50%; background: color-mix(in oklab, var(--foreground) 22%, transparent); transition: background .2s, width .2s; }
+.mave-dots span.is-active { width: 1.1rem; border-radius: 1rem; background: var(--foreground); }
+.mave-colour-tag {
+	position: absolute; top: .9rem; right: .9rem; padding: .35rem .7rem;
+	background: color-mix(in oklab, var(--background) 90%, transparent); font-size: .68rem; font-weight: 600; color: var(--foreground);
+}
+.mave-colour-tag[hidden] { display: none; }
+.mave-count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
