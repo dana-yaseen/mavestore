@@ -83,7 +83,7 @@ function mave_notify_new_order( $order ) {
 
 /* ---------- Settings page: WooCommerce ← إشعارات الطلبات ---------- */
 add_action( 'admin_menu', function () {
-	add_submenu_page( 'woocommerce', 'إشعارات الطلبات', 'إشعارات الطلبات', 'manage_woocommerce', 'mave-notify', 'mave_notify_page' );
+	add_submenu_page( 'woocommerce', 'إشعار واتساب', 'إشعار واتساب', 'manage_woocommerce', 'mave-notify', 'mave_notify_page' );
 }, 60 );
 
 add_action( 'admin_post_mave_notify_save', function () {
@@ -114,11 +114,12 @@ function mave_notify_page() {
 	$msg = isset( $_GET['msg'] ) ? sanitize_key( $_GET['msg'] ) : '';
 	?>
 	<div class="wrap">
-		<h1>إشعارات الطلبات على الواتساب</h1>
+		<h1>إشعار واتساب للطلبات (اختياري)</h1>
 		<?php if ( 'saved' === $msg ) : ?><div class="notice notice-success"><p>انحفظ.</p></div><?php endif; ?>
 		<?php if ( 'test-ok' === $msg ) : ?><div class="notice notice-success"><p>انبعتت رسالة تجربة، شوفي الواتساب.</p></div><?php endif; ?>
 		<?php if ( 'test-fail' === $msg ) : ?><div class="notice notice-error"><p>ما انبعتت: <?php echo esc_html( get_transient( 'mave_notify_error' ) ); ?></p></div><?php endif; ?>
-		<p>مع كل طلب جديد بتوصلك رسالة واتساب فيها اسم الزبونة ورقمها وعنوانها والمنتجات والمجموع.</p>
+		<p><strong>إشعارات الطلبات شغّالة لحالها</strong>: مع كل طلب بيوصلك إيميل، وإذا نزّلتي تطبيق <strong>WooCommerce</strong> عالجوال بيوصلك إشعار عالشاشة.</p>
+		<p>هاي الصفحة <strong>إضافة اختيارية</strong>: إذا بدك كمان رسالة واتساب فيها اسم الزبونة ورقمها وعنوانها والمنتجات والمجموع.</p>
 		<ol>
 			<li>من موقع <strong>callmebot.com</strong> (قسم WhatsApp) اتبعي الخطوات: بتبعتي رسالة من جوالك لرقمهم، وبيردّوا عليك بـ <strong>مفتاح (API key)</strong>.</li>
 			<li>اكتبي رقم جوالك والمفتاح هون، وعلّمي «تشغيل»، وكبسي «حفظ وإرسال تجربة».</li>
