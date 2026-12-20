@@ -115,6 +115,14 @@ update_option( 'woocommerce_specific_allowed_countries', array( 'PS', 'IL' ) );
 update_option( 'woocommerce_ship_to_countries', '' ); // = same as selling countries
 update_option( 'woocommerce_checkout_phone_field', 'required' );
 update_option( 'woocommerce_enable_coupons', 'no' ); // no coupons for now (turn on from WooCommerce settings if needed)
+// cash on delivery: title + one-line description, no extra "we'll contact you" sentence after ordering
+$cod = (array) get_option( 'woocommerce_cod_settings', array() );
+update_option( 'woocommerce_cod_settings', array_merge( $cod, array(
+	'enabled'      => 'yes',
+	'title'        => 'الدفع عند الاستلام',
+	'description'  => 'الدفع نقداً عند استلام الطلب.',
+	'instructions' => '',
+) ) );
 // classic order form (the theme sets its fields: name, mobile, area, city, address required; e-mail optional)
 update_option( 'woocommerce_ship_to_destination', 'billing_only' );
 wp_update_post( array( 'ID' => (int) get_option( 'woocommerce_checkout_page_id' ), 'post_content' => '<!-- wp:shortcode -->[woocommerce_checkout]<!-- /wp:shortcode -->' ) );
