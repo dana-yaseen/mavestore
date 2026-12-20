@@ -151,6 +151,9 @@ function mave_icon( $name, $class = 'size-4', $stroke = '2' ) {
 /* ---------- Product photos on the MAVE background (automatic) ---------- */
 require_once __DIR__ . '/inc/product-photo.php';
 
+/* ---------- Dashboard for the store owner ---------- */
+require_once __DIR__ . '/inc/admin.php';
+
 /* ---------- WooCommerce behaviour ---------- */
 
 // Cart count in the header updates after "quick add" without a reload

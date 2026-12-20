@@ -93,4 +93,50 @@
 		// the cart table is redrawn after updates
 		window.jQuery(document.body).on('updated_wc_div', function () { addQtyButtons($('.mave-wc')); });
 	}
+
+	// Colours: buttons instead of a dropdown, and the chosen colour's photo in the main image
+	$$('.mave-buy table.variations select').forEach(function (select) {
+		var group = document.createElement('div');
+		group.className = 'mave-swatches';
+		group.setAttribute('role', 'radiogroup');
+		var label = select.closest('tr') && select.closest('tr').querySelector('label');
+		if (label) group.setAttribute('aria-label', label.textContent.trim());
+		Array.prototype.forEach.call(select.options, function (o) {
+			if (!o.value) return;
+			var b = document.createElement('button');
+			b.type = 'button';
+			b.className = 'mave-swatch';
+			b.textContent = o.textContent;
+			b.dataset.value = o.value;
+			b.setAttribute('role', 'radio');
+			b.addEventListener('click', function () {
+				select.value = select.value === o.value ? '' : o.value;
+				if (window.jQuery) window.jQuery(select).trigger('change'); else select.dispatchEvent(new Event('change', { bubbles: true }));
+			});
+			group.appendChild(b);
+		});
+		function sync() {
+			$$('.mave-swatch', group).forEach(function (b) {
+				var on = b.dataset.value === select.value;
+				b.classList.toggle('is-selected', on);
+				b.setAttribute('aria-checked', on ? 'true' : 'false');
+			});
+		}
+		select.addEventListener('change', sync);
+		if (window.jQuery) window.jQuery(select).on('change', sync);
+		select.classList.add('mave-visually-hidden');
+		select.parentNode.insertBefore(group, select);
+		sync();
+	});
+	if (window.jQuery && main) {
+		var firstSrc = main.src;
+		window.jQuery('.mave-buy .variations_form')
+			.on('found_variation', function (e, v) {
+				if (v && v.image && v.image.src) {
+					main.src = v.image.full_src || v.image.src;
+					main.removeAttribute('srcset');
+				}
+			})
+			.on('reset_image', function () { main.src = firstSrc; });
+	}
 })();

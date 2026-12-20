@@ -119,7 +119,8 @@ function mave_photo_process( $file ) {
 			$close++;
 		}
 	}
-	if ( $close / count( $edge ) < 0.9 || min( $bg ) <= 200 ) {
+	// only plain white / light-grey backgrounds are replaced (a tinted one, e.g. pink, would leak into light parts of the product)
+	if ( $close / count( $edge ) < 0.9 || min( $bg ) <= 200 || max( $bg ) - min( $bg ) >= 15 ) {
 		return mave_photo_square_crop( $src, $file );
 	}
 

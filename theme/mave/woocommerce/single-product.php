@@ -20,19 +20,19 @@ while ( have_posts() ) :
 		<?php do_action( 'woocommerce_before_single_product' ); ?>
 		<a class="inline-flex items-center gap-2 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground" href="<?php echo esc_url( $cat ? get_term_link( $cat ) : mave_shop_url() ); ?>"><?php echo mave_icon( 'arrow-left', 'size-3.5' ); ?> <?php echo esc_html( $cat ? $cat->name : 'المتجر' ); ?></a>
 		<div id="product-<?php the_ID(); ?>" <?php wc_product_class( 'mt-6 grid gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16', $product ); ?>>
-			<div class="grid gap-3 sm:grid-cols-[5rem_1fr]">
-				<div class="order-2 flex gap-3 sm:order-1 sm:flex-col">
+			<div class="grid min-w-0 gap-3 sm:grid-cols-[5rem_1fr]">
+				<div class="hide-scrollbar order-2 flex min-w-0 gap-3 overflow-x-auto sm:order-1 sm:max-h-[40rem] sm:flex-col sm:overflow-y-auto">
 					<?php if ( count( $images ) > 1 ) : foreach ( $images as $i => $id ) : ?>
-						<button type="button" class="mave-thumb w-20 border bg-card p-1 transition-colors sm:w-full <?php echo 0 === $i ? 'border-champagne' : 'border-transparent'; ?>" aria-label="<?php echo esc_attr( 'صورة ' . ( $i + 1 ) ); ?>" aria-pressed="<?php echo 0 === $i ? 'true' : 'false'; ?>" data-full="<?php echo esc_url( wp_get_attachment_image_url( $id, 'woocommerce_single' ) ); ?>">
+						<button type="button" class="mave-thumb w-20 shrink-0 border bg-card p-1 transition-colors sm:w-full <?php echo 0 === $i ? 'border-champagne' : 'border-transparent'; ?>" aria-label="<?php echo esc_attr( 'صورة ' . ( $i + 1 ) ); ?>" aria-pressed="<?php echo 0 === $i ? 'true' : 'false'; ?>" data-full="<?php echo esc_url( wp_get_attachment_image_url( $id, 'woocommerce_single' ) ); ?>">
 							<img src="<?php echo esc_url( wp_get_attachment_image_url( $id, 'woocommerce_gallery_thumbnail' ) ); ?>" alt="" class="aspect-square w-full object-cover">
 						</button>
 					<?php endforeach; endif; ?>
 				</div>
-				<div class="order-1 overflow-hidden bg-card sm:order-2 <?php echo count( $images ) > 1 ? '' : 'sm:col-span-2'; ?>">
+				<div class="order-1 min-w-0 overflow-hidden bg-card sm:order-2 <?php echo count( $images ) > 1 ? '' : 'sm:col-span-2'; ?>">
 					<img src="<?php echo esc_url( $main ); ?>" alt="<?php echo esc_attr( $product->get_name() ); ?>" class="mave-main-image aspect-square w-full object-cover" fetchpriority="high">
 				</div>
 			</div>
-			<div class="lg:py-5">
+			<div class="min-w-0 lg:py-5">
 				<div class="flex items-center justify-between gap-4">
 					<p class="eyebrow text-champagne"><?php echo esc_html( $cat ? $cat->name : '' ); ?></p>
 					<span class="font-serif text-lg italic text-muted-foreground">MAVE</span>

@@ -1,0 +1,539 @@
+{
+ "note": "MAVE products, batch 1 (20-12-2026). Prices, stock, colours and descriptions are placeholders. Photos: the WhatsApp export, imported with setup/import-products.php.",
+ "products": [
+  {
+   "sku": "MV-001",
+   "slug": "ysl-powder-blush",
+   "name": "بلاشر باودر YSL",
+   "category": "beauty-makeup",
+   "price": 60,
+   "stock": 8,
+   "short": "وصف تجريبي: هون بتنكتب جملة قصيرة عن المنتج.",
+   "description": "وصف تجريبي. هون بتنكتب تفاصيل المنتج وطريقة الاستعمال، وإذا القطعة كوبي ماستر أو كوبي ون.",
+   "photo": "WhatsApp Image 2026-12-20 at 8.23.46 PM (1).jpeg",
+   "gallery": [
+    "WhatsApp Image 2026-12-20 at 8.23.46 PM.jpeg"
+   ]
+  },
+  {
+   "sku": "MV-002",
+   "slug": "ysl-make-me-blush",
+   "name": "بلاشر سائل YSL Make Me Blush",
+   "category": "beauty-makeup",
+   "price": 55,
+   "stock": 5,
+   "short": "وصف تجريبي: هون بتنكتب جملة قصيرة عن المنتج.",
+   "description": "وصف تجريبي. هون بتنكتب تفاصيل المنتج وطريقة الاستعمال، وإذا القطعة كوبي ماستر أو كوبي ون.",
+   "colours": [
+    {
+     "name": "موف",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.46 PM (2).jpeg"
+    },
+    {
+     "name": "وردي",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.46 PM (4).jpeg"
+    },
+    {
+     "name": "نيود وردي",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.47 PM (5).jpeg"
+    },
+    {
+     "name": "ليلكي",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.47 PM.jpeg"
+    }
+   ],
+   "gallery": [
+    "WhatsApp Image 2026-12-20 at 8.23.46 PM (3).jpeg"
+   ]
+  },
+  {
+   "sku": "MV-003",
+   "slug": "huda-cheek-lip-duo",
+   "name": "ثنائي الخد والشفاه Huda Beauty",
+   "category": "beauty-makeup",
+   "price": 70,
+   "stock": 5,
+   "short": "وصف تجريبي: هون بتنكتب جملة قصيرة عن المنتج.",
+   "description": "وصف تجريبي. هون بتنكتب تفاصيل المنتج وطريقة الاستعمال، وإذا القطعة كوبي ماستر أو كوبي ون.",
+   "colours": [
+    {
+     "name": "مرجاني",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.47 PM (4).jpeg"
+    },
+    {
+     "name": "وردي",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.51 PM (4).jpeg"
+    }
+   ],
+   "gallery": [
+    "WhatsApp Image 2026-12-20 at 8.23.50 PM (9).jpeg",
+    "WhatsApp Image 2026-12-20 at 8.23.47 PM (1).jpeg",
+    "WhatsApp Image 2026-12-20 at 8.23.47 PM (3).jpeg",
+    "WhatsApp Image 2026-12-20 at 8.23.50 PM (7).jpeg"
+   ]
+  },
+  {
+   "sku": "MV-004",
+   "slug": "huda-easy-bake-powder",
+   "name": "بودرة تثبيت Huda Beauty Easy Bake",
+   "category": "beauty-makeup",
+   "price": 65,
+   "stock": 5,
+   "short": "وصف تجريبي: هون بتنكتب جملة قصيرة عن المنتج.",
+   "description": "وصف تجريبي. هون بتنكتب تفاصيل المنتج وطريقة الاستعمال، وإذا القطعة كوبي ماستر أو كوبي ون.",
+   "colours": [
+    {
+     "name": "وردي",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.51 PM (3).jpeg"
+    },
+    {
+     "name": "أصفر",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.51 PM (1).jpeg"
+    },
+    {
+     "name": "أبيض شفاف",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.50 PM (6).jpeg"
+    },
+    {
+     "name": "زهري فاتح",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.51 PM.jpeg"
+    }
+   ],
+   "gallery": [
+    "WhatsApp Image 2026-12-20 at 8.23.47 PM (2).jpeg",
+    "WhatsApp Image 2026-12-20 at 8.23.47 PM (8).jpeg",
+    "WhatsApp Image 2026-12-20 at 8.23.50 PM (1).jpeg",
+    "WhatsApp Image 2026-12-20 at 8.23.51 PM (2).jpeg"
+   ]
+  },
+  {
+   "sku": "MV-005",
+   "slug": "huda-blush-palette",
+   "name": "باليت بلاشر Huda Beauty",
+   "category": "beauty-makeup",
+   "price": 75,
+   "stock": 5,
+   "short": "وصف تجريبي: هون بتنكتب جملة قصيرة عن المنتج.",
+   "description": "وصف تجريبي. هون بتنكتب تفاصيل المنتج وطريقة الاستعمال، وإذا القطعة كوبي ماستر أو كوبي ون.",
+   "colours": [
+    {
+     "name": "مرجاني",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.47 PM (9).jpeg"
+    },
+    {
+     "name": "وردي ترابي",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.48 PM (1).jpeg"
+    },
+    {
+     "name": "وردي",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.48 PM.jpeg"
+    }
+   ],
+   "gallery": []
+  },
+  {
+   "sku": "MV-006",
+   "slug": "nars-air-matte-lip",
+   "name": "أحمر شفاه NARS Air Matte",
+   "category": "beauty-makeup",
+   "price": 50,
+   "stock": 5,
+   "short": "وصف تجريبي: هون بتنكتب جملة قصيرة عن المنتج.",
+   "description": "وصف تجريبي. هون بتنكتب تفاصيل المنتج وطريقة الاستعمال، وإذا القطعة كوبي ماستر أو كوبي ون.",
+   "colours": [
+    {
+     "name": "طوبي",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.48 PM (2).jpeg"
+    },
+    {
+     "name": "وردي",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.48 PM (3).jpeg"
+    },
+    {
+     "name": "أحمر",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.48 PM (4).jpeg"
+    },
+    {
+     "name": "بني",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.48 PM (5).jpeg"
+    }
+   ],
+   "gallery": []
+  },
+  {
+   "sku": "MV-007",
+   "slug": "huda-faux-filler-gloss",
+   "name": "غلوس Huda Beauty Faux Filler",
+   "category": "beauty-makeup",
+   "price": 45,
+   "stock": 5,
+   "short": "وصف تجريبي: هون بتنكتب جملة قصيرة عن المنتج.",
+   "description": "وصف تجريبي. هون بتنكتب تفاصيل المنتج وطريقة الاستعمال، وإذا القطعة كوبي ماستر أو كوبي ون.",
+   "colours": [
+    {
+     "name": "شفاف",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.48 PM (6).jpeg"
+    },
+    {
+     "name": "بني",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.48 PM (7).jpeg"
+    },
+    {
+     "name": "وردي",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.48 PM (8).jpeg"
+    },
+    {
+     "name": "توتي",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.48 PM (9).jpeg"
+    },
+    {
+     "name": "خوخي",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.49 PM.jpeg"
+    }
+   ],
+   "gallery": []
+  },
+  {
+   "sku": "MV-008",
+   "slug": "elf-concealer",
+   "name": "كونسيلر e.l.f.",
+   "category": "beauty-makeup",
+   "price": 45,
+   "stock": 5,
+   "short": "وصف تجريبي: هون بتنكتب جملة قصيرة عن المنتج.",
+   "description": "وصف تجريبي. هون بتنكتب تفاصيل المنتج وطريقة الاستعمال، وإذا القطعة كوبي ماستر أو كوبي ون.",
+   "colours": [
+    {
+     "name": "بيج غامق",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.49 PM (1).jpeg"
+    },
+    {
+     "name": "بيج فاتح",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.49 PM (2).jpeg"
+    }
+   ],
+   "gallery": []
+  },
+  {
+   "sku": "MV-009",
+   "slug": "nyx-buttermelt-blush",
+   "name": "بلاشر NYX Buttermelt",
+   "category": "beauty-makeup",
+   "price": 40,
+   "stock": 5,
+   "short": "وصف تجريبي: هون بتنكتب جملة قصيرة عن المنتج.",
+   "description": "وصف تجريبي. هون بتنكتب تفاصيل المنتج وطريقة الاستعمال، وإذا القطعة كوبي ماستر أو كوبي ون.",
+   "colours": [
+    {
+     "name": "وردي ترابي",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.49 PM (3).jpeg"
+    },
+    {
+     "name": "مرجاني",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.50 PM (2).jpeg"
+    },
+    {
+     "name": "أحمر",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.50 PM (3).jpeg"
+    }
+   ],
+   "gallery": []
+  },
+  {
+   "sku": "MV-010",
+   "slug": "rare-beauty-bronzer",
+   "name": "برونزر Rare Beauty",
+   "category": "beauty-makeup",
+   "price": 70,
+   "stock": 8,
+   "short": "وصف تجريبي: هون بتنكتب جملة قصيرة عن المنتج.",
+   "description": "وصف تجريبي. هون بتنكتب تفاصيل المنتج وطريقة الاستعمال، وإذا القطعة كوبي ماستر أو كوبي ون.",
+   "photo": "WhatsApp Image 2026-12-20 at 8.23.49 PM (4).jpeg",
+   "gallery": []
+  },
+  {
+   "sku": "MV-011",
+   "slug": "pocket-blush",
+   "name": "بلاشر صغير للشنطة",
+   "category": "beauty-makeup",
+   "price": 35,
+   "stock": 5,
+   "short": "وصف تجريبي: هون بتنكتب جملة قصيرة عن المنتج.",
+   "description": "وصف تجريبي. هون بتنكتب تفاصيل المنتج وطريقة الاستعمال، وإذا القطعة كوبي ماستر أو كوبي ون.",
+   "colours": [
+    {
+     "name": "خمري",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.49 PM (5).jpeg"
+    },
+    {
+     "name": "وردي",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.49 PM (6).jpeg"
+    }
+   ],
+   "gallery": []
+  },
+  {
+   "sku": "MV-012",
+   "slug": "dior-backstage-eye-palette",
+   "name": "باليت ظلال Dior Backstage",
+   "category": "beauty-makeup",
+   "price": 90,
+   "stock": 5,
+   "short": "وصف تجريبي: هون بتنكتب جملة قصيرة عن المنتج.",
+   "description": "وصف تجريبي. هون بتنكتب تفاصيل المنتج وطريقة الاستعمال، وإذا القطعة كوبي ماستر أو كوبي ون.",
+   "colours": [
+    {
+     "name": "نيود",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.50 PM (4).jpeg"
+    },
+    {
+     "name": "بني",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.49 PM (7).jpeg"
+    },
+    {
+     "name": "برتقالي",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.49 PM (8).jpeg"
+    },
+    {
+     "name": "ألوان باردة",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.50 PM (5).jpeg"
+    }
+   ],
+   "gallery": []
+  },
+  {
+   "sku": "MV-013",
+   "slug": "dior-forever-foundation",
+   "name": "كريم أساس Dior Forever",
+   "category": "beauty-makeup",
+   "price": 85,
+   "stock": 8,
+   "short": "وصف تجريبي: هون بتنكتب جملة قصيرة عن المنتج.",
+   "description": "وصف تجريبي. هون بتنكتب تفاصيل المنتج وطريقة الاستعمال، وإذا القطعة كوبي ماستر أو كوبي ون.",
+   "photo": "WhatsApp Image 2026-12-20 at 8.23.50 PM.jpeg",
+   "gallery": []
+  },
+  {
+   "sku": "MV-014",
+   "slug": "huda-stay-blur-foundation",
+   "name": "كريم أساس Huda Beauty Stay Blur",
+   "category": "beauty-makeup",
+   "price": 70,
+   "stock": 8,
+   "short": "وصف تجريبي: هون بتنكتب جملة قصيرة عن المنتج.",
+   "description": "وصف تجريبي. هون بتنكتب تفاصيل المنتج وطريقة الاستعمال، وإذا القطعة كوبي ماستر أو كوبي ون.",
+   "photo": "WhatsApp Image 2026-12-20 at 8.23.51 PM (5).jpeg",
+   "gallery": [
+    "WhatsApp Image 2026-12-20 at 8.23.51 PM (6).jpeg"
+   ]
+  },
+  {
+   "sku": "MV-015",
+   "slug": "huda-liquid-blush",
+   "name": "بلاشر سائل Huda Beauty",
+   "category": "beauty-makeup",
+   "price": 50,
+   "stock": 8,
+   "short": "وصف تجريبي: هون بتنكتب جملة قصيرة عن المنتج.",
+   "description": "وصف تجريبي. هون بتنكتب تفاصيل المنتج وطريقة الاستعمال، وإذا القطعة كوبي ماستر أو كوبي ون.",
+   "photo": "WhatsApp Image 2026-12-20 at 8.23.51 PM (7).jpeg",
+   "gallery": [
+    "WhatsApp Image 2026-12-20 at 8.23.51 PM (9).jpeg"
+   ]
+  },
+  {
+   "sku": "MV-016",
+   "slug": "huda-faux-filter-concealer",
+   "name": "كونسيلر Huda Beauty FauxFilter",
+   "category": "beauty-makeup",
+   "price": 50,
+   "stock": 5,
+   "short": "وصف تجريبي: هون بتنكتب جملة قصيرة عن المنتج.",
+   "description": "وصف تجريبي. هون بتنكتب تفاصيل المنتج وطريقة الاستعمال، وإذا القطعة كوبي ماستر أو كوبي ون.",
+   "colours": [
+    {
+     "name": "بيج",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.51 PM (8).jpeg"
+    },
+    {
+     "name": "فاتح",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.52 PM.jpeg"
+    }
+   ],
+   "gallery": []
+  },
+  {
+   "sku": "MV-017",
+   "slug": "fenty-gloss-bomb",
+   "name": "غلوس Fenty Beauty Gloss Bomb",
+   "category": "beauty-makeup",
+   "price": 45,
+   "stock": 5,
+   "short": "وصف تجريبي: هون بتنكتب جملة قصيرة عن المنتج.",
+   "description": "وصف تجريبي. هون بتنكتب تفاصيل المنتج وطريقة الاستعمال، وإذا القطعة كوبي ماستر أو كوبي ون.",
+   "colours": [
+    {
+     "name": "توتي",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.52 PM (1).jpeg"
+    },
+    {
+     "name": "فوشي",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.52 PM (2).jpeg"
+    },
+    {
+     "name": "وردي",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.52 PM (3).jpeg"
+    },
+    {
+     "name": "نيود",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.52 PM (4).jpeg"
+    },
+    {
+     "name": "شفاف",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.52 PM (5).jpeg"
+    },
+    {
+     "name": "بني محمر",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.52 PM (6).jpeg"
+    },
+    {
+     "name": "بني",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.52 PM (7).jpeg"
+    },
+    {
+     "name": "كراميل",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.52 PM (8).jpeg"
+    }
+   ],
+   "gallery": []
+  },
+  {
+   "sku": "MV-018",
+   "slug": "rare-beauty-soft-pinch",
+   "name": "بلاشر سائل Rare Beauty Soft Pinch",
+   "category": "beauty-makeup",
+   "price": 55,
+   "stock": 5,
+   "short": "وصف تجريبي: هون بتنكتب جملة قصيرة عن المنتج.",
+   "description": "وصف تجريبي. هون بتنكتب تفاصيل المنتج وطريقة الاستعمال، وإذا القطعة كوبي ماستر أو كوبي ون.",
+   "colours": [
+    {
+     "name": "وردي",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.53 PM (1).jpeg"
+    },
+    {
+     "name": "خمري",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.53 PM (2).jpeg"
+    },
+    {
+     "name": "فوشي",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.53 PM (3).jpeg"
+    },
+    {
+     "name": "مرجاني",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.53 PM (4).jpeg"
+    },
+    {
+     "name": "خوخي",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.53 PM.jpeg"
+    }
+   ],
+   "gallery": []
+  },
+  {
+   "sku": "MV-019",
+   "slug": "rare-beauty-lip-liner",
+   "name": "قلم شفاه Rare Beauty",
+   "category": "beauty-makeup",
+   "price": 30,
+   "stock": 5,
+   "short": "وصف تجريبي: هون بتنكتب جملة قصيرة عن المنتج.",
+   "description": "وصف تجريبي. هون بتنكتب تفاصيل المنتج وطريقة الاستعمال، وإذا القطعة كوبي ماستر أو كوبي ون.",
+   "colours": [
+    {
+     "name": "وردي",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.53 PM (6).jpeg"
+    },
+    {
+     "name": "بني",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.53 PM (8).jpeg"
+    }
+   ],
+   "gallery": [
+    "WhatsApp Image 2026-12-20 at 8.23.53 PM (5).jpeg"
+   ]
+  },
+  {
+   "sku": "MV-020",
+   "slug": "dior-mascara",
+   "name": "ماسكارا Dior",
+   "category": "beauty-makeup",
+   "price": 50,
+   "stock": 8,
+   "short": "وصف تجريبي: هون بتنكتب جملة قصيرة عن المنتج.",
+   "description": "وصف تجريبي. هون بتنكتب تفاصيل المنتج وطريقة الاستعمال، وإذا القطعة كوبي ماستر أو كوبي ون.",
+   "photo": "WhatsApp Image 2026-12-20 at 8.23.54 PM (1).jpeg",
+   "gallery": []
+  },
+  {
+   "sku": "MV-021",
+   "slug": "dior-addict-lip-maximizer",
+   "name": "غلوس Dior Addict Lip Maximizer",
+   "category": "beauty-makeup",
+   "price": 55,
+   "stock": 5,
+   "short": "وصف تجريبي: هون بتنكتب جملة قصيرة عن المنتج.",
+   "description": "وصف تجريبي. هون بتنكتب تفاصيل المنتج وطريقة الاستعمال، وإذا القطعة كوبي ماستر أو كوبي ون.",
+   "colours": [
+    {
+     "name": "وردي",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.54 PM (7).jpeg"
+    },
+    {
+     "name": "خوخي",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.54 PM (2).jpeg"
+    },
+    {
+     "name": "أحمر",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.54 PM (4).jpeg"
+    },
+    {
+     "name": "مرجاني",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.54 PM (5).jpeg"
+    },
+    {
+     "name": "عنبي",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.54 PM (6).jpeg"
+    },
+    {
+     "name": "نيود",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.54 PM (8).jpeg"
+    },
+    {
+     "name": "وردي فاتح",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.54 PM.jpeg"
+    },
+    {
+     "name": "فوشي",
+     "photo": "WhatsApp Image 2026-12-20 at 8.23.55 PM (1).jpeg"
+    }
+   ],
+   "gallery": [
+    "WhatsApp Image 2026-12-20 at 8.23.54 PM (3).jpeg",
+    "WhatsApp Image 2026-12-20 at 8.23.54 PM (9).jpeg"
+   ]
+  },
+  {
+   "sku": "MV-022",
+   "slug": "kiko-blush",
+   "name": "بلاشر KIKO",
+   "category": "beauty-makeup",
+   "price": 45,
+   "stock": 8,
+   "short": "وصف تجريبي: هون بتنكتب جملة قصيرة عن المنتج.",
+   "description": "وصف تجريبي. هون بتنكتب تفاصيل المنتج وطريقة الاستعمال، وإذا القطعة كوبي ماستر أو كوبي ون.",
+   "photo": "WhatsApp Image 2026-12-20 at 8.23.55 PM.jpeg",
+   "gallery": []
+  }
+ ]
+}

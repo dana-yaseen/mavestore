@@ -152,3 +152,16 @@
 .w-\[82\%\] { width: 82%; }
 .self-start { align-self: flex-start; }
 @media (min-width: 40rem) { .sm\:col-span-2 { grid-column: span 2 / span 2; } }
+
+/* ---------- Colour buttons on the product page ---------- */
+.mave-visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.mave-swatches { display: flex; flex-wrap: wrap; gap: .5rem; }
+.mave-swatch {
+	min-height: 2.5rem; padding: 0 1rem; border: 1px solid var(--border); background: transparent;
+	font-size: .75rem; transition: border-color .2s, background .2s, color .2s; cursor: pointer;
+}
+.mave-swatch:hover { border-color: var(--champagne, #b08d63); }
+.mave-swatch.is-selected { border-color: var(--primary); background: var(--primary); color: var(--primary-foreground); }
+.mave-buy table.variations td.value { position: relative; }
+.mave-buy .reset_variations { display: inline-block; margin-top: .5rem; }
+@media (min-width: 40rem) { .sm\:max-h-\[40rem\] { max-height: 40rem; } .sm\:overflow-y-auto { overflow-y: auto; } }
