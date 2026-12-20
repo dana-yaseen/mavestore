@@ -6,6 +6,16 @@
 defined( 'ABSPATH' ) || exit;
 
 const MAVE_VERSION = '0.1.0';
+
+/* Store contact (shown in the footer). */
+const MAVE_WHATSAPP         = '972569337579';      // international format, digits only
+const MAVE_WHATSAPP_DISPLAY = '+972 56-933-7579';
+const MAVE_INSTAGRAM        = 'mave.store_1';
+const MAVE_INSTAGRAM_URL    = 'https://www.instagram.com/mave.store_1/';
+
+function mave_whatsapp_url( $text = '' ) {
+	return 'https://wa.me/' . MAVE_WHATSAPP . ( $text ? '?text=' . rawurlencode( $text ) : '' );
+}
 /** Design images (hero, categories, gift banner, logo) shipped with the theme. */
 function mave_img( $file ) {
 	return get_template_directory_uri() . '/assets/img/' . $file;
@@ -137,6 +147,9 @@ function mave_icon( $name, $class = 'size-4', $stroke = '2' ) {
 	);
 	return '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' . esc_attr( $stroke ) . '" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-' . esc_attr( $name ) . ' ' . esc_attr( $class ) . '" aria-hidden="true">' . ( $paths[ $name ] ?? '' ) . '</svg>';
 }
+
+/* ---------- Product photos on the MAVE background (automatic) ---------- */
+require_once __DIR__ . '/inc/product-photo.php';
 
 /* ---------- WooCommerce behaviour ---------- */
 

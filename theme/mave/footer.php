@@ -41,8 +41,10 @@ $service = array(
 			</div>
 			<div>
 				<p class="eyebrow mb-5 text-primary-foreground/55">تواصلي معنا</p>
-				<p class="text-sm text-primary-foreground/80">واتساب وإيميل خدمة العملاء: [بانتظار التأكيد]</p>
-				<p class="mt-5 text-xs leading-relaxed text-primary-foreground/55">إنستغرام · فيسبوك · تيك توك<br>الروابط: [بانتظار التأكيد]</p>
+				<ul class="space-y-2.5 text-sm">
+					<li><a class="text-primary-foreground/80 transition-colors hover:text-champagne" href="<?php echo esc_url( mave_whatsapp_url() ); ?>" target="_blank" rel="noopener">واتساب: <span dir="ltr"><?php echo esc_html( MAVE_WHATSAPP_DISPLAY ); ?></span></a></li>
+					<li><a class="text-primary-foreground/80 transition-colors hover:text-champagne" href="<?php echo esc_url( MAVE_INSTAGRAM_URL ); ?>" target="_blank" rel="noopener">إنستغرام: <span dir="ltr">@<?php echo esc_html( MAVE_INSTAGRAM ); ?></span></a></li>
+				</ul>
 				<a class="mt-6 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] text-champagne" href="<?php echo esc_url( $page_link( 'contact' ) ); ?>">خدمة العملاء <?php echo mave_icon( 'arrow-up-right', 'size-3.5' ); ?></a>
 			</div>
 		</div>
