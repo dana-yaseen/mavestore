@@ -205,5 +205,9 @@ add_filter( 'woocommerce_countries', function ( $countries ) {
 	return $countries;
 } );
 
+// Options (colour, size…) are never pre-chosen: the customer picks them herself, so nobody
+// buys a colour by accident. Adding to cart without choosing shows "الرجاء اختيار …" (mave.js).
+add_filter( 'woocommerce_product_get_default_attributes', '__return_empty_array' );
+
 // Arabic labels for WooCommerce buttons that the design shows
 add_filter( 'woocommerce_product_single_add_to_cart_text', fn() => 'أضيفي إلى السلة' );

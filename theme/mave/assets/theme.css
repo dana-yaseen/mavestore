@@ -211,3 +211,12 @@
 }
 .mave-colour-tag[hidden] { display: none; }
 .mave-count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ---------- "Please choose" message ---------- */
+.mave-colour-label strong.is-empty { color: var(--muted-foreground); font-weight: 400; }
+.mave-choose-error { margin: .6rem 0 0; padding-right: .6rem; border-right: 2px solid #a2463c; font-size: .75rem; font-weight: 600; color: #a2463c; }
+.mave-choose-error[hidden] { display: none; }
+.mave-swatches.is-error .mave-swatch img { outline-color: #a2463c; }
+.mave-swatches.is-error { animation: mave-shake .4s ease; }
+@keyframes mave-shake { 0%, 100% { translate: 0; } 25% { translate: -5px; } 50% { translate: 5px; } 75% { translate: -3px; } }
+@media (prefers-reduced-motion: reduce) { .mave-swatches.is-error { animation: none; } }

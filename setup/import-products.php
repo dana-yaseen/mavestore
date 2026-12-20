@@ -110,9 +110,6 @@ foreach ( $data['products'] as $it ) {
 	$p = wc_get_product( $id );
 	$p->set_image_id( $main );
 	$p->set_gallery_image_ids( array_filter( $gallery ) );
-	if ( $has_colours ) {
-		$p->set_default_attributes( array( sanitize_title( 'اللون' ) => $it['colours'][0]['name'] ) );
-	}
 	$p->save();
 	if ( $has_colours ) {
 		WC_Product_Variable::sync( $id );

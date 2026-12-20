@@ -190,9 +190,19 @@
 				group.appendChild(b);
 			});
 
+			// "please choose" message, shown when adding to cart without choosing
+			var error = document.createElement('p');
+			error.className = 'mave-choose-error';
+			error.setAttribute('role', 'alert');
+			error.hidden = true;
+			error.textContent = 'الرجاء اختيار ' + title;
+			select._mave = { group: group, error: error };
+
 			function sync() {
 				var current = select.options[select.selectedIndex];
-				chosen.textContent = select.value && current ? current.textContent : 'اختاري لون';
+				chosen.textContent = select.value && current ? current.textContent : 'اختاري من الخيارات';
+				chosen.classList.toggle('is-empty', !select.value);
+				if (select.value) { error.hidden = true; group.classList.remove('is-error'); }
 				$$('.mave-swatch', group).forEach(function (b) {
 					var on = b.dataset.value === select.value;
 					b.classList.toggle('is-selected', on);
@@ -204,8 +214,33 @@
 			select.classList.add('mave-visually-hidden');
 			select.parentNode.insertBefore(heading, select);
 			select.parentNode.insertBefore(group, select);
+			select.parentNode.insertBefore(error, select);
 			sync();
 		});
+
+		// Add to cart without choosing → a clear message under the option, not the browser's pop-up
+		document.addEventListener('click', function (e) {
+			var btn = e.target.closest && e.target.closest('.single_add_to_cart_button');
+			if (!btn || !form.contains(btn)) return;
+			var missing = $$('table.variations select', form).filter(function (sel) { return !sel.value; });
+			if (!missing.length) return;
+			e.preventDefault();
+			e.stopPropagation();
+			missing.forEach(function (sel) {
+				var m = sel._mave;
+				if (!m) return;
+				m.error.hidden = false;
+				m.group.classList.remove('is-error');
+				void m.group.offsetWidth; // restart the little shake
+				m.group.classList.add('is-error');
+			});
+			var first = missing[0]._mave;
+			if (first) {
+				first.group.scrollIntoView({ behavior: 'smooth', block: 'center' });
+				var b = $('.mave-swatch', first.group);
+				if (b) b.focus({ preventScroll: true });
+			}
+		}, true);
 		if (window.jQuery && slider) {
 			window.jQuery(form)
 				.on('found_variation', function (e, v) {
