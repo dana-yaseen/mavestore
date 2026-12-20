@@ -134,6 +134,23 @@ add_action( 'admin_bar_menu', function ( $bar ) {
 	$bar->remove_node( 'wp-logo' );
 }, 999 );
 
+// Products list: only the columns she uses (photo, name, SKU, stock, price, category, date)
+add_filter( 'manage_edit-product_columns', function ( $cols ) {
+	unset( $cols['taxonomy-product_brand'], $cols['product_brand'], $cols['product_tag'], $cols['featured'], $cols['global_unique_id'] );
+	if ( isset( $cols['product_cat'] ) ) {
+		$cols['product_cat'] = 'القسم';
+	}
+	return $cols;
+}, 999 );
+add_filter( 'woocommerce_products_admin_list_table_filters', function ( $filters ) {
+	unset( $filters['product_brand'] );
+	return $filters;
+} );
+add_filter( 'manage_product_posts_columns', function ( $cols ) {
+	unset( $cols['taxonomy-product_brand'], $cols['product_brand'] );
+	return $cols;
+}, 999 );
+
 /* ---------- الرئيسية: numbers, what needs attention, latest orders ---------- */
 add_action( 'wp_dashboard_setup', function () {
 	global $wp_meta_boxes;
@@ -273,28 +290,48 @@ function mave_settings_page() {
 
 /* ---------- MAVE look for the whole dashboard ---------- */
 add_action( 'admin_enqueue_scripts', function () {
-	wp_enqueue_style( 'mave-admin-font', 'https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap', array(), null );
+	wp_enqueue_style( 'mave-admin-font', 'https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600&family=Tajawal:wght@400;500;700&display=swap', array(), null );
 } );
 add_action( 'admin_head', function () {
 	?>
 	<style>
+		/* Same look as the store: ivory, soft brown, El Messiri headings, Tajawal text */
 		body, #wpadminbar *, .wp-core-ui .button, input, select, textarea { font-family: Tajawal, "Segoe UI", sans-serif; }
-		#adminmenuback, #adminmenuwrap, #adminmenu { background: #3b2e25; }
-		#adminmenu a, #adminmenu div.wp-menu-image:before { color: #efe6db; }
-		#adminmenu .wp-submenu { background: #2e231c !important; }
-		#adminmenu li.menu-top:hover, #adminmenu li > a.menu-top:focus, #adminmenu li.opensub > a.menu-top { background: #4a3a2e; color: #fff; }
-		#adminmenu li.current a.menu-top, #adminmenu li.wp-has-current-submenu a.wp-has-current-submenu, #adminmenu .wp-has-current-submenu .wp-submenu .wp-submenu-head { background: #c8a27a; color: #2b2019; }
-		#adminmenu li.current div.wp-menu-image:before, #adminmenu li.wp-has-current-submenu div.wp-menu-image:before { color: #2b2019; }
-		#adminmenu .awaiting-mod, #adminmenu .update-plugins { background: #c8a27a; color: #2b2019; }
-		#adminmenu li.wp-has-current-submenu .awaiting-mod { background: #2b2019; color: #c8a27a; }
+		html, body, #wpwrap, #wpcontent, #wpbody-content { background: #F8F5F0; }
+		.wrap h1, .wrap h2, .mave-home h2, .mave-home h3, .mave-card strong { font-family: "El Messiri", Tajawal, serif; font-weight: 600; color: #4a3a2e; }
+		#wpadminbar { background: #fffdf9; border-bottom: 1px solid #ece3d8; }
+		#wpadminbar .ab-item, #wpadminbar a.ab-item, #wpadminbar > #wp-toolbar span.ab-label, #wpadminbar #adminbarsearch:before, #wpadminbar .ab-icon:before, #wpadminbar .ab-item:before { color: #594638 !important; }
+		#wpadminbar .ab-top-menu > li:hover > .ab-item, #wpadminbar .ab-top-menu > li.hover > .ab-item { background: #f1e9df !important; color: #3b2e25 !important; }
+		#wpadminbar .menupop .ab-sub-wrapper { background: #fffdf9; }
+		#adminmenuback, #adminmenuwrap, #adminmenu { background: #f1e9df; }
+		#adminmenuback { border-left: 1px solid #e6ddd2; }
+		#adminmenu a, #adminmenu div.wp-menu-image:before { color: #594638; }
+		#adminmenu .wp-submenu { background: #fffdf9 !important; }
+		#adminmenu .wp-submenu a { color: #594638; }
+		#adminmenu .wp-submenu a:hover { color: #3b2e25; }
+		#adminmenu li.menu-top:hover, #adminmenu li > a.menu-top:focus, #adminmenu li.opensub > a.menu-top { background: #e8ddd0; color: #3b2e25; }
+		#adminmenu li.menu-top:hover div.wp-menu-image:before { color: #3b2e25; }
+		#adminmenu li.current a.menu-top, #adminmenu li.wp-has-current-submenu a.wp-has-current-submenu, #adminmenu .wp-has-current-submenu .wp-submenu .wp-submenu-head { background: #594638; color: #F8F5F0; }
+		#adminmenu li.current div.wp-menu-image:before, #adminmenu li.wp-has-current-submenu div.wp-menu-image:before { color: #F8F5F0; }
+		#adminmenu li.wp-has-current-submenu .wp-submenu, #adminmenu .wp-has-current-submenu .wp-submenu { background: #fffdf9 !important; }
+		#adminmenu .wp-has-current-submenu .wp-submenu a { color: #594638; }
+		#adminmenu .wp-has-current-submenu .wp-submenu li.current a { color: #3b2e25; font-weight: 700; }
+		#adminmenu li.current a.menu-top:after, #adminmenu li.wp-has-current-submenu a.wp-has-current-submenu:after { display: none; }
+		#adminmenu .awaiting-mod, #adminmenu .update-plugins { background: #c8a27a; color: #fff; }
+		#adminmenu li.current .awaiting-mod, #adminmenu li.wp-has-current-submenu .awaiting-mod { background: #F8F5F0; color: #594638; }
 		#adminmenu .wp-menu-name { font-size: 14.5px; }
-		#adminmenu .wp-has-current-submenu .wp-submenu a { color: #efe6db; }
-		#adminmenu .wp-has-current-submenu .wp-submenu li.current a { color: #e3c49e; font-weight: 700; }
-		#adminmenu li.mave-advanced { height: auto; margin: 14px 0 6px; padding: 10px 12px 0; border-top: 1px solid #5a4637; }
-		#adminmenu li.mave-advanced:after { content: "متقدم"; font-size: 11px; letter-spacing: .02em; color: #a8968a; }
-		#collapse-button { color: #a8968a; }
-		.wp-core-ui .button-primary { background: #594638; border-color: #594638; }
+		#adminmenu li.mave-advanced { height: auto; margin: 14px 0 6px; padding: 10px 12px 0; border-top: 1px solid #ddd0c1; }
+		#adminmenu li.mave-advanced:after { content: "متقدم"; font-size: 11px; color: #a08f80; }
+		#collapse-button, #collapse-button .collapse-button-icon:after { color: #a08f80; }
+		.wp-core-ui .button-primary { background: #594638; border-color: #594638; box-shadow: none; }
 		.wp-core-ui .button-primary:hover, .wp-core-ui .button-primary:focus { background: #46362a; border-color: #46362a; }
+		.wp-core-ui .button, .wp-core-ui .button-secondary { color: #594638; border-color: #cdbdaa; background: #fffdf9; }
+		.wp-core-ui .button:hover, .wp-core-ui .button-secondary:hover { color: #3b2e25; border-color: #594638; background: #fff; }
+		.wp-core-ui .button.button-primary { background: #594638; border-color: #594638; color: #F8F5F0; }
+		.wp-core-ui .button.button-primary:hover, .wp-core-ui .button.button-primary:focus { background: #46362a; border-color: #46362a; color: #fff; }
+		a { color: #7a5c45; }
+		a:hover, a:active { color: #3b2e25; }
+		.postbox, .widefat, .wp-list-table, .stuffbox, .card { border-color: #e6ddd2; }
 
 		/* الرئيسية */
 		.index-php .wrap > h1, .index-php #screen-meta-links { display: none; }
@@ -313,11 +350,11 @@ add_action( 'admin_head', function () {
 		.mave-kpi { display: flex; flex-direction: column; gap: 2px; padding: 16px; border: 1px solid #e6ddd2; background: #fff; color: #3b2e25; text-decoration: none; }
 		a.mave-kpi:hover { border-color: #594638; color: #3b2e25; }
 		.mave-kpi span { font-size: 13px; color: #8a7a6c; }
-		.mave-kpi b { font-size: 26px; font-weight: 700; line-height: 1.3; }
+		.mave-kpi b { font-family: "El Messiri", Tajawal, serif; font-size: 28px; font-weight: 600; line-height: 1.3; }
 		.mave-kpi small { font-size: 12px; color: #8a7a6c; }
-		.mave-kpi.is-dark { background: #3b2e25; border-color: #3b2e25; }
-		.mave-kpi.is-dark span, .mave-kpi.is-dark small { color: #cbbcae; }
-		.mave-kpi.is-dark b { color: #e3c49e; }
+		.mave-kpi.is-dark { background: #594638; border-color: #594638; }
+		.mave-kpi.is-dark span, .mave-kpi.is-dark small { color: #e3d6c8; }
+		.mave-kpi.is-dark b { color: #F8F5F0; }
 		#dashboard-widgets #mave_home .mave-home h3 { display: flex; justify-content: space-between; align-items: baseline; margin: 26px 0 10px; font-size: 17px; color: #3b2e25; }
 		#dashboard-widgets #mave_home .mave-home h3 a { font-size: 13px; font-weight: 400; color: #594638; }
 		.mave-attention { margin: 0; border: 1px solid #e6ddd2; background: #fff; }
