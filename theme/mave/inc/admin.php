@@ -161,7 +161,7 @@ remove_action( 'welcome_panel', 'wp_welcome_panel' );
 
 function mave_admin_sales( $since ) {
 	$orders = wc_get_orders( array(
-		'status'       => array( 'processing', 'completed', 'on-hold' ),
+		'status'       => array( 'processing', 'shipping', 'completed', 'on-hold' ),
 		'date_created' => '>=' . $since,
 		'limit'        => -1,
 		'return'       => 'objects',
