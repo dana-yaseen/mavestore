@@ -19,7 +19,7 @@ $service = array(
 	<div class="container-boutique py-16 md:py-20">
 		<div class="grid gap-12 border-b border-primary-foreground/15 pb-14 md:grid-cols-2 lg:grid-cols-[1.35fr_0.8fr_0.8fr_1fr]">
 			<div>
-				<a aria-label="MAVE — الصفحة الرئيسية" class="block shrink-0 w-40" href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( mave_logo_url() ); ?>" alt="MAVE — حقائب وجمال" class="h-auto w-full object-contain" loading="lazy" width="1600" height="987"></a>
+				<a aria-label="MAVE — الصفحة الرئيسية" class="block shrink-0 w-40" href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( mave_logo_url() ); ?>" alt="MAVE — حقائب وجمال" class="h-auto w-full object-contain" loading="lazy" width="1600" height="704"></a>
 				<p class="mt-6 max-w-xs font-serif text-2xl leading-snug">تفاصيل صغيرة، مختارة بعناية.</p>
 				<p class="mt-4 max-w-sm text-xs leading-relaxed text-primary-foreground/65">مختارات مدروسة من الأزياء والجمال وقطع كل يوم، تجتمع ببساطة وأناقة.</p>
 			</div>

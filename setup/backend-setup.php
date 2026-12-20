@@ -115,4 +115,7 @@ update_option( 'woocommerce_specific_allowed_countries', array( 'PS', 'IL' ) );
 update_option( 'woocommerce_ship_to_countries', '' ); // = same as selling countries
 update_option( 'woocommerce_checkout_phone_field', 'required' );
 update_option( 'woocommerce_enable_coupons', 'no' ); // no coupons for now (turn on from WooCommerce settings if needed)
+// classic order form (the theme sets its fields: name, mobile, area, city, address required; e-mail optional)
+update_option( 'woocommerce_ship_to_destination', 'billing_only' );
+wp_update_post( array( 'ID' => (int) get_option( 'woocommerce_checkout_page_id' ), 'post_content' => '<!-- wp:shortcode -->[woocommerce_checkout]<!-- /wp:shortcode -->' ) );
 echo "done\n";

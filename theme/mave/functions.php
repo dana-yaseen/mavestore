@@ -96,7 +96,7 @@ function mave_category_image( $term ) {
 }
 
 function mave_logo_url() {
-	return mave_img( 'MAVE-logo-transparent.webp' );
+	return mave_img( 'MAVE-logo.webp' ); // without the small tagline under the logo
 }
 
 /** Price as in the design: current price, then the old price struck through. */
@@ -154,6 +154,9 @@ require_once __DIR__ . '/inc/product-photo.php';
 /* ---------- Dashboard for the store owner ---------- */
 require_once __DIR__ . '/inc/admin.php';
 
+/* ---------- New order → WhatsApp to the manager ---------- */
+require_once __DIR__ . '/inc/notifications.php';
+
 /* ---------- WooCommerce behaviour ---------- */
 
 // Cart count in the header updates after "quick add" without a reload
@@ -186,16 +189,94 @@ add_action( 'pre_get_posts', function ( $q ) {
 	}
 } );
 
-// Checkout form: no postcode or state for Palestine / Inside; the city field is what the courier needs
+// Address format for Palestine / Inside (WooCommerce re-applies it in the browser when the area
+// changes, so labels and order must match the order form above): no postcode, state or last name.
+function mave_address_locale( $f = array() ) {
+	$f['first_name'] = array( 'label' => 'الاسم الكامل', 'priority' => 10, 'required' => true );
+	$f['phone']      = array( 'label' => 'رقم الجوال', 'priority' => 20, 'required' => true, 'placeholder' => 'مثلاً 0591234567' );
+	$f['last_name']  = array( 'required' => false, 'hidden' => true );
+	$f['company']    = array( 'required' => false, 'hidden' => true );
+	$f['country']    = array( 'label' => 'المنطقة', 'priority' => 30, 'required' => true );
+	$f['city']       = array( 'label' => 'المدينة / البلدة', 'priority' => 40, 'required' => true );
+	$f['address_1']  = array( 'label' => 'العنوان بالتفصيل', 'priority' => 50, 'required' => true, 'placeholder' => 'الحي، الشارع، أقرب معلم' );
+	$f['address_2']  = array( 'required' => false, 'hidden' => true );
+	$f['state']      = array( 'required' => false, 'hidden' => true );
+	$f['postcode']   = array( 'required' => false, 'hidden' => true );
+	return $f;
+}
 add_filter( 'woocommerce_get_country_locale', function ( $locale ) {
 	foreach ( array( 'PS', 'IL' ) as $c ) {
-		$locale[ $c ]['postcode'] = array( 'required' => false, 'hidden' => true );
-		$locale[ $c ]['state']    = array( 'required' => false, 'hidden' => true );
-		$locale[ $c ]['city']     = array( 'label' => 'المدينة / البلدة', 'required' => true );
-		$locale[ $c ]['address_1'] = array( 'label' => 'العنوان بالتفصيل', 'required' => true );
-		$locale[ $c ]['address_2'] = array( 'required' => false, 'hidden' => true );
+		$locale[ $c ] = mave_address_locale( $locale[ $c ] ?? array() );
 	}
 	return $locale;
+} );
+add_filter( 'woocommerce_get_country_locale_default', 'mave_address_locale' );
+// "Billing & Shipping" heading → delivery details
+add_filter( 'gettext', function ( $t, $text, $domain ) {
+	if ( 'woocommerce' === $domain && ( 'Billing &amp; Shipping' === $text || 'Billing details' === $text ) ) {
+		return 'معلومات التوصيل';
+	}
+	return $t;
+}, 10, 3 );
+
+/* ---------- Order form (checkout) ----------
+ * Classic checkout (set up by setup/backend-setup.php): what the courier needs, in this order:
+ * full name, mobile, area, city, detailed address, all required. E-mail is optional.
+ * The delivery address is the same as these details (no separate shipping form).
+ */
+add_filter( 'woocommerce_checkout_fields', function ( $fields ) {
+	foreach ( array( 'billing_last_name', 'billing_company', 'billing_address_2', 'billing_postcode', 'billing_state' ) as $k ) {
+		unset( $fields['billing'][ $k ] );
+	}
+	$set = array(
+		'billing_first_name' => array( 'الاسم الكامل', 10, true, 'text', 'name', '' ),
+		'billing_phone'      => array( 'رقم الجوال', 20, true, 'tel', 'tel', 'مثلاً 0591234567' ),
+		'billing_country'    => array( 'المنطقة', 30, true, 'country', 'country', '' ),
+		'billing_city'       => array( 'المدينة / البلدة', 40, true, 'text', 'address-level2', '' ),
+		'billing_address_1'  => array( 'العنوان بالتفصيل', 50, true, 'text', 'street-address', 'الحي، الشارع، أقرب معلم' ),
+		'billing_email'      => array( 'البريد الإلكتروني', 60, false, 'email', 'email', 'لنبعتلك تأكيد الطلب' ),
+	);
+	foreach ( $set as $key => $f ) {
+		if ( ! isset( $fields['billing'][ $key ] ) ) {
+			continue;
+		}
+		$fields['billing'][ $key ] = array_merge( $fields['billing'][ $key ], array(
+			'label'        => $f[0],
+			'priority'     => $f[1],
+			'required'     => $f[2],
+			'type'         => $f[3],
+			'autocomplete' => $f[4],
+			'placeholder'  => $f[5],
+			'class'        => array( 'form-row-wide' ),
+		) );
+	}
+	if ( isset( $fields['order']['order_comments'] ) ) {
+		$fields['order']['order_comments']['label']       = 'ملاحظات على الطلب';
+		$fields['order']['order_comments']['placeholder'] = 'مثلاً: وقت مناسب للتوصيل';
+	}
+	return $fields;
+}, 20 );
+// The country's address format must not bring back the removed fields or relabel ours
+add_filter( 'woocommerce_default_address_fields', function ( $f ) {
+	foreach ( array( 'last_name', 'company', 'address_2', 'postcode', 'state' ) as $k ) {
+		if ( isset( $f[ $k ] ) ) {
+			$f[ $k ]['required'] = false;
+		}
+	}
+	return $f;
+} );
+add_filter( 'woocommerce_checkout_required_field_notice', function ( $notice, $label ) {
+	$label = trim( preg_replace( '/^(فوترة|الفوترة|Billing)\s+/u', '', wp_strip_all_tags( $label ) ) ); // WooCommerce prefixes "Billing"
+	return sprintf( 'الرجاء كتابة %s', '<strong>' . esc_html( $label ) . '</strong>' );
+}, 10, 2 );
+
+// Signing in from the store's "my account" page: the manager lands on her dashboard
+add_filter( 'woocommerce_login_redirect', function ( $redirect, $user ) {
+	return ( $user instanceof WP_User && user_can( $user, 'manage_woocommerce' ) ) ? admin_url() : $redirect;
+}, 10, 2 );
+// …and WooCommerce must not keep her out of the dashboard
+add_filter( 'woocommerce_prevent_admin_access', function ( $prevent ) {
+	return current_user_can( 'manage_woocommerce' ) ? false : $prevent;
 } );
 
 // Country names in the store's own words (delivery areas: West Bank & Jerusalem, Inside)

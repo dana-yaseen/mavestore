@@ -4,6 +4,10 @@
  */
 $nav_link = 'relative py-2 text-[0.68rem] font-semibold uppercase tracking-[0.15em] transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-champagne after:transition-transform hover:after:scale-x-100';
 $shop     = mave_shop_url();
+// Profile icon: the manager goes to her dashboard, everyone else to "my account" (sign in there)
+$is_manager    = current_user_can( 'manage_woocommerce' );
+$account_url   = $is_manager ? admin_url() : wc_get_page_permalink( 'myaccount' );
+$account_label = $is_manager ? 'لوحة التحكم' : ( is_user_logged_in() ? 'حسابي' : 'تسجيل الدخول' );
 $links    = array(
 	'المتجر'        => $shop,
 	'وصل حديثاً'    => add_query_arg( 'orderby', 'date', $shop ),
@@ -37,11 +41,11 @@ $links    = array(
 			</nav>
 			<button class="mave-menu-open flex size-10 items-center justify-start lg:hidden" aria-label="فتح القائمة" aria-controls="mave-menu" aria-expanded="false" type="button"><?php echo mave_icon( 'menu', 'size-5', '1.4' ); ?></button>
 			<a aria-label="MAVE — الصفحة الرئيسية" class="block shrink-0 w-[6.8rem] lg:w-[7.8rem]" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-				<img src="<?php echo esc_url( mave_logo_url() ); ?>" alt="MAVE — حقائب وجمال" class="h-auto w-full object-contain" loading="eager" width="1600" height="987">
+				<img src="<?php echo esc_url( mave_logo_url() ); ?>" alt="MAVE — حقائب وجمال" class="h-auto w-full object-contain" loading="eager" width="1600" height="704">
 			</a>
 			<div class="flex items-center justify-end gap-0.5 sm:gap-1.5">
 				<button class="mave-search-open flex size-9 items-center justify-center transition-colors hover:text-champagne" aria-label="بحث" aria-controls="mave-search" aria-expanded="false" type="button"><?php echo mave_icon( 'search', 'size-[1.1rem]', '1.4' ); ?></button>
-				<a class="hidden size-9 items-center justify-center transition-colors hover:text-champagne sm:flex" aria-label="حسابي" href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>"><?php echo mave_icon( 'user-round', 'size-[1.1rem]', '1.4' ); ?></a>
+				<a class="flex size-9 items-center justify-center transition-colors hover:text-champagne" aria-label="<?php echo esc_attr( $account_label ); ?>" title="<?php echo esc_attr( $account_label ); ?>" href="<?php echo esc_url( $account_url ); ?>"><?php echo mave_icon( 'user-round', 'size-[1.1rem]', '1.4' ); ?></a>
 				<a class="relative flex size-9 items-center justify-center transition-colors hover:text-champagne" aria-label="السلة" href="<?php echo esc_url( wc_get_cart_url() ); ?>"><?php echo mave_icon( 'shopping-bag', 'size-[1.1rem]', '1.4' ); ?><?php mave_cart_count(); ?></a>
 			</div>
 		</div>

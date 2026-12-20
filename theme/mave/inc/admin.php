@@ -59,6 +59,7 @@ function mave_admin_home() {
 		array( 'كل الطلبات', 'تغيير حالة الطلب', admin_url( 'admin.php?page=wc-orders' ), '' ),
 		array( 'صفحات المتجر', 'من نحن، السياسات، الأسئلة', admin_url( 'edit.php?post_type=page' ), '' ),
 		array( 'الزبائن', 'حسابات الزبائن', admin_url( 'users.php?role=customer' ), '' ),
+		array( 'إشعارات الطلبات', mave_notify_settings()['enabled'] ? 'شغّالة على الواتساب' : 'مطفية: شغّليها من هون', admin_url( 'admin.php?page=mave-notify' ), mave_notify_settings()['enabled'] ? '' : 'is-alert' ),
 	);
 	echo '<div class="mave-tiles">';
 	foreach ( $tiles as $t ) {
