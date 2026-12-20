@@ -4,10 +4,10 @@
  */
 $nav_link = 'relative py-2 text-[0.68rem] font-semibold uppercase tracking-[0.15em] transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-champagne after:transition-transform hover:after:scale-x-100';
 $shop     = mave_shop_url();
-// Profile icon: the manager goes to her dashboard, everyone else to "my account" (sign in there)
+// Profile icon: the manager goes to her phone panel (/manage), everyone else to "my account" (sign in there)
 $is_manager    = current_user_can( 'manage_woocommerce' );
-$account_url   = $is_manager ? admin_url() : wc_get_page_permalink( 'myaccount' );
-$account_label = $is_manager ? 'لوحة التحكم' : ( is_user_logged_in() ? 'حسابي' : 'تسجيل الدخول' );
+$account_url   = $is_manager ? mave_manage_url() : wc_get_page_permalink( 'myaccount' );
+$account_label = $is_manager ? 'إدارة المتجر' : ( is_user_logged_in() ? 'حسابي' : 'تسجيل الدخول' );
 $links    = array(
 	'المتجر'        => $shop,
 	'وصل حديثاً'    => add_query_arg( 'orderby', 'date', $shop ),

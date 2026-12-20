@@ -157,6 +157,9 @@ require_once __DIR__ . '/inc/admin.php';
 /* ---------- New order → WhatsApp to the manager ---------- */
 require_once __DIR__ . '/inc/notifications.php';
 
+/* ---------- The manager's phone panel at /manage ---------- */
+require_once __DIR__ . '/inc/manager.php';
+
 /* ---------- WooCommerce behaviour ---------- */
 
 // Cart count in the header updates after "quick add" without a reload
@@ -272,7 +275,7 @@ add_filter( 'woocommerce_checkout_required_field_notice', function ( $notice, $l
 
 // Signing in from the store's "my account" page: the manager lands on her dashboard
 add_filter( 'woocommerce_login_redirect', function ( $redirect, $user ) {
-	return ( $user instanceof WP_User && user_can( $user, 'manage_woocommerce' ) ) ? admin_url() : $redirect;
+	return ( $user instanceof WP_User && user_can( $user, 'manage_woocommerce' ) ) ? mave_manage_url() : $redirect;
 }, 10, 2 );
 // …and WooCommerce must not keep her out of the dashboard
 add_filter( 'woocommerce_prevent_admin_access', function ( $prevent ) {

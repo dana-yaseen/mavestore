@@ -198,7 +198,7 @@ function mave_admin_home() {
 		<div class="mave-head">
 			<div>
 				<h2>أهلاً 👋</h2>
-				<p>من هون بتديري المتجر كله: الطلبات، المنتجات، الأقسام والإعدادات.</p>
+				<p>من هون بتديري المتجر كله: الطلبات، المنتجات، الأقسام والإعدادات. عالجوال أريح من <a href="<?php echo esc_url( mave_manage_url() ); ?>">لوحة الجوال</a>.</p>
 			</div>
 			<div class="mave-actions">
 				<a class="button button-primary button-hero" href="<?php echo esc_url( admin_url( 'post-new.php?post_type=product' ) ); ?>">+ إضافة منتج</a>
@@ -390,12 +390,12 @@ add_action( 'admin_head', function () {
 /* ---------- The manager always lands in the dashboard, never the customer "my account" page ---------- */
 add_action( 'template_redirect', function () {
 	if ( function_exists( 'is_account_page' ) && is_account_page() && current_user_can( 'manage_woocommerce' ) && ! is_wc_endpoint_url( 'customer-logout' ) ) {
-		wp_safe_redirect( admin_url() );
+		wp_safe_redirect( mave_manage_url() );
 		exit;
 	}
 } );
 add_filter( 'login_redirect', function ( $to, $requested, $user ) {
-	return ( $user instanceof WP_User && user_can( $user, 'manage_woocommerce' ) && ( ! $requested || false !== strpos( $requested, 'my-account' ) ) ) ? admin_url() : $to;
+	return ( $user instanceof WP_User && user_can( $user, 'manage_woocommerce' ) && ( ! $requested || false !== strpos( $requested, 'my-account' ) ) ) ? mave_manage_url() : $to;
 }, 10, 3 );
 
 // no comments anywhere on the site

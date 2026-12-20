@@ -1,0 +1,646 @@
+<?php
+/**
+ * Screens of the phone panel (/manage). See inc/manager.php for routing and saving.
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+function mave_mi( $name, $size = 22 ) {
+	$p = array(
+		'home'     => '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+		'orders'   => '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/>',
+		'products' => '<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/>',
+		'cats'     => '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+		'more'     => '<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
+		'phone'    => '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+		'chat'     => '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+		'back'     => '<path d="m9 18 6-6-6-6"/>',
+		'next'     => '<path d="m15 18-6-6 6-6"/>',
+		'truck'    => '<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
+		'check'    => '<path d="M20 6 9 17l-5-5"/>',
+		'camera'   => '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
+		'trash'    => '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+		'store'    => '<path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/>',
+		'logout'   => '<path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>',
+		'user'     => '<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+		'bell'     => '<path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/>',
+		'page'     => '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+		'monitor'  => '<rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/>',
+		'plus'     => '<path d="M5 12h14"/><path d="M12 5v14"/>',
+		'search'   => '<path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/>',
+		'pin'      => '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+		'lock'     => '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+		'x'        => '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+	);
+	return '<svg class="mi" width="' . (int) $size . '" height="' . (int) $size . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . ( $p[ $name ] ?? '' ) . '</svg>';
+}
+
+function mave_m_money( $v ) {
+	return wp_strip_all_tags( wc_price( $v ) );
+}
+
+function mave_m_nonce() {
+	return '<input type="hidden" name="_mave" value="' . esc_attr( wp_create_nonce( 'mave_manage' ) ) . '">';
+}
+
+function mave_m_ago( $date ) {
+	if ( ! $date ) {
+		return '';
+	}
+	$diff = time() - $date->getTimestamp();
+	if ( $diff < 3600 ) {
+		return 'قبل ' . max( 1, (int) round( $diff / 60 ) ) . ' دقيقة';
+	}
+	if ( $diff < 86400 ) {
+		$h = (int) round( $diff / 3600 );
+		return 1 === $h ? 'قبل ساعة' : 'قبل ' . $h . ' ساعات';
+	}
+	return $date->date_i18n( 'j/n' );
+}
+
+function mave_m_status_chip( $status ) {
+	$label = wc_get_order_status_name( $status );
+	return '<span class="m-chip is-' . esc_attr( $status ) . '">' . esc_html( $label ) . '</span>';
+}
+
+function mave_m_order_card( WC_Order $o ) {
+	$area = WC()->countries->get_countries()[ $o->get_billing_country() ] ?? '';
+	?>
+	<a class="m-row" href="<?php echo esc_url( mave_manage_url( 'order', array( 'id' => $o->get_id() ) ) ); ?>">
+		<div class="m-row-main">
+			<strong><?php echo esc_html( $o->get_billing_first_name() ?: 'بدون اسم' ); ?> <span class="m-num">#<?php echo esc_html( $o->get_order_number() ); ?></span></strong>
+			<span><?php echo esc_html( implode( ' · ', array_filter( array( $o->get_billing_city(), $area ) ) ) ); ?></span>
+		</div>
+		<div class="m-row-side">
+			<b><?php echo esc_html( mave_m_money( $o->get_total() ) ); ?></b>
+			<?php echo mave_m_status_chip( $o->get_status() ); // phpcs:ignore ?>
+			<small><?php echo esc_html( mave_m_ago( $o->get_date_created() ) ); ?></small>
+		</div>
+	</a>
+	<?php
+}
+
+function mave_m_stock_text( WC_Product $p ) {
+	if ( 'publish' !== $p->get_status() ) {
+		return array( 'مخفي', 'is-hidden' );
+	}
+	if ( $p->is_type( 'variable' ) ) {
+		$total = 0;
+		$out   = 0;
+		foreach ( $p->get_children() as $c ) {
+			$v = wc_get_product( $c );
+			if ( $v ) {
+				$q      = (int) $v->get_stock_quantity();
+				$total += max( 0, $q );
+				$out   += $q <= 0 ? 1 : 0;
+			}
+		}
+		$n = count( $p->get_children() );
+		if ( ! $total ) {
+			return array( 'خلص', 'is-out' );
+		}
+		return array( $total . ' قطعة · ' . $n . ' ألوان' . ( $out ? ' (' . $out . ' خلص)' : '' ), $out ? 'is-low' : '' );
+	}
+	$q = (int) $p->get_stock_quantity();
+	if ( $q <= 0 ) {
+		return array( 'خلص', 'is-out' );
+	}
+	return array( $q . ' قطعة', $q <= 2 ? 'is-low' : '' );
+}
+
+/* ================= Page shell ================= */
+function mave_manage_render() {
+	$v    = sanitize_key( $_GET['v'] ?? 'home' );
+	$tabs = array(
+		'home'     => array( 'الرئيسية', 'home', array( 'home' ) ),
+		'orders'   => array( 'الطلبات', 'orders', array( 'orders', 'order' ) ),
+		'products' => array( 'المنتجات', 'products', array( 'products', 'product' ) ),
+		'cats'     => array( 'الأقسام', 'cats', array( 'cats', 'cat' ) ),
+		'more'     => array( 'المزيد', 'more', array( 'more', 'delivery' ) ),
+	);
+	$views = array( 'home', 'orders', 'order', 'products', 'product', 'cats', 'cat', 'more', 'delivery' );
+	if ( ! in_array( $v, $views, true ) ) {
+		$v = 'home';
+	}
+	$new = mave_admin_count( 'processing' );
+	$msg = mave_manage_take_msg();
+	$uri = get_template_directory_uri();
+	$ver = fn( $f ) => (string) filemtime( get_template_directory() . '/' . $f );
+	?><!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F8F5F0">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MAVE">
+<title>إدارة المتجر — MAVE</title>
+<link rel="manifest" href="<?php echo esc_url( mave_manage_url( 'manifest' ) ); ?>">
+<link rel="apple-touch-icon" href="<?php echo esc_url( mave_img( 'icon-512.png' ) ); ?>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600&family=Tajawal:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="<?php echo esc_url( $uri . '/assets/manage.css?v=' . $ver( 'assets/manage.css' ) ); ?>">
+</head>
+<body class="m-view-<?php echo esc_attr( $v ); ?>">
+<header class="m-top">
+	<a class="m-logo" href="<?php echo esc_url( mave_manage_url() ); ?>" aria-label="الرئيسية"><img src="<?php echo esc_url( mave_logo_url() ); ?>" alt="MAVE" width="96" height="42"></a>
+	<a class="m-top-link" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo mave_mi( 'store', 18 ); // phpcs:ignore ?> عرض المتجر</a>
+</header>
+<?php if ( $msg ) : ?>
+	<div class="m-toast<?php echo $msg[1] ? ' is-bad' : ''; ?>" role="status"><?php echo esc_html( $msg[0] ); ?></div>
+<?php endif; ?>
+<main class="m-main">
+	<?php call_user_func( 'mave_m_view_' . $v ); ?>
+</main>
+<nav class="m-tabs" aria-label="أقسام الإدارة">
+	<?php foreach ( $tabs as $key => $t ) : ?>
+		<a href="<?php echo esc_url( mave_manage_url( 'home' === $key ? '' : $key ) ); ?>" class="<?php echo in_array( $v, $t[2], true ) ? 'is-on' : ''; ?>"<?php echo in_array( $v, $t[2], true ) ? ' aria-current="page"' : ''; ?>>
+			<?php echo mave_mi( $t[1] ); // phpcs:ignore ?>
+			<span><?php echo esc_html( $t[0] ); ?></span>
+			<?php if ( 'orders' === $key && $new ) : ?><em class="m-badge"><?php echo (int) $new; ?></em><?php endif; ?>
+		</a>
+	<?php endforeach; ?>
+</nav>
+<script src="<?php echo esc_url( $uri . '/assets/manage.js?v=' . $ver( 'assets/manage.js' ) ); ?>" defer></script>
+</body>
+</html>
+	<?php
+}
+
+function mave_m_head( $title, $back = '', $action = '' ) {
+	echo '<div class="m-head">';
+	if ( $back ) {
+		echo '<a class="m-back" href="' . esc_url( $back ) . '" aria-label="رجوع">' . mave_mi( 'back' ) . '</a>'; // phpcs:ignore
+	}
+	echo '<h1>' . esc_html( $title ) . '</h1>';
+	echo $action; // phpcs:ignore -- built by the caller with escaping
+	echo '</div>';
+}
+
+/* ================= الرئيسية ================= */
+function mave_m_view_home() {
+	$tz          = wp_timezone();
+	[ $sd, $nd ] = mave_admin_sales( ( new DateTime( 'today', $tz ) )->getTimestamp() );
+	[ $sm, $nm ] = mave_admin_sales( ( new DateTime( 'first day of this month 00:00', $tz ) )->getTimestamp() );
+	$new         = mave_admin_count( 'processing' );
+	$shipping    = mave_admin_count( 'shipping' );
+	$out         = wc_get_products( array( 'limit' => -1, 'return' => 'ids', 'stock_status' => 'outofstock', 'status' => 'publish' ) );
+	$user        = wp_get_current_user();
+	$hour        = (int) wp_date( 'G' );
+	$hello       = $hour < 12 ? 'صباح الخير' : 'مساء الخير';
+	?>
+	<section class="m-hello">
+		<p><?php echo esc_html( $hello ); ?> 🤍</p>
+		<h1>متجر MAVE</h1>
+	</section>
+
+	<a class="m-hero" href="<?php echo esc_url( mave_manage_url( 'orders' ) ); ?>">
+		<span>طلبات جديدة</span>
+		<b><?php echo (int) $new; ?></b>
+		<small><?php echo $new ? 'بحاجة تأكيد مع الزبونة' : 'ما في طلبات بتستنى'; ?></small>
+		<?php echo mave_mi( 'next', 20 ); // phpcs:ignore ?>
+	</a>
+
+	<div class="m-stats">
+		<div><span>مبيعات اليوم</span><b><?php echo esc_html( mave_m_money( $sd ) ); ?></b><small><?php echo (int) $nd; ?> طلب</small></div>
+		<div><span>مبيعات الشهر</span><b><?php echo esc_html( mave_m_money( $sm ) ); ?></b><small><?php echo (int) $nm; ?> طلب</small></div>
+		<a href="<?php echo esc_url( mave_manage_url( 'orders', array( 's' => 'shipping' ) ) ); ?>"><span>قيد التوصيل</span><b><?php echo (int) $shipping; ?></b><small>طرد</small></a>
+		<a href="<?php echo esc_url( mave_manage_url( 'products', array( 'f' => 'out' ) ) ); ?>"><span>خلصوا</span><b><?php echo count( $out ); ?></b><small>منتج</small></a>
+	</div>
+
+	<a class="m-btn is-primary is-block" href="<?php echo esc_url( mave_manage_url( 'product', array( 'new' => 1 ) ) ); ?>"><?php echo mave_mi( 'plus', 20 ); // phpcs:ignore ?> إضافة منتج جديد</a>
+
+	<h2 class="m-h2">آخر الطلبات <a href="<?php echo esc_url( mave_manage_url( 'orders', array( 's' => 'all' ) ) ); ?>">الكل</a></h2>
+	<?php
+	$latest = wc_get_orders( array( 'limit' => 5, 'orderby' => 'date', 'order' => 'DESC', 'status' => array_keys( wc_get_order_statuses() ) ) );
+	if ( $latest ) {
+		echo '<div class="m-list">';
+		foreach ( $latest as $o ) {
+			mave_m_order_card( $o );
+		}
+		echo '</div>';
+	} else {
+		echo '<p class="m-empty">لسا ما في طلبات. أول ما تيجي بتطلع هون.</p>';
+	}
+}
+
+/* ================= الطلبات ================= */
+function mave_m_view_orders() {
+	$s     = sanitize_key( $_GET['s'] ?? 'processing' );
+	$tabs  = array(
+		'processing' => 'جديدة',
+		'shipping'   => 'قيد التوصيل',
+		'completed'  => 'تم التسليم',
+		'all'        => 'الكل',
+	);
+	$s     = isset( $tabs[ $s ] ) ? $s : 'processing';
+	$page  = max( 1, absint( $_GET['p'] ?? 1 ) );
+	$per   = 20;
+	mave_m_head( 'الطلبات' );
+	echo '<div class="m-seg" role="tablist">';
+	foreach ( $tabs as $key => $label ) {
+		$count = 'all' === $key ? '' : ' <em>' . mave_admin_count( $key ) . '</em>';
+		printf( '<a role="tab" href="%s" class="%s">%s%s</a>', esc_url( mave_manage_url( 'orders', array( 's' => $key ) ) ), $key === $s ? 'is-on' : '', esc_html( $label ), $count ); // phpcs:ignore
+	}
+	echo '</div>';
+	$status = 'all' === $s ? array_keys( wc_get_order_statuses() ) : array( 'wc-' . $s );
+	$res    = wc_get_orders( array( 'status' => $status, 'limit' => $per, 'paged' => $page, 'paginate' => true, 'orderby' => 'date', 'order' => 'DESC' ) );
+	if ( ! $res->orders ) {
+		$empty = array(
+			'processing' => 'ما في طلبات جديدة. ✓',
+			'shipping'   => 'ما في طرود بالطريق.',
+			'completed'  => 'لسا ما في طلبات مسلّمة.',
+			'all'        => 'لسا ما في طلبات.',
+		);
+		echo '<p class="m-empty">' . esc_html( $empty[ $s ] ) . '</p>';
+		return;
+	}
+	echo '<div class="m-list">';
+	foreach ( $res->orders as $o ) {
+		mave_m_order_card( $o );
+	}
+	echo '</div>';
+	if ( $res->max_num_pages > $page ) {
+		printf( '<a class="m-btn is-block" href="%s">طلبات أقدم</a>', esc_url( mave_manage_url( 'orders', array( 's' => $s, 'p' => $page + 1 ) ) ) );
+	}
+}
+
+function mave_m_view_order() {
+	$o = wc_get_order( absint( $_GET['id'] ?? 0 ) );
+	if ( ! $o || $o instanceof WC_Order_Refund ) {
+		mave_m_head( 'الطلب', mave_manage_url( 'orders' ) );
+		echo '<p class="m-empty">ما لقيت هاد الطلب.</p>';
+		return;
+	}
+	$status = $o->get_status();
+	$phone  = $o->get_billing_phone();
+	$area   = WC()->countries->get_countries()[ $o->get_billing_country() ] ?? '';
+	$wa     = 'https://wa.me/' . mave_manage_wa_number( $phone ) . '?text=' . rawurlencode( 'مرحبا ' . $o->get_billing_first_name() . '، معك MAVE بخصوص طلبك #' . $o->get_order_number() . ' 🤍' );
+	mave_m_head( 'طلب #' . $o->get_order_number(), mave_manage_url( 'orders', array( 's' => in_array( $status, array( 'processing', 'shipping', 'completed' ), true ) ? $status : 'all' ) ), mave_m_status_chip( $status ) );
+	?>
+	<section class="m-card">
+		<p class="m-label">الزبونة</p>
+		<h2 class="m-name"><?php echo esc_html( $o->get_billing_first_name() ); ?></h2>
+		<p class="m-line" dir="ltr"><?php echo esc_html( $phone ); ?></p>
+		<div class="m-two">
+			<a class="m-btn" href="tel:<?php echo esc_attr( preg_replace( '/[^\d+]/', '', $phone ) ); ?>"><?php echo mave_mi( 'phone', 18 ); // phpcs:ignore ?> اتصال</a>
+			<a class="m-btn" href="<?php echo esc_url( $wa ); ?>" target="_blank" rel="noopener"><?php echo mave_mi( 'chat', 18 ); // phpcs:ignore ?> واتساب</a>
+		</div>
+		<p class="m-label">العنوان</p>
+		<p class="m-line"><?php echo mave_mi( 'pin', 16 ); // phpcs:ignore ?> <?php echo esc_html( implode( '، ', array_filter( array( $area, $o->get_billing_city(), $o->get_billing_address_1() ) ) ) ); ?></p>
+		<?php if ( $o->get_customer_note() ) : ?>
+			<p class="m-label">ملاحظة الزبونة</p>
+			<p class="m-note"><?php echo esc_html( $o->get_customer_note() ); ?></p>
+		<?php endif; ?>
+	</section>
+
+	<section class="m-card">
+		<p class="m-label">المنتجات</p>
+		<ul class="m-items">
+			<?php
+			foreach ( $o->get_items() as $item ) :
+				$p    = $item->get_product();
+				$img  = $p ? wp_get_attachment_image_url( $p->get_image_id() ?: ( $p->get_parent_id() ? wc_get_product( $p->get_parent_id() )->get_image_id() : 0 ), 'thumbnail' ) : '';
+				$meta = array();
+				foreach ( $item->get_formatted_meta_data() as $m ) {
+					$meta[] = wp_strip_all_tags( $m->display_value );
+				}
+				?>
+				<li>
+					<?php if ( $img ) : ?><img src="<?php echo esc_url( $img ); ?>" alt="" width="56" height="56" loading="lazy"><?php else : ?><span class="m-noimg"></span><?php endif; ?>
+					<div><strong><?php echo esc_html( wp_strip_all_tags( $item->get_name() ) ); ?></strong><?php if ( $meta ) : ?><span>اللون: <?php echo esc_html( implode( '، ', $meta ) ); ?></span><?php endif; ?></div>
+					<b>× <?php echo (int) $item->get_quantity(); ?><small><?php echo esc_html( mave_m_money( $item->get_total() ) ); ?></small></b>
+				</li>
+			<?php endforeach; ?>
+		</ul>
+		<dl class="m-sum">
+			<div><dt>المنتجات</dt><dd><?php echo esc_html( mave_m_money( $o->get_subtotal() ) ); ?></dd></div>
+			<div><dt><?php echo esc_html( $o->get_shipping_method() ?: 'التوصيل' ); ?></dt><dd><?php echo esc_html( mave_m_money( $o->get_shipping_total() ) ); ?></dd></div>
+			<div class="is-total"><dt>المجموع (عند الاستلام)</dt><dd><?php echo esc_html( mave_m_money( $o->get_total() ) ); ?></dd></div>
+		</dl>
+	</section>
+
+	<section class="m-card m-steps">
+		<?php
+		$steps = array(
+			'processing' => array( array( 'shipping', 'تأكدت وانبعت ← قيد التوصيل', 'truck', 'is-primary' ) ),
+			'shipping'   => array( array( 'completed', 'وصل وتم الدفع ← تم التسليم', 'check', 'is-primary' ) ),
+			'completed'  => array(),
+			'cancelled'  => array( array( 'processing', 'رجّعي الطلب لـ«جديد»', 'orders', '' ) ),
+		);
+		$own  = $steps[ $status ] ?? array( array( 'processing', 'رجّعي الطلب لـ«جديد»', 'orders', '' ) );
+		if ( 'completed' === $status ) {
+			echo '<p class="m-done">' . mave_mi( 'check', 18 ) . ' انسلّم الطلب وانحسب بالمبيعات.</p>'; // phpcs:ignore
+		}
+		foreach ( $own as $st ) :
+			?>
+			<form method="post"><?php echo mave_m_nonce(); // phpcs:ignore ?><input type="hidden" name="do" value="order_status"><input type="hidden" name="id" value="<?php echo (int) $o->get_id(); ?>"><input type="hidden" name="status" value="<?php echo esc_attr( $st[0] ); ?>">
+				<button class="m-btn is-block <?php echo esc_attr( $st[3] ); ?>"><?php echo mave_mi( $st[2], 20 ); // phpcs:ignore ?> <?php echo esc_html( $st[1] ); ?></button>
+			</form>
+		<?php endforeach; ?>
+		<?php if ( in_array( $status, array( 'processing', 'shipping' ), true ) ) : ?>
+			<form method="post" data-confirm="أكيد بدك تلغي الطلب؟ القطع بترجع للمخزون."><?php echo mave_m_nonce(); // phpcs:ignore ?><input type="hidden" name="do" value="order_status"><input type="hidden" name="id" value="<?php echo (int) $o->get_id(); ?>"><input type="hidden" name="status" value="cancelled">
+				<button class="m-btn is-block is-quiet"><?php echo mave_mi( 'x', 18 ); // phpcs:ignore ?> إلغاء الطلب</button>
+			</form>
+		<?php endif; ?>
+		<?php if ( 'completed' === $status ) : ?>
+			<form method="post"><?php echo mave_m_nonce(); // phpcs:ignore ?><input type="hidden" name="do" value="order_status"><input type="hidden" name="id" value="<?php echo (int) $o->get_id(); ?>"><input type="hidden" name="status" value="shipping">
+				<button class="m-btn is-block is-quiet">رجّعيه لـ«قيد التوصيل»</button>
+			</form>
+		<?php endif; ?>
+	</section>
+
+	<section class="m-card">
+		<p class="m-label">ملاحظات (إلك بس)</p>
+		<?php
+		foreach ( wc_get_order_notes( array( 'order_id' => $o->get_id(), 'type' => 'internal' ) ) as $n ) {
+			if ( ! $n->added_by || 'system' === $n->added_by ) {
+				continue;
+			}
+			echo '<p class="m-note">' . esc_html( wp_strip_all_tags( $n->content ) ) . '<small>' . esc_html( $n->date_created->date_i18n( 'j/n g:i' ) ) . '</small></p>';
+		}
+		?>
+		<form method="post" class="m-form"><?php echo mave_m_nonce(); // phpcs:ignore ?><input type="hidden" name="do" value="order_note"><input type="hidden" name="id" value="<?php echo (int) $o->get_id(); ?>">
+			<textarea name="note" rows="2" placeholder="مثلاً: بدها التوصيل بعد الساعة 5"></textarea>
+			<button class="m-btn is-block">حفظ الملاحظة</button>
+		</form>
+	</section>
+	<p class="m-meta">انطلب <?php echo esc_html( $o->get_date_created() ? $o->get_date_created()->date_i18n( 'j F Y، g:i a' ) : '' ); ?></p>
+	<?php
+}
+
+/* ================= المنتجات ================= */
+function mave_m_view_products() {
+	$q    = sanitize_text_field( wp_unslash( $_GET['q'] ?? '' ) );
+	$cat  = absint( $_GET['cat'] ?? 0 );
+	$f    = sanitize_key( $_GET['f'] ?? '' );
+	$args = array( 'limit' => -1, 'status' => array( 'publish', 'draft', 'pending', 'private' ), 'orderby' => 'date', 'order' => 'DESC' );
+	if ( $q ) {
+		$args['s'] = $q;
+	}
+	if ( $cat ) {
+		$term             = get_term( $cat, 'product_cat' );
+		$args['category'] = $term && ! is_wp_error( $term ) ? array( $term->slug ) : array();
+	}
+	if ( 'out' === $f ) {
+		$args['stock_status'] = 'outofstock';
+	}
+	$products = wc_get_products( $args );
+	mave_m_head( 'المنتجات', '', '<a class="m-head-btn" href="' . esc_url( mave_manage_url( 'product', array( 'new' => 1 ) ) ) . '">' . mave_mi( 'plus', 18 ) . ' منتج</a>' );
+	?>
+	<form class="m-search" method="get" action="<?php echo esc_url( mave_manage_url() ); ?>">
+		<input type="hidden" name="v" value="products">
+		<?php echo mave_mi( 'search', 18 ); // phpcs:ignore ?>
+		<input type="search" name="q" value="<?php echo esc_attr( $q ); ?>" placeholder="ابحثي عن منتج" aria-label="بحث">
+	</form>
+	<div class="m-chips">
+		<a href="<?php echo esc_url( mave_manage_url( 'products' ) ); ?>" class="<?php echo ! $cat && ! $f ? 'is-on' : ''; ?>">الكل</a>
+		<a href="<?php echo esc_url( mave_manage_url( 'products', array( 'f' => 'out' ) ) ); ?>" class="<?php echo 'out' === $f ? 'is-on' : ''; ?>">خلصوا</a>
+		<?php foreach ( get_terms( array( 'taxonomy' => 'product_cat', 'hide_empty' => false, 'exclude' => array( (int) get_option( 'default_product_cat' ) ) ) ) as $t ) : ?>
+			<a href="<?php echo esc_url( mave_manage_url( 'products', array( 'cat' => $t->term_id ) ) ); ?>" class="<?php echo $cat === $t->term_id ? 'is-on' : ''; ?>"><?php echo esc_html( $t->name ); ?></a>
+		<?php endforeach; ?>
+	</div>
+	<?php
+	if ( ! $products ) {
+		echo '<p class="m-empty">' . ( $q ? 'ما لقيت منتج بهالاسم.' : 'ما في منتجات هون.' ) . '</p>';
+		return;
+	}
+	echo '<p class="m-count">' . count( $products ) . ' منتج</p><div class="m-list">';
+	foreach ( $products as $p ) {
+		[ $stock, $cls ] = mave_m_stock_text( $p );
+		$img             = wp_get_attachment_image_url( $p->get_image_id(), 'thumbnail' );
+		?>
+		<a class="m-row m-prod" href="<?php echo esc_url( mave_manage_url( 'product', array( 'id' => $p->get_id() ) ) ); ?>">
+			<?php if ( $img ) : ?><img src="<?php echo esc_url( $img ); ?>" alt="" width="60" height="60" loading="lazy"><?php else : ?><span class="m-noimg"><?php echo mave_mi( 'camera', 20 ); // phpcs:ignore ?></span><?php endif; ?>
+			<div class="m-row-main">
+				<strong><?php echo esc_html( $p->get_name() ); ?></strong>
+				<span class="m-stock <?php echo esc_attr( $cls ); ?>"><?php echo esc_html( $stock ); ?></span>
+			</div>
+			<div class="m-row-side"><b><?php echo wp_kses_post( wp_strip_all_tags( $p->get_price_html() ) ); ?></b></div>
+		</a>
+		<?php
+	}
+	echo '</div>';
+}
+
+function mave_m_view_product() {
+	$new = ! empty( $_GET['new'] );
+	$p   = $new ? null : wc_get_product( absint( $_GET['id'] ?? 0 ) );
+	if ( ! $new && ( ! $p || $p->is_type( 'variation' ) ) ) {
+		mave_m_head( 'منتج', mave_manage_url( 'products' ) );
+		echo '<p class="m-empty">ما لقيت هاد المنتج.</p>';
+		return;
+	}
+	$is_var  = $p && $p->is_type( 'variable' );
+	$cats    = get_terms( array( 'taxonomy' => 'product_cat', 'hide_empty' => false ) );
+	$cur_cat = $p ? ( $p->get_category_ids()[0] ?? 0 ) : absint( $_GET['cat'] ?? 0 );
+	$price   = $p ? ( $is_var ? (string) ( wc_get_product( $p->get_children()[0] ?? 0 ) ? wc_get_product( $p->get_children()[0] )->get_regular_price() : '' ) : $p->get_regular_price() ) : '';
+	$sale    = $p ? ( $is_var ? (string) ( wc_get_product( $p->get_children()[0] ?? 0 ) ? wc_get_product( $p->get_children()[0] )->get_sale_price() : '' ) : $p->get_sale_price() ) : '';
+	$main    = $p ? wp_get_attachment_image_url( $p->get_image_id(), 'medium_large' ) : '';
+	mave_m_head( $new ? 'منتج جديد' : 'تعديل المنتج', mave_manage_url( 'products' ), $p && 'publish' === $p->get_status() ? '<a class="m-head-btn" href="' . esc_url( get_permalink( $p->get_id() ) ) . '" target="_blank" rel="noopener">بالمتجر ↗</a>' : '' );
+	?>
+	<form method="post" enctype="multipart/form-data" class="m-form m-product-form">
+		<?php echo mave_m_nonce(); // phpcs:ignore ?>
+		<input type="hidden" name="do" value="product_save">
+		<input type="hidden" name="id" value="<?php echo $p ? (int) $p->get_id() : 0; ?>">
+
+		<section class="m-card">
+			<p class="m-label">الصورة الرئيسية</p>
+			<label class="m-photo">
+				<?php if ( $main ) : ?><img src="<?php echo esc_url( $main ); ?>" alt="" data-preview><?php else : ?><img alt="" data-preview hidden><span class="m-photo-empty"><?php echo mave_mi( 'camera', 28 ); // phpcs:ignore ?>اختاري صورة</span><?php endif; ?>
+				<input type="file" name="main_photo" accept="image/*" data-preview-input>
+				<span class="m-photo-btn"><?php echo mave_mi( 'camera', 16 ); // phpcs:ignore ?> <?php echo $main ? 'تغيير الصورة' : 'إضافة صورة'; ?></span>
+			</label>
+			<p class="m-hint">صورة على خلفية بيضا أو رمادية فاتحة بتصير لحالها على خلفية MAVE.</p>
+
+			<p class="m-label">صور إضافية</p>
+			<div class="m-gallery">
+				<?php
+				foreach ( $p ? $p->get_gallery_image_ids() : array() as $gid ) :
+					$g = wp_get_attachment_image_url( $gid, 'thumbnail' );
+					if ( ! $g ) {
+						continue;
+					}
+					?>
+					<label class="m-g"><img src="<?php echo esc_url( $g ); ?>" alt=""><input type="checkbox" name="gallery_remove[]" value="<?php echo (int) $gid; ?>"><span class="m-g-x" title="شيليها"><?php echo mave_mi( 'x', 14 ); // phpcs:ignore ?></span></label>
+				<?php endforeach; ?>
+				<label class="m-g m-g-add"><?php echo mave_mi( 'plus', 22 ); // phpcs:ignore ?><input type="file" name="gallery[]" accept="image/*" multiple data-count-input><span data-count></span></label>
+			</div>
+		</section>
+
+		<section class="m-card">
+			<label class="m-field"><span>اسم المنتج</span><input type="text" name="name" required value="<?php echo esc_attr( $p ? $p->get_name() : '' ); ?>" placeholder="مثلاً: شنطة كتف جلد"></label>
+			<div class="m-two">
+				<label class="m-field"><span>السعر (₪)</span><input type="text" name="price" inputmode="decimal" value="<?php echo esc_attr( $price ); ?>" placeholder="0"></label>
+				<label class="m-field"><span>سعر التخفيض</span><input type="text" name="sale" inputmode="decimal" value="<?php echo esc_attr( $sale ); ?>" placeholder="اختياري"></label>
+			</div>
+			<label class="m-field"><span>القسم</span>
+				<select name="cat">
+					<?php foreach ( $cats as $t ) : ?>
+						<option value="<?php echo (int) $t->term_id; ?>" <?php selected( $cur_cat, $t->term_id ); ?>><?php echo esc_html( $t->name ); ?></option>
+					<?php endforeach; ?>
+				</select>
+			</label>
+			<label class="m-field" data-simple-only<?php echo $is_var ? ' hidden' : ''; ?>><span>الكمية بالمخزون</span><input type="number" name="qty" min="0" inputmode="numeric" value="<?php echo $p && ! $is_var ? (int) $p->get_stock_quantity() : 1; ?>"></label>
+			<label class="m-switch"><input type="checkbox" name="visible" value="1" <?php checked( ! $p || 'publish' === $p->get_status() ); ?>><span></span> ظاهر بالمتجر</label>
+		</section>
+
+		<section class="m-card">
+			<p class="m-label">الألوان <small>(إذا المنتج إله أكتر من لون)</small></p>
+			<div class="m-colours" data-colours>
+				<?php
+				if ( $is_var ) :
+					$key = 'attribute_' . sanitize_title( MAVE_COLOUR );
+					foreach ( $p->get_children() as $vid ) :
+						$v = wc_get_product( $vid );
+						if ( ! $v ) {
+							continue;
+						}
+						$vimg  = wp_get_attachment_image_url( $v->get_image_id(), 'thumbnail' );
+						$vname = $v->get_attributes()[ sanitize_title( MAVE_COLOUR ) ] ?? '';
+						$own   = $v->get_regular_price() !== $price ? $v->get_regular_price() : '';
+						?>
+						<div class="m-colour">
+							<label class="m-colour-img"><?php if ( $vimg ) : ?><img src="<?php echo esc_url( $vimg ); ?>" alt="" data-preview><?php else : ?><img alt="" data-preview hidden><?php echo mave_mi( 'camera', 18 ); // phpcs:ignore ?><?php endif; ?><input type="file" name="colour_photo[<?php echo (int) $vid; ?>]" accept="image/*" data-preview-input></label>
+							<div class="m-colour-fields">
+								<input type="text" name="colours[<?php echo (int) $vid; ?>][name]" value="<?php echo esc_attr( $vname ); ?>" placeholder="اسم اللون" aria-label="اسم اللون">
+								<div class="m-two">
+									<label><span>الكمية</span><input type="number" min="0" inputmode="numeric" name="colours[<?php echo (int) $vid; ?>][qty]" value="<?php echo (int) $v->get_stock_quantity(); ?>"></label>
+									<label><span>سعر مختلف؟</span><input type="text" inputmode="decimal" name="colours[<?php echo (int) $vid; ?>][price]" value="<?php echo esc_attr( $own ); ?>" placeholder="نفس السعر"></label>
+								</div>
+							</div>
+							<label class="m-colour-del" title="احذفي اللون"><input type="checkbox" name="colours[<?php echo (int) $vid; ?>][remove]" value="1"><?php echo mave_mi( 'trash', 18 ); // phpcs:ignore ?></label>
+						</div>
+						<?php
+					endforeach;
+				endif;
+				?>
+			</div>
+			<template data-colour-template>
+				<div class="m-colour is-new">
+					<label class="m-colour-img"><img alt="" data-preview hidden><?php echo mave_mi( 'camera', 18 ); // phpcs:ignore ?><input type="file" name="new_colour_photo[__i__]" accept="image/*" data-preview-input></label>
+					<div class="m-colour-fields">
+						<input type="text" name="new_colours[__i__][name]" placeholder="اسم اللون" aria-label="اسم اللون">
+						<div class="m-two">
+							<label><span>الكمية</span><input type="number" min="0" inputmode="numeric" name="new_colours[__i__][qty]" value="1"></label>
+							<label><span>سعر مختلف؟</span><input type="text" inputmode="decimal" name="new_colours[__i__][price]" placeholder="نفس السعر"></label>
+						</div>
+					</div>
+					<button type="button" class="m-colour-del" data-remove-new title="شيلي"><?php echo mave_mi( 'x', 18 ); // phpcs:ignore ?></button>
+				</div>
+			</template>
+			<button type="button" class="m-btn is-block is-dashed" data-add-colour><?php echo mave_mi( 'plus', 18 ); // phpcs:ignore ?> إضافة لون</button>
+		</section>
+
+		<section class="m-card">
+			<label class="m-field"><span>وصف قصير <small>(بيطلع جنب السعر)</small></span><textarea name="short" rows="2"><?php echo esc_textarea( $p ? wp_strip_all_tags( $p->get_short_description() ) : '' ); ?></textarea></label>
+			<label class="m-field"><span>التفاصيل <small>(المقاس، الخامة، Copy One…)</small></span><textarea name="desc" rows="4"><?php echo esc_textarea( $p ? wp_strip_all_tags( $p->get_description() ) : '' ); ?></textarea></label>
+		</section>
+
+		<div class="m-savebar"><button class="m-btn is-primary is-block" data-saving="عم يحفظ…">حفظ المنتج</button></div>
+	</form>
+
+	<?php if ( $p ) : ?>
+		<form method="post" class="m-danger" data-confirm="أكيد بدك تحذفي المنتج؟ بيضل بسلة المهملات 30 يوم.">
+			<?php echo mave_m_nonce(); // phpcs:ignore ?><input type="hidden" name="do" value="product_trash"><input type="hidden" name="id" value="<?php echo (int) $p->get_id(); ?>">
+			<button class="m-btn is-block is-quiet"><?php echo mave_mi( 'trash', 18 ); // phpcs:ignore ?> حذف المنتج</button>
+		</form>
+	<?php endif; ?>
+	<?php
+}
+
+/* ================= الأقسام ================= */
+function mave_m_view_cats() {
+	mave_m_head( 'الأقسام', '', '<a class="m-head-btn" href="' . esc_url( mave_manage_url( 'cat', array( 'new' => 1 ) ) ) . '">' . mave_mi( 'plus', 18 ) . ' قسم</a>' );
+	$terms = get_terms( array( 'taxonomy' => 'product_cat', 'hide_empty' => false, 'exclude' => array( (int) get_option( 'default_product_cat' ) ) ) );
+	echo '<div class="m-cats">';
+	foreach ( $terms as $t ) {
+		printf(
+			'<a class="m-cat" href="%s"><img src="%s" alt="" loading="lazy"><strong>%s</strong><span>%d منتج</span></a>',
+			esc_url( mave_manage_url( 'cat', array( 'id' => $t->term_id ) ) ),
+			esc_url( mave_category_image( $t ) ),
+			esc_html( $t->name ),
+			(int) $t->count
+		);
+	}
+	echo '</div>';
+}
+
+function mave_m_view_cat() {
+	$new = ! empty( $_GET['new'] );
+	$t   = $new ? null : get_term( absint( $_GET['id'] ?? 0 ), 'product_cat' );
+	if ( ! $new && ( ! $t || is_wp_error( $t ) ) ) {
+		mave_m_head( 'قسم', mave_manage_url( 'cats' ) );
+		echo '<p class="m-empty">ما لقيت هاد القسم.</p>';
+		return;
+	}
+	mave_m_head( $new ? 'قسم جديد' : 'تعديل القسم', mave_manage_url( 'cats' ) );
+	?>
+	<form method="post" enctype="multipart/form-data" class="m-form">
+		<?php echo mave_m_nonce(); // phpcs:ignore ?><input type="hidden" name="do" value="cat_save"><input type="hidden" name="id" value="<?php echo $t ? (int) $t->term_id : 0; ?>">
+		<section class="m-card">
+			<label class="m-photo is-wide">
+				<?php if ( $t ) : ?><img src="<?php echo esc_url( mave_category_image( $t ) ); ?>" alt="" data-preview><?php else : ?><img alt="" data-preview hidden><span class="m-photo-empty"><?php echo mave_mi( 'camera', 28 ); // phpcs:ignore ?>صورة القسم</span><?php endif; ?>
+				<input type="file" name="photo" accept="image/*" data-preview-input>
+				<span class="m-photo-btn"><?php echo mave_mi( 'camera', 16 ); // phpcs:ignore ?> <?php echo $t ? 'تغيير الصورة' : 'إضافة صورة'; ?></span>
+			</label>
+			<label class="m-field"><span>اسم القسم</span><input type="text" name="name" required value="<?php echo esc_attr( $t ? $t->name : '' ); ?>"></label>
+		</section>
+		<div class="m-savebar"><button class="m-btn is-primary is-block" data-saving="عم يحفظ…">حفظ القسم</button></div>
+	</form>
+	<?php if ( $t ) : ?>
+		<a class="m-btn is-block" href="<?php echo esc_url( mave_manage_url( 'products', array( 'cat' => $t->term_id ) ) ); ?>">منتجات هاد القسم (<?php echo (int) $t->count; ?>)</a>
+		<form method="post" class="m-danger" data-confirm="أكيد بدك تحذفي القسم؟ المنتجات اللي فيه ما بتنحذف.">
+			<?php echo mave_m_nonce(); // phpcs:ignore ?><input type="hidden" name="do" value="cat_delete"><input type="hidden" name="id" value="<?php echo (int) $t->term_id; ?>">
+			<button class="m-btn is-block is-quiet"><?php echo mave_mi( 'trash', 18 ); // phpcs:ignore ?> حذف القسم</button>
+		</form>
+	<?php endif; ?>
+	<?php
+}
+
+/* ================= المزيد ================= */
+function mave_m_view_more() {
+	mave_m_head( 'المزيد' );
+	$links = array(
+		array( 'truck', 'التوصيل وأسعاره', 'الضفة، القدس، الداخل: السعر وتشغيل وإطفاء', mave_manage_url( 'delivery' ) ),
+		array( 'bell', 'إشعارات الطلبات', 'إيميل مع كل طلب، وواتساب (اختياري)', admin_url( 'admin.php?page=mave-notify' ) ),
+		array( 'page', 'صفحات المتجر', 'من نحن، سياسة الإرجاع، الأسئلة، تواصل معنا', admin_url( 'edit.php?post_type=page' ) ),
+		array( 'user', 'حسابي وكلمة السر', 'إيميلك وتغيير كلمة السر', admin_url( 'profile.php' ) ),
+		array( 'store', 'عرض المتجر', 'زي ما بتشوفه الزبونة', home_url( '/' ) ),
+		array( 'monitor', 'لوحة التحكم الكاملة', 'كل إعدادات ووردبريس (أريح من الكمبيوتر)', admin_url() ),
+	);
+	echo '<div class="m-list">';
+	foreach ( $links as $l ) {
+		printf( '<a class="m-row m-link" href="%s">%s<div class="m-row-main"><strong>%s</strong><span>%s</span></div>%s</a>', esc_url( $l[3] ), mave_mi( $l[0] ), esc_html( $l[1] ), esc_html( $l[2] ), mave_mi( 'next', 18 ) ); // phpcs:ignore
+	}
+	echo '</div>';
+	?>
+	<div class="m-card m-install">
+		<p class="m-label">افتحيها زي التطبيق</p>
+		<p>من متصفح الجوال: <strong>مشاركة</strong> (آيفون) أو <strong>⋮</strong> (أندرويد) ← <strong>إضافة إلى الشاشة الرئيسية</strong>. بتصير أيقونة MAVE على الجوال وبتفتح هاي اللوحة دغري.</p>
+	</div>
+	<a class="m-btn is-block is-quiet" href="<?php echo esc_url( wp_logout_url( home_url( '/' ) ) ); ?>"><?php echo mave_mi( 'logout', 18 ); // phpcs:ignore ?> تسجيل الخروج</a>
+	<?php
+}
+
+function mave_m_view_delivery() {
+	mave_m_head( 'التوصيل وأسعاره', mave_manage_url( 'more' ) );
+	$methods = mave_manage_delivery_methods();
+	?>
+	<form method="post" class="m-form">
+		<?php echo mave_m_nonce(); // phpcs:ignore ?><input type="hidden" name="do" value="delivery_save">
+		<section class="m-card">
+			<p class="m-hint">المنطقة المطفية ما بتطلع للزبونة بصفحة الطلب.</p>
+			<?php foreach ( $methods as $iid => $m ) : ?>
+				<div class="m-deliv">
+					<label class="m-switch"><input type="checkbox" name="delivery[<?php echo (int) $iid; ?>][on]" value="1" <?php checked( $m->is_enabled() ); ?>><span></span> <strong><?php echo esc_html( $m->get_title() ); ?></strong></label>
+					<label class="m-price"><input type="text" inputmode="decimal" name="delivery[<?php echo (int) $iid; ?>][cost]" value="<?php echo esc_attr( $m->get_option( 'cost' ) ); ?>" aria-label="سعر <?php echo esc_attr( $m->get_title() ); ?>"> ₪</label>
+				</div>
+			<?php endforeach; ?>
+		</section>
+		<div class="m-savebar"><button class="m-btn is-primary is-block" data-saving="عم يحفظ…">حفظ</button></div>
+	</form>
+	<?php
+}
