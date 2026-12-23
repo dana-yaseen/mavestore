@@ -51,7 +51,7 @@ while ( have_posts() ) :
 					<span class="font-serif text-lg italic text-muted-foreground">MAVE</span>
 				</div>
 				<h1 class="mt-5 font-serif text-5xl font-medium leading-[0.98] tracking-[-0.025em] sm:text-6xl"><?php the_title(); ?></h1>
-				<p class="mt-5 flex items-center gap-3 text-lg"><?php echo wp_kses_post( mave_price( $product ) ); ?></p>
+				<p class="mt-5 flex items-center gap-3 text-lg"><?php echo wp_kses_post( mave_price( $product, true ) ); ?></p>
 				<div class="my-7 h-px bg-border"></div>
 				<?php if ( $product->get_short_description() ) : ?>
 					<div class="text-sm leading-7 text-muted-foreground"><?php echo wp_kses_post( wpautop( $product->get_short_description() ) ); ?></div>

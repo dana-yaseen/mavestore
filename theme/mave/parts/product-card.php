@@ -20,7 +20,8 @@ $btn     = 'absolute inset-x-3 bottom-3 flex min-h-10 translate-y-0 items-center
 		<?php if ( ! $product->is_in_stock() ) : ?>
 			<span class="eyebrow pointer-events-none absolute left-3 top-3 bg-background/90 px-2.5 py-1.5 text-[0.52rem] text-muted-foreground">نفدت الكمية</span>
 		<?php elseif ( $product->is_on_sale() ) : ?>
-			<span class="eyebrow pointer-events-none absolute left-3 top-3 bg-background/90 px-2.5 py-1.5 text-[0.52rem] text-muted-foreground">تخفيض</span>
+			<?php $off = mave_sale_percent( $product ); ?>
+			<span class="eyebrow pointer-events-none absolute left-3 top-3 bg-primary px-2.5 py-1.5 text-[0.52rem] text-primary-foreground"><?php echo $off ? esc_html( 'خصم ' . $off . '%' ) : 'تخفيض'; ?></span>
 		<?php endif; ?>
 		<?php if ( $quick ) : ?>
 			<a href="<?php echo esc_url( $product->add_to_cart_url() ); ?>" data-quantity="1" data-product_id="<?php echo esc_attr( $product->get_id() ); ?>" data-product_sku="<?php echo esc_attr( $product->get_sku() ); ?>" class="<?php echo esc_attr( $btn ); ?> add_to_cart_button ajax_add_to_cart" rel="nofollow" aria-label="<?php echo esc_attr( 'أضيفي ' . $name . ' إلى السلة' ); ?>"><?php echo mave_icon( 'plus', 'size-3.5' ); ?> إضافة سريعة</a>

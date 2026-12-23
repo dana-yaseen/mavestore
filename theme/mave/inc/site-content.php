@@ -10,9 +10,6 @@ const MAVE_SITE_OPTION = 'mave_site_text';
 /** Editable fields, grouped as they appear on the page. Type: text, area, img or cat. */
 function mave_site_fields() {
 	return array(
-		'top'    => array( 'شريط الإعلان فوق الموقع', array(
-			'topbar' => array( 'text', 'الكتابة', 'توصيل لكل الضفة الغربية · الدفع عند الاستلام' ),
-		) ),
 		'hero'   => array( 'الواجهة الأولى (أول ما يفتح الموقع)', array(
 			'hero_img'     => array( 'img', 'الصورة', 'hero-still-life.webp' ),
 			'hero_eyebrow' => array( 'text', 'السطر الصغير فوق', 'MAVE — مختارات كل يوم' ),
@@ -201,7 +198,11 @@ function mave_text_to_page( $text ) {
 			}
 		};
 		foreach ( $lines as $line ) {
-			if ( 0 === strpos( $line, '#' ) ) {
+			if ( preg_match( '/^\[[^\[\]]+\]$/u', $line ) ) {
+				$flush_para();
+				$flush_list();
+				$blocks[] = "<!-- wp:shortcode -->\n" . esc_html( $line ) . "\n<!-- /wp:shortcode -->";
+			} elseif ( 0 === strpos( $line, '#' ) ) {
 				$flush_para();
 				$flush_list();
 				$blocks[] = "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">" . mave_page_inline_to_html( ltrim( $line, '# ' ) ) . "</h2>\n<!-- /wp:heading -->";
@@ -218,6 +219,25 @@ function mave_text_to_page( $text ) {
 	}
 	return implode( "\n\n", $blocks );
 }
+
+/**
+ * [أسعار_التوصيل] in a page: the delivery areas that are on, with today's prices
+ * from التوصيل وأسعاره, so the pages never show an old price.
+ */
+const MAVE_DELIVERY_TAG = 'أسعار_التوصيل';
+
+add_shortcode( MAVE_DELIVERY_TAG, function () {
+	if ( ! function_exists( 'mave_manage_delivery_methods' ) ) {
+		return '';
+	}
+	$li = '';
+	foreach ( mave_manage_delivery_methods() as $m ) {
+		if ( $m->is_enabled() ) {
+			$li .= '<li>' . esc_html( $m->get_title() ) . ': ' . wp_strip_all_tags( wc_price( (float) $m->get_option( 'cost' ) ) ) . '</li>';
+		}
+	}
+	return $li ? '<ul class="wp-block-list">' . $li . '</ul>' : '';
+} );
 
 /** Text pages the manager can edit (not cart, checkout, account or shop). */
 function mave_editable_pages() {

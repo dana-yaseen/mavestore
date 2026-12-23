@@ -220,3 +220,6 @@
 .mave-swatches.is-error { animation: mave-shake .4s ease; }
 @keyframes mave-shake { 0%, 100% { translate: 0; } 25% { translate: -5px; } 50% { translate: 5px; } 75% { translate: -3px; } }
 @media (prefers-reduced-motion: reduce) { .mave-swatches.is-error { animation: none; } }
+
+/* Discount label next to the price on the product page */
+.mave-off { display: inline-flex; align-items: center; padding: .2rem .6rem; background: var(--primary, #594638); color: var(--primary-foreground, #F8F5F0); font-size: .72rem; font-weight: 600; letter-spacing: .02em; }

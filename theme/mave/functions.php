@@ -100,21 +100,55 @@ function mave_logo_url() {
 }
 
 /** Price as in the design: current price, then the old price struck through. */
-function mave_price( $product ) {
+function mave_price( $product, $with_badge = false ) {
 	if ( '' === $product->get_price() ) {
 		return '';
 	}
+	$off = $with_badge ? mave_sale_percent( $product ) : 0;
+	$tag = $off ? '<span class="mave-off">خصم ' . $off . '%</span>' : '';
 	if ( $product->is_type( 'variable' ) ) {
-		$min = $product->get_variation_price( 'min', true );
-		$max = $product->get_variation_price( 'max', true );
-		$now = $min === $max ? wc_price( $min ) : wc_price( $min ) . ' – ' . wc_price( $max );
-		return '<span>' . $now . '</span>';
+		$prices = $product->get_variation_prices( true );
+		if ( ! $prices['price'] ) {
+			return '';
+		}
+		$min  = min( $prices['price'] );
+		$max  = max( $prices['price'] );
+		$now  = $min === $max ? wc_price( $min ) : wc_price( $min ) . ' – ' . wc_price( $max );
+		$html = '<span>' . $now . '</span>';
+		$reg  = min( $prices['regular_price'] );
+		if ( $product->is_on_sale() && $min === $max && (float) $reg > (float) $min ) {
+			$html .= '<span class="text-muted-foreground line-through">' . wc_price( $reg ) . '</span>';
+		}
+		return $html . $tag;
 	}
 	$html = '<span>' . wc_price( wc_get_price_to_display( $product ) ) . '</span>';
 	if ( $product->is_on_sale() ) {
 		$html .= '<span class="text-muted-foreground line-through">' . wc_price( wc_get_price_to_display( $product, array( 'price' => $product->get_regular_price() ) ) ) . '</span>';
 	}
-	return $html;
+	return $html . $tag;
+}
+
+/** Biggest discount on a product, in whole percent (0 when not on sale). */
+function mave_sale_percent( $product ) {
+	if ( ! $product->is_on_sale() ) {
+		return 0;
+	}
+	$pairs = array();
+	if ( $product->is_type( 'variable' ) ) {
+		$prices = $product->get_variation_prices( true );
+		foreach ( $prices['regular_price'] as $id => $reg ) {
+			$pairs[] = array( (float) $reg, (float) $prices['price'][ $id ] );
+		}
+	} else {
+		$pairs[] = array( (float) $product->get_regular_price(), (float) $product->get_price() );
+	}
+	$best = 0;
+	foreach ( $pairs as [ $reg, $now ] ) {
+		if ( $reg > 0 && $now < $reg ) {
+			$best = max( $best, (int) round( ( $reg - $now ) / $reg * 100 ) );
+		}
+	}
+	return $best;
 }
 
 /** First category name of a product (shown above the name on cards). */
