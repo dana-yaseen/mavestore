@@ -17,6 +17,11 @@ add_action( 'login_enqueue_scripts', function () {
 		.wp-core-ui .button-primary { background: #594638; border-color: #594638; border-radius: 0; }
 		.wp-core-ui .button-primary:hover { background: #46362a; border-color: #46362a; }
 		.login #nav a, .login #backtoblog a { color: #594638; }
+		.login .button.button-primary { min-height: 44px; padding: 0 22px; background: #594638 !important; border-color: #594638 !important; color: #F8F5F0 !important; box-shadow: none; }
+		.login .button.button-primary:hover { background: #46362a !important; }
+		.login input[type=text]:focus, .login input[type=password]:focus { border-color: #594638; box-shadow: 0 0 0 1px #594638; }
+		.login .button.wp-hide-pw .dashicons, .login .privacy-policy-page-link a, .login #language-switcher label { color: #594638; }
+		.login form .input { font-size: 18px; }
 	</style>
 	<?php
 } );

@@ -144,6 +144,9 @@ function mave_manage_handle_post() {
 		case 'delivery_save':
 			mave_manage_delivery_save();
 			break;
+		case 'account_save':
+			mave_manage_account_save();
+			break;
 	}
 	mave_manage_done( '' );
 }
@@ -476,6 +479,57 @@ function mave_manage_delivery_save() {
 	}
 	WC_Cache_Helper::get_transient_version( 'shipping', true );
 	mave_manage_done( 'delivery', array(), 'انحفظت أسعار التوصيل ✓' );
+}
+
+/* ---------- Her account: name, e-mail, password (current password needed for e-mail / password) ---------- */
+function mave_manage_account_save() {
+	$user  = wp_get_current_user();
+	$name  = sanitize_text_field( wp_unslash( $_POST['display_name'] ?? '' ) );
+	$email = sanitize_email( wp_unslash( $_POST['email'] ?? '' ) );
+	$cur   = (string) wp_unslash( $_POST['current'] ?? '' ); // passwords are not sanitised: any character is allowed
+	$new   = (string) wp_unslash( $_POST['pass1'] ?? '' );
+	$new2  = (string) wp_unslash( $_POST['pass2'] ?? '' );
+
+	$changes = array( 'ID' => $user->ID );
+	if ( $name && $name !== $user->display_name ) {
+		$changes['display_name'] = $name;
+		$changes['first_name']   = $name;
+	}
+	$email_changed = $email && strtolower( $email ) !== strtolower( $user->user_email );
+	if ( $email_changed || '' !== $new ) {
+		if ( '' === $cur || ! wp_check_password( $cur, $user->user_pass, $user->ID ) ) {
+			mave_manage_done( 'account', array(), 'كلمة السر الحالية مش صحيحة.', true );
+		}
+	}
+	if ( $email && ! is_email( $email ) ) {
+		mave_manage_done( 'account', array(), 'الإيميل مش مكتوب صح.', true );
+	}
+	if ( $email_changed ) {
+		$owner = email_exists( $email );
+		if ( $owner && (int) $owner !== (int) $user->ID ) {
+			mave_manage_done( 'account', array(), 'هاد الإيميل مستعمل بحساب تاني.', true );
+		}
+		$changes['user_email'] = $email;
+	}
+	if ( '' !== $new ) {
+		if ( strlen( $new ) < 8 ) {
+			mave_manage_done( 'account', array(), 'كلمة السر الجديدة لازم تكون 8 أحرف أو أكتر.', true );
+		}
+		if ( $new !== $new2 ) {
+			mave_manage_done( 'account', array(), 'كلمتين السر الجديدة مش متطابقات.', true );
+		}
+		$changes['user_pass'] = $new; // WordPress keeps her signed in on this device
+	}
+	if ( count( $changes ) > 1 ) {
+		$r = wp_update_user( $changes );
+		if ( is_wp_error( $r ) ) {
+			mave_manage_done( 'account', array(), 'ما انحفظ: ' . $r->get_error_message(), true );
+		}
+		if ( $email_changed && get_option( 'admin_email' ) === $user->user_email ) {
+			update_option( 'admin_email', $email ); // site e-mail = where "new order" e-mails go
+		}
+	}
+	mave_manage_done( 'account', array(), count( $changes ) > 1 ? 'انحفظ ✓' : 'ما في تغيير.' );
 }
 
 /* ---------- "Add to home screen": opens like an app ---------- */

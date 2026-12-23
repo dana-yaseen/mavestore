@@ -116,9 +116,9 @@ function mave_manage_render() {
 		'orders'   => array( 'الطلبات', 'orders', array( 'orders', 'order' ) ),
 		'products' => array( 'المنتجات', 'products', array( 'products', 'product' ) ),
 		'cats'     => array( 'الأقسام', 'cats', array( 'cats', 'cat' ) ),
-		'more'     => array( 'المزيد', 'more', array( 'more', 'delivery' ) ),
+		'more'     => array( 'المزيد', 'more', array( 'more', 'delivery', 'account' ) ),
 	);
-	$views = array( 'home', 'orders', 'order', 'products', 'product', 'cats', 'cat', 'more', 'delivery' );
+	$views = array( 'home', 'orders', 'order', 'products', 'product', 'cats', 'cat', 'more', 'delivery', 'account' );
 	if ( ! in_array( $v, $views, true ) ) {
 		$v = 'home';
 	}
@@ -607,7 +607,7 @@ function mave_m_view_more() {
 		array( 'truck', 'التوصيل وأسعاره', 'الضفة، القدس، الداخل: السعر وتشغيل وإطفاء', mave_manage_url( 'delivery' ) ),
 		array( 'bell', 'إشعارات الطلبات', 'إيميل مع كل طلب، وواتساب (اختياري)', admin_url( 'admin.php?page=mave-notify' ) ),
 		array( 'page', 'صفحات المتجر', 'من نحن، سياسة الإرجاع، الأسئلة، تواصل معنا', admin_url( 'edit.php?post_type=page' ) ),
-		array( 'user', 'حسابي وكلمة السر', 'إيميلك وتغيير كلمة السر', admin_url( 'profile.php' ) ),
+		array( 'user', 'حسابي وكلمة السر', 'اسمك، إيميلك وتغيير كلمة السر', mave_manage_url( 'account' ) ),
 		array( 'store', 'عرض المتجر', 'زي ما بتشوفه الزبونة', home_url( '/' ) ),
 		array( 'monitor', 'لوحة التحكم الكاملة', 'كل إعدادات ووردبريس (أريح من الكمبيوتر)', admin_url() ),
 	);
@@ -639,6 +639,35 @@ function mave_m_view_delivery() {
 					<label class="m-price"><input type="text" inputmode="decimal" name="delivery[<?php echo (int) $iid; ?>][cost]" value="<?php echo esc_attr( $m->get_option( 'cost' ) ); ?>" aria-label="سعر <?php echo esc_attr( $m->get_title() ); ?>"> ₪</label>
 				</div>
 			<?php endforeach; ?>
+		</section>
+		<div class="m-savebar"><button class="m-btn is-primary is-block" data-saving="عم يحفظ…">حفظ</button></div>
+	</form>
+	<?php
+}
+
+function mave_m_view_account() {
+	$u = wp_get_current_user();
+	mave_m_head( 'حسابي', mave_manage_url( 'more' ) );
+	$placeholder = str_ends_with( $u->user_email, '.invalid' );
+	?>
+	<form method="post" class="m-form" autocomplete="on">
+		<?php echo mave_m_nonce(); // phpcs:ignore ?><input type="hidden" name="do" value="account_save">
+		<input type="text" name="username" value="<?php echo esc_attr( $u->user_login ); ?>" autocomplete="username" hidden>
+		<section class="m-card">
+			<p class="m-label">اسم الدخول: <strong dir="ltr"><?php echo esc_html( $u->user_login ); ?></strong></p>
+			<label class="m-field"><span>اسمك</span><input type="text" name="display_name" value="<?php echo esc_attr( $u->display_name ); ?>" autocomplete="name"></label>
+			<label class="m-field"><span>الإيميل</span><input type="email" name="email" dir="ltr" value="<?php echo esc_attr( $placeholder ? '' : $u->user_email ); ?>" placeholder="<?php echo $placeholder ? 'اكتبي إيميلك' : ''; ?>" autocomplete="email"></label>
+			<p class="m-hint">عليه بتوصلك إيميلات الطلبات الجديدة، ورابط استرجاع كلمة السر إذا نسيتيها.</p>
+		</section>
+		<section class="m-card">
+			<p class="m-label">تغيير كلمة السر <small>(اختياري)</small></p>
+			<label class="m-field"><span>كلمة سر جديدة</span><input type="password" name="pass1" minlength="8" autocomplete="new-password"></label>
+			<label class="m-field"><span>اكتبيها مرة تانية</span><input type="password" name="pass2" minlength="8" autocomplete="new-password"></label>
+			<p class="m-hint">8 أحرف أو أكتر.</p>
+		</section>
+		<section class="m-card">
+			<label class="m-field"><span>كلمة السر الحالية</span><input type="password" name="current" autocomplete="current-password"></label>
+			<p class="m-hint">لازم لتغيير الإيميل أو كلمة السر، للأمان.</p>
 		</section>
 		<div class="m-savebar"><button class="m-btn is-primary is-block" data-saving="عم يحفظ…">حفظ</button></div>
 	</form>
