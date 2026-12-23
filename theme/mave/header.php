@@ -23,7 +23,7 @@ $links    = array(
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <header class="sticky top-0 z-40 border-b border-border/70 bg-background/95 backdrop-blur-md">
-	<div class="flex min-h-8 items-center justify-center bg-secondary px-4 py-1.5 text-center text-[0.57rem] font-semibold uppercase tracking-[0.2em] text-secondary-foreground"><span>توصيل لكل الضفة الغربية · الدفع عند الاستلام</span></div>
+	<div class="flex min-h-8 items-center justify-center bg-secondary px-4 py-1.5 text-center text-[0.57rem] font-semibold uppercase tracking-[0.2em] text-secondary-foreground"><span><?php echo esc_html( mave_t( 'topbar' ) ); ?></span></div>
 	<div class="container-boutique">
 		<div class="grid h-[5.5rem] grid-cols-[1fr_auto_1fr] items-center lg:h-24">
 			<nav class="hidden items-center gap-7 lg:flex" aria-label="القائمة الرئيسية">

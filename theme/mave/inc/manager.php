@@ -147,6 +147,12 @@ function mave_manage_handle_post() {
 		case 'account_save':
 			mave_manage_account_save();
 			break;
+		case 'site_save':
+			mave_manage_site_save();
+			break;
+		case 'page_save':
+			mave_manage_page_save();
+			break;
 	}
 	mave_manage_done( '' );
 }
@@ -450,6 +456,58 @@ function mave_manage_cat_delete() {
 		wp_delete_term( $id, 'product_cat' );
 	}
 	mave_manage_done( 'cats', array(), 'انحذف القسم.' );
+}
+
+/* ---------- Homepage, footer and contact texts and photos ---------- */
+function mave_manage_site_save() {
+	$saved  = mave_site_saved();
+	$texts  = wp_unslash( (array) ( $_POST['site'] ?? array() ) );
+	$resets = (array) ( $_POST['site_reset'] ?? array() );
+	foreach ( mave_site_field_list() as $key => $f ) {
+		if ( 'img' === $f[0] ) {
+			$id = mave_manage_upload( 'site_img_' . $key, null, 0 );
+			if ( $id ) {
+				$saved[ $key ] = $id;
+			} elseif ( ! empty( $resets[ $key ] ) ) {
+				unset( $saved[ $key ] );
+			}
+			continue;
+		}
+		if ( ! array_key_exists( $key, $texts ) ) {
+			continue;
+		}
+		$v = 'area' === $f[0] ? sanitize_textarea_field( $texts[ $key ] ) : sanitize_text_field( $texts[ $key ] );
+		if ( 'cat' === $f[0] ) {
+			$v = sanitize_title( $v );
+		}
+		// Same as the design's wording, or empty: keep following the default.
+		if ( '' === trim( $v ) || $v === $f[2] ) {
+			unset( $saved[ $key ] );
+		} else {
+			$saved[ $key ] = $v;
+		}
+	}
+	update_option( MAVE_SITE_OPTION, $saved, true );
+	$open = sanitize_key( $_POST['open'] ?? '' );
+	mave_manage_done( 'site', $open ? array( 'open' => $open ) : array(), 'انحفظت الكتابات والصور ✓' );
+}
+
+/* ---------- Store pages (about, policies, FAQ, contact) ---------- */
+function mave_manage_page_save() {
+	$page = get_post( absint( $_POST['id'] ?? 0 ) );
+	if ( ! $page || 'page' !== $page->post_type || ! in_array( $page->ID, wp_list_pluck( mave_editable_pages(), 'ID' ), true ) ) {
+		mave_manage_done( 'pages', array(), 'ما لقيت هاي الصفحة.', true );
+	}
+	$title = sanitize_text_field( wp_unslash( $_POST['title'] ?? '' ) );
+	if ( '' === $title ) {
+		mave_manage_done( 'page', array( 'id' => $page->ID ), 'اكتبي عنوان الصفحة.', true );
+	}
+	wp_update_post( array(
+		'ID'           => $page->ID,
+		'post_title'   => $title,
+		'post_content' => mave_text_to_page( sanitize_textarea_field( wp_unslash( $_POST['body'] ?? '' ) ) ),
+	) );
+	mave_manage_done( 'pages', array(), 'انحفظت الصفحة ✓' );
 }
 
 /* ---------- Delivery: prices and on/off per area ---------- */

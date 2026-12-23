@@ -69,4 +69,11 @@
 			}, 0);
 		}
 	});
+
+	document.addEventListener('toggle', function (e) {
+		var d = e.target;
+		if (!d.matches || !d.matches('details[data-group]') || !d.open) return;
+		var f = document.querySelector('[data-open-field]');
+		if (f) f.value = d.getAttribute('data-group');
+	}, true);
 })();

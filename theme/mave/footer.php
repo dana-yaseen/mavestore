@@ -20,8 +20,8 @@ $service = array(
 		<div class="grid gap-12 border-b border-primary-foreground/15 pb-14 md:grid-cols-2 lg:grid-cols-[1.35fr_0.8fr_0.8fr_1fr]">
 			<div>
 				<a aria-label="MAVE — الصفحة الرئيسية" class="block shrink-0 w-40" href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( mave_logo_url() ); ?>" alt="MAVE — حقائب وجمال" class="h-auto w-full object-contain" loading="lazy" width="1600" height="704"></a>
-				<p class="mt-6 max-w-xs font-serif text-2xl leading-snug">تفاصيل صغيرة، مختارة بعناية.</p>
-				<p class="mt-4 max-w-sm text-xs leading-relaxed text-primary-foreground/65">مختارات مدروسة من الأزياء والجمال وقطع كل يوم، تجتمع ببساطة وأناقة.</p>
+				<p class="mt-6 max-w-xs font-serif text-2xl leading-snug"><?php echo esc_html( mave_t( 'footer_tagline' ) ); ?></p>
+				<p class="mt-4 max-w-sm text-xs leading-relaxed text-primary-foreground/65"><?php echo esc_html( mave_t( 'footer_text' ) ); ?></p>
 			</div>
 			<div>
 				<p class="eyebrow mb-5 text-primary-foreground/55">تسوّقي</p>
@@ -42,15 +42,15 @@ $service = array(
 			<div>
 				<p class="eyebrow mb-5 text-primary-foreground/55">تواصلي معنا</p>
 				<ul class="space-y-2.5 text-sm">
-					<li><a class="text-primary-foreground/80 transition-colors hover:text-champagne" href="<?php echo esc_url( mave_whatsapp_url() ); ?>" target="_blank" rel="noopener">واتساب: <span dir="ltr"><?php echo esc_html( MAVE_WHATSAPP_DISPLAY ); ?></span></a></li>
-					<li><a class="text-primary-foreground/80 transition-colors hover:text-champagne" href="<?php echo esc_url( MAVE_INSTAGRAM_URL ); ?>" target="_blank" rel="noopener">إنستغرام: <span dir="ltr">@<?php echo esc_html( MAVE_INSTAGRAM ); ?></span></a></li>
+					<li><a class="text-primary-foreground/80 transition-colors hover:text-champagne" href="<?php echo esc_url( mave_whatsapp_url() ); ?>" target="_blank" rel="noopener">واتساب: <span dir="ltr"><?php echo esc_html( mave_t( 'whatsapp' ) ); ?></span></a></li>
+					<li><a class="text-primary-foreground/80 transition-colors hover:text-champagne" href="<?php echo esc_url( mave_instagram_url() ); ?>" target="_blank" rel="noopener">إنستغرام: <span dir="ltr">@<?php echo esc_html( mave_instagram_handle() ); ?></span></a></li>
 				</ul>
 				<a class="mt-6 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] text-champagne" href="<?php echo esc_url( $page_link( 'contact' ) ); ?>">خدمة العملاء <?php echo mave_icon( 'arrow-up-right', 'size-3.5' ); ?></a>
 			</div>
 		</div>
 		<div class="flex flex-col gap-3 pt-7 text-[0.65rem] uppercase tracking-[0.12em] text-primary-foreground/45 sm:flex-row sm:items-center sm:justify-between">
 			<p>© <?php echo esc_html( wp_date( 'Y' ) ); ?> MAVE — حقائب وجمال</p>
-			<p>الدفع عند الاستلام · توصيل لكل الضفة</p>
+			<p><?php echo esc_html( mave_t( 'footer_bottom' ) ); ?></p>
 		</div>
 	</div>
 </footer>

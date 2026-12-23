@@ -56,7 +56,13 @@ parts["gift.php"] = parts["gift.php"].replace(
 
 (THEME / "parts").mkdir(parents=True, exist_ok=True)
 for name, html in parts.items():
-    (THEME / "parts" / name).write_text(HEADER + wp_links(html) + "\n", encoding="utf-8")
+    target = THEME / "parts" / name
+    # hero, gift and quote now take their texts and photos from the phone panel (mave_t):
+    # never overwrite them, copy layout changes over by hand instead
+    if target.exists() and "mave_t(" in target.read_text(encoding="utf-8"):
+        print("kept (editable from the panel):", name)
+        continue
+    target.write_text(HEADER + wp_links(html) + "\n", encoding="utf-8")
 
 # page-wide light motes (homepage)
 m = re.search(r'<div class="mote-field".*?</div>', home, re.S)

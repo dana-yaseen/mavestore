@@ -14,7 +14,7 @@ const MAVE_INSTAGRAM        = 'mave.store_1';
 const MAVE_INSTAGRAM_URL    = 'https://www.instagram.com/mave.store_1/';
 
 function mave_whatsapp_url( $text = '' ) {
-	return 'https://wa.me/' . MAVE_WHATSAPP . ( $text ? '?text=' . rawurlencode( $text ) : '' );
+	return 'https://wa.me/' . mave_wa_digits() . ( $text ? '?text=' . rawurlencode( $text ) : '' );
 }
 /** Design images (hero, categories, gift banner, logo) shipped with the theme. */
 function mave_img( $file ) {
@@ -158,6 +158,7 @@ require_once __DIR__ . '/inc/admin.php';
 require_once __DIR__ . '/inc/notifications.php';
 
 /* ---------- The manager's phone panel at /manage ---------- */
+require_once __DIR__ . '/inc/site-content.php';
 require_once __DIR__ . '/inc/manager.php';
 
 /* ---------- WooCommerce behaviour ---------- */

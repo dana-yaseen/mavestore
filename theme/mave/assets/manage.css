@@ -216,3 +216,22 @@ h1, h2, .m-name { font-family: "El Messiri", Tajawal, serif; font-weight: 600; m
 
 .m-install p:last-child { margin: 0; font-size: 14px; }
 .m-install { margin-top: 12px; }
+
+/* Homepage texts & store pages */
+.m-intro { margin: -6px 0 14px; }
+.m-head-btn.is-quiet { background: transparent; border: 1px solid #ddd0c1; color: var(--brown); }
+.m-fold { padding: 0; overflow: hidden; }
+.m-fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 56px; padding: 14px 16px; font-size: 16px; font-weight: 500; list-style: none; cursor: pointer; }
+.m-fold > summary::-webkit-details-marker { display: none; }
+.m-fold > summary svg { flex: none; color: var(--muted); transition: transform .2s; }
+.m-fold[open] > summary { border-bottom: 1px solid var(--line); }
+.m-fold[open] > summary svg { transform: rotate(-90deg); }
+.m-fold > :not(summary) { margin-inline: 16px; }
+.m-fold > :nth-child(2) { margin-top: 14px; }
+.m-fold > :last-child { margin-bottom: 16px; }
+.m-fold .m-photo.is-wide img { object-fit: contain; background: var(--ivory); }
+.m-check { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 14px; color: var(--muted); }
+.m-check input { width: 20px; height: 20px; accent-color: var(--brown); }
+.m-pagetext { min-height: 340px; line-height: 1.7; }
+.m-howto { padding: 10px 12px; border-radius: 10px; background: var(--ivory); }
+.m-howto p { margin: 2px 0; }

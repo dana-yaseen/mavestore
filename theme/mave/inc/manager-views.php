@@ -116,9 +116,9 @@ function mave_manage_render() {
 		'orders'   => array( 'الطلبات', 'orders', array( 'orders', 'order' ) ),
 		'products' => array( 'المنتجات', 'products', array( 'products', 'product' ) ),
 		'cats'     => array( 'الأقسام', 'cats', array( 'cats', 'cat' ) ),
-		'more'     => array( 'المزيد', 'more', array( 'more', 'delivery', 'account' ) ),
+		'more'     => array( 'المزيد', 'more', array( 'more', 'delivery', 'account', 'site', 'pages', 'page' ) ),
 	);
-	$views = array( 'home', 'orders', 'order', 'products', 'product', 'cats', 'cat', 'more', 'delivery', 'account' );
+	$views = array( 'home', 'orders', 'order', 'products', 'product', 'cats', 'cat', 'more', 'delivery', 'account', 'site', 'pages', 'page' );
 	if ( ! in_array( $v, $views, true ) ) {
 		$v = 'home';
 	}
@@ -600,13 +600,100 @@ function mave_m_view_cat() {
 	<?php
 }
 
+/* ================= الصفحة الرئيسية والكتابات ================= */
+function mave_m_view_site() {
+	mave_m_head( 'الصفحة الرئيسية والكتابات', mave_manage_url( 'more' ) );
+	$saved = mave_site_saved();
+	$open  = sanitize_key( $_GET['open'] ?? 'hero' );
+	$cats  = mave_categories();
+	?>
+	<p class="m-hint m-intro">افتحي القسم اللي بدك تغيّريه، عدّلي واضغطي حفظ. الخانة اللي بتفضّيها بترجع للكتابة الأصلية.</p>
+	<form method="post" enctype="multipart/form-data" class="m-form">
+		<?php echo mave_m_nonce(); // phpcs:ignore ?><input type="hidden" name="do" value="site_save"><input type="hidden" name="open" value="<?php echo esc_attr( $open ); ?>" data-open-field>
+		<?php foreach ( mave_site_fields() as $gkey => $group ) : ?>
+			<details class="m-card m-fold" data-group="<?php echo esc_attr( $gkey ); ?>" <?php echo $gkey === $open ? 'open' : ''; ?>>
+				<summary><?php echo esc_html( $group[0] ); ?><?php echo mave_mi( 'next', 18 ); // phpcs:ignore ?></summary>
+				<?php foreach ( $group[1] as $key => $f ) : ?>
+					<?php if ( 'img' === $f[0] ) : ?>
+						<div class="m-field"><span><?php echo esc_html( $f[1] ); ?></span>
+							<label class="m-photo is-wide">
+								<img src="<?php echo esc_url( mave_site_img( $key ) ); ?>" alt="" data-preview>
+								<input type="file" name="site_img_<?php echo esc_attr( $key ); ?>" accept="image/*" data-preview-input>
+								<span class="m-photo-btn"><?php echo mave_mi( 'camera', 16 ); // phpcs:ignore ?> تغيير الصورة</span>
+							</label>
+							<?php if ( ! empty( $saved[ $key ] ) ) : ?>
+								<label class="m-check"><input type="checkbox" name="site_reset[<?php echo esc_attr( $key ); ?>]" value="1"> رجّعي الصورة الأصلية</label>
+							<?php endif; ?>
+						</div>
+					<?php elseif ( 'cat' === $f[0] ) : ?>
+						<label class="m-field"><span><?php echo esc_html( $f[1] ); ?></span>
+							<select name="site[<?php echo esc_attr( $key ); ?>]">
+								<?php foreach ( $cats as $c ) : ?>
+									<option value="<?php echo esc_attr( $c->slug ); ?>" <?php selected( mave_t( $key ), $c->slug ); ?>><?php echo esc_html( $c->name ); ?></option>
+								<?php endforeach; ?>
+							</select>
+						</label>
+					<?php elseif ( 'area' === $f[0] ) : ?>
+						<label class="m-field"><span><?php echo esc_html( $f[1] ); ?></span><textarea name="site[<?php echo esc_attr( $key ); ?>]" rows="3" placeholder="<?php echo esc_attr( $f[2] ); ?>"><?php echo esc_textarea( mave_t( $key ) ); ?></textarea></label>
+					<?php else : ?>
+						<label class="m-field"><span><?php echo esc_html( $f[1] ); ?></span><input type="text" name="site[<?php echo esc_attr( $key ); ?>]" value="<?php echo esc_attr( mave_t( $key ) ); ?>" placeholder="<?php echo esc_attr( $f[2] ); ?>" <?php echo 'whatsapp' === $key ? 'inputmode="tel" dir="ltr"' : ( 'instagram' === $key ? 'dir="ltr"' : '' ); ?>></label>
+					<?php endif; ?>
+				<?php endforeach; ?>
+				<?php if ( 'hero' === $gkey ) : ?><p class="m-hint">أحسن صورة طولية، والقطع على خلفية فاتحة.</p><?php endif; ?>
+			</details>
+		<?php endforeach; ?>
+		<div class="m-savebar"><button class="m-btn is-primary is-block" data-saving="عم يحفظ…">حفظ</button></div>
+	</form>
+	<a class="m-btn is-block" href="<?php echo esc_url( home_url( '/' ) ); ?>" target="_blank" rel="noopener"><?php echo mave_mi( 'store', 18 ); // phpcs:ignore ?> شوفي الصفحة الرئيسية</a>
+	<?php
+}
+
+/* ================= صفحات المتجر ================= */
+function mave_m_view_pages() {
+	mave_m_head( 'صفحات المتجر', mave_manage_url( 'more' ) );
+	echo '<div class="m-list">';
+	foreach ( mave_editable_pages() as $p ) {
+		$text = wp_trim_words( wp_strip_all_tags( mave_page_to_text( $p->post_content ) ), 9, '…' );
+		printf( '<a class="m-row m-link" href="%s">%s<div class="m-row-main"><strong>%s</strong><span>%s</span></div>%s</a>', esc_url( mave_manage_url( 'page', array( 'id' => $p->ID ) ) ), mave_mi( 'page' ), esc_html( $p->post_title ), esc_html( $text ?: 'فاضية' ), mave_mi( 'next', 18 ) ); // phpcs:ignore
+	}
+	echo '</div>';
+}
+
+function mave_m_view_page() {
+	$p = get_post( absint( $_GET['id'] ?? 0 ) );
+	if ( ! $p || 'page' !== $p->post_type ) {
+		mave_m_head( 'صفحة', mave_manage_url( 'pages' ) );
+		echo '<p class="m-empty">ما لقيت هاي الصفحة.</p>';
+		return;
+	}
+	$view = '<a class="m-head-btn is-quiet" href="' . esc_url( get_permalink( $p ) ) . '" target="_blank" rel="noopener">عرض</a>';
+	mave_m_head( $p->post_title, mave_manage_url( 'pages' ), $view );
+	?>
+	<form method="post" class="m-form">
+		<?php echo mave_m_nonce(); // phpcs:ignore ?><input type="hidden" name="do" value="page_save"><input type="hidden" name="id" value="<?php echo (int) $p->ID; ?>">
+		<section class="m-card">
+			<label class="m-field"><span>عنوان الصفحة</span><input type="text" name="title" required value="<?php echo esc_attr( $p->post_title ); ?>"></label>
+			<label class="m-field"><span>الكتابة</span><textarea name="body" rows="16" class="m-pagetext"><?php echo esc_textarea( mave_page_to_text( $p->post_content ) ); ?></textarea></label>
+			<div class="m-hint m-howto">
+				<p><strong>## </strong>بأول السطر = عنوان صغير</p>
+				<p><strong>- </strong>بأول السطر = نقطة بقائمة</p>
+				<p>سطر فاضي = فقرة جديدة</p>
+				<p>رابط: الكلمة وبعدها الرابط بين قوسين، مثلاً <span dir="ltr">واتساب (https://wa.me/972…)</span></p>
+			</div>
+		</section>
+		<div class="m-savebar"><button class="m-btn is-primary is-block" data-saving="عم يحفظ…">حفظ الصفحة</button></div>
+	</form>
+	<?php
+}
+
 /* ================= المزيد ================= */
 function mave_m_view_more() {
 	mave_m_head( 'المزيد' );
 	$links = array(
 		array( 'truck', 'التوصيل وأسعاره', 'الضفة، القدس، الداخل: السعر وتشغيل وإطفاء', mave_manage_url( 'delivery' ) ),
 		array( 'bell', 'إشعارات الطلبات', 'إيميل مع كل طلب، وواتساب (اختياري)', admin_url( 'admin.php?page=mave-notify' ) ),
-		array( 'page', 'صفحات المتجر', 'من نحن، سياسة الإرجاع، الأسئلة، تواصل معنا', admin_url( 'edit.php?post_type=page' ) ),
+		array( 'home', 'الصفحة الرئيسية والكتابات', 'صور وكتابات الواجهة، أسفل الموقع، رقم الواتساب', mave_manage_url( 'site' ) ),
+		array( 'page', 'صفحات المتجر', 'من نحن، سياسة الإرجاع، الأسئلة، تواصل معنا', mave_manage_url( 'pages' ) ),
 		array( 'user', 'حسابي وكلمة السر', 'اسمك، إيميلك وتغيير كلمة السر', mave_manage_url( 'account' ) ),
 		array( 'store', 'عرض المتجر', 'زي ما بتشوفه الزبونة', home_url( '/' ) ),
 		array( 'monitor', 'لوحة التحكم الكاملة', 'كل إعدادات ووردبريس (أريح من الكمبيوتر)', admin_url() ),
