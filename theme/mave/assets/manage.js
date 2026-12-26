@@ -2,6 +2,15 @@
 (function () {
 	'use strict';
 
+	// Coming back to a list (or reloading) returns to the same place in it
+	var main = document.querySelector('.m-main');
+	var spot = 'm-scroll:' + location.pathname + location.search;
+	var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+	try {
+		if (nav && nav.type !== 'navigate' && !location.hash) main.scrollTop = +sessionStorage.getItem(spot) || 0;
+		window.addEventListener('pagehide', function () { sessionStorage.setItem(spot, main.scrollTop); });
+	} catch (e) { /* private mode */ }
+
 	// Show the chosen photo right away
 	document.addEventListener('change', function (e) {
 		var input = e.target;

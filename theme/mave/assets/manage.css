@@ -18,8 +18,9 @@
 	--safe: env(safe-area-inset-bottom, 0px);
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html { background: var(--ivory); }
-body { margin: 0; min-height: 100vh; background: var(--ivory); color: var(--ink); font: 400 15px/1.6 Tajawal, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+/* Like an app: the page itself never scrolls, only .m-main does, so the two bars can't move */
+html { height: 100%; overflow: hidden; background: var(--ivory); }
+body { margin: 0; display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; background: var(--ivory); color: var(--ink); font: 400 15px/1.6 Tajawal, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -28,19 +29,19 @@ h1, h2, .m-name { font-family: "El Messiri", Tajawal, serif; font-weight: 600; m
 [hidden] { display: none !important; }
 
 /* Top bar */
-.m-top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 16px; background: rgb(248 245 240 / .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.m-top { position: relative; flex: none; z-index: 20; display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 16px; background: rgb(248 245 240 / .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .m-logo img { width: auto; height: 34px; }
 .m-top-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
 
-.m-main { max-width: 640px; margin: 0 auto; padding: 16px 16px calc(var(--tabs) + var(--safe) + 28px); }
+.m-main { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden auto; -webkit-overflow-scrolling: touch; padding: 16px max(16px, calc(50% - 304px)) 28px; }
 
 /* Bottom tabs */
-.m-tabs { position: fixed; inset: auto 0 0; z-index: 30; display: grid; grid-template-columns: repeat(5, 1fr); height: calc(var(--tabs) + var(--safe)); padding-bottom: var(--safe); background: var(--card); border-top: 1px solid var(--line); }
+.m-tabs { position: relative; flex: none; z-index: 30; display: grid; grid-template-columns: repeat(5, 1fr); height: calc(var(--tabs) + var(--safe)); padding-bottom: var(--safe); background: var(--card); border-top: 1px solid var(--line); }
 .m-tabs a { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11.5px; color: var(--muted); }
 .m-tabs a.is-on { color: var(--brown); font-weight: 700; }
 .m-tabs a.is-on::before { content: ""; position: absolute; top: 0; inset-inline: 30%; height: 2px; border-radius: 2px; background: var(--brown); }
 .m-badge { position: absolute; top: 7px; inset-inline-start: calc(50% + 6px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--red); color: #fff; font: 700 11px/18px Tajawal, sans-serif; font-style: normal; text-align: center; }
-@media (min-width: 700px) { .m-tabs { inset-inline: calc(50% - 320px); border-inline: 1px solid var(--line); border-radius: 16px 16px 0 0; } }
+@media (min-width: 700px) { .m-tabs { width: 640px; margin-inline: auto; border-inline: 1px solid var(--line); border-radius: 16px 16px 0 0; } }
 
 /* Toast */
 .m-toast { position: fixed; top: 64px; inset-inline: 16px; z-index: 40; max-width: 608px; margin: 0 auto; padding: 12px 16px; border-radius: var(--r); background: var(--ink); color: var(--ivory); font-weight: 500; box-shadow: 0 8px 24px rgb(59 46 37 / .18); animation: m-toast 3.6s ease forwards; }
@@ -197,7 +198,7 @@ h1, h2, .m-name { font-family: "El Messiri", Tajawal, serif; font-weight: 600; m
 .m-colour:has(.m-colour-del input:checked) { opacity: .45; background: #f8ecea; }
 .m-colour:has(.m-colour-del input:checked) .m-colour-del { color: var(--red); }
 
-.m-savebar { position: sticky; bottom: calc(var(--tabs) + var(--safe) + 8px); z-index: 10; margin: 14px 0; }
+.m-savebar { position: sticky; bottom: 8px; z-index: 10; margin: 14px 0; }
 .m-savebar .m-btn { box-shadow: 0 6px 20px rgb(59 46 37 / .22); }
 .m-danger { margin-top: 6px; }
 
