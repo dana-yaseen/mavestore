@@ -223,3 +223,75 @@
 
 /* Discount label next to the price on the product page */
 .mave-off { display: inline-flex; align-items: center; padding: .2rem .6rem; background: var(--primary, #594638); color: var(--primary-foreground, #F8F5F0); font-size: .72rem; font-weight: 600; letter-spacing: .02em; }
+
+/* ---------- Photos show whole, never cut ---------- */
+.mave-whole { object-fit: contain; background: linear-gradient(170deg, #f8f3ed, #e8dfd4); }
+.mave-swatch img { object-fit: contain; background: #f3ece4; }
+
+/* ---------- Shop: back to the homepage, and changing category in place ---------- */
+.mave-back { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; margin-bottom: .75rem; font-size: .8rem; font-weight: 500; color: var(--muted-foreground); }
+.mave-back:hover { color: var(--foreground); }
+#mave-shop.is-busy article { opacity: .45; transition: opacity .15s .08s; }
+#new, #best, #categories { scroll-margin-top: 5.5rem; }
+
+/* ---------- Order form: WhatsApp prefix + number ---------- */
+.mave-wc .mave-phone { display: flex; gap: .5rem; }
+.mave-wc .mave-phone select { flex: none; width: 6.2rem; min-height: 3rem; }
+.mave-wc .mave-phone input.input-text { flex: 1; min-width: 0; text-align: left; }
+.mave-field-note { display: block; margin-top: .35rem; font-size: .74rem; color: var(--muted-foreground); }
+@media (max-width: 47.99rem) { /* on phones the products come up sooner */
+	#mave-shop > section:first-child > div { padding-block: 1rem 1.75rem; gap: 1rem; }
+	#mave-shop > section:first-child .mave-back { margin-bottom: .25rem; }
+	#mave-shop > section:first-child .eyebrow { margin-bottom: .75rem; }
+	#mave-shop > section:first-child h1 { font-size: 2.4rem; }
+}
+
+/* ---------- Cart and order form without WooCommerce's own colours ---------- */
+.mave-wc .mave-phone select { width: 6.4rem !important; }
+.mave-wc .mave-phone input.input-text { width: auto !important; }
+.mave-wc .woocommerce-input-wrapper, .mave-wc .form-row > span { display: block; }
+.mave-wc .form-row .mave-phone { display: flex; }
+.mave-wc .form-row .optional { font-weight: 400; color: var(--muted-foreground); }
+.mave-wc .form-row.woocommerce-invalid :is(input.input-text, select) { border-color: #a2463c; }
+.mave-wc :is(input.input-text, select, textarea):focus { outline: 2px solid var(--champagne, #b08d63); outline-offset: -1px; }
+.mave-wc .button:disabled, .mave-wc .button[disabled] { opacity: .45; cursor: default; }
+.mave-wc .cart .quantity { display: inline-flex; height: 2.75rem; border: 1px solid var(--border); }
+.mave-wc .cart .quantity input.qty { width: 3rem; min-height: 0; height: 100%; border: 0; -moz-appearance: textfield; }
+.mave-wc .cart .quantity input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.mave-wc .shop_table_responsive { border-spacing: 0; }
+.mave-wc .woocommerce-shipping-destination, .mave-wc .woocommerce-shipping-calculator, .mave-wc .coupon { display: none; } /* the area is chosen in the order form */
+.mave-wc .blockUI.blockOverlay { background: var(--background) !important; opacity: .55 !important; }
+.mave-wc a.showcoupon, .mave-wc .woocommerce-form-coupon-toggle { display: none; }
+.mave-wc .woocommerce-form-login { max-width: 26rem; margin: 0 auto; }
+.mave-wc .woocommerce-form-login .form-row .button { width: 100%; margin-top: .75rem; }
+.mave-wc .woocommerce-form-login__rememberme { display: flex !important; align-items: center; gap: .5rem; }
+.mave-wc .password-input { position: relative; display: block; }
+.mave-wc .show-password-input { position: absolute; inset-block: 0; left: .5rem; width: 2.5rem; border: 0; background: none; cursor: pointer; }
+.mave-wc .woocommerce-MyAccount-content, .mave-wc #customer_login { max-width: 100%; }
+@media (max-width: 48rem) {
+	.mave-wc table.shop_table_responsive thead { display: none; }
+	.mave-wc table.shop_table_responsive tr { display: block; }
+	.mave-wc table.shop_table_responsive tbody tr td { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem 1rem; text-align: left !important; }
+	.mave-wc table.shop_table_responsive tr td::before { content: attr(data-title); font-size: .78rem; font-weight: 500; color: var(--muted-foreground); }
+	.mave-wc table.cart td.product-remove { justify-content: flex-end; padding-bottom: 0; border-top: 0; }
+	.mave-wc table.cart td.product-thumbnail { justify-content: center; border-top: 0; }
+	.mave-wc table.cart td.product-thumbnail img { width: 7rem; }
+	.mave-wc table.cart td.product-remove::before, .mave-wc table.cart td.product-thumbnail::before, .mave-wc table.cart td.actions::before { content: none; }
+	.mave-wc table.cart td.actions .button { flex: 1; }
+}
+@media (max-width: 48rem) {
+	.woocommerce-page .mave-wc table.cart td.product-thumbnail { display: flex; }
+	.mave-wc table.cart td.product-remove { padding-top: .4rem; }
+}
+.mave-wc table.cart tr:has(> td.actions) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* totals update by themselves */
+.mave-wc .checkout-inline-error-message { margin: .35rem 0 0; font-size: .76rem; font-weight: 600; color: #a2463c; }
+/* On phones the add button sits under the photo, so it doesn't hide part of the product */
+@media (hover: none) {
+	[data-testid="product-card"] > .relative > a.absolute { position: static; margin-top: .5rem; border: 1px solid var(--border); box-shadow: none; }
+	[data-testid="product-card"] > .relative { background: transparent; }
+}
+.mave-wc form.checkout > wc-order-attribution-inputs { display: none; }
+@media (min-width: 64rem) { .mave-wc form.checkout { grid-template-rows: auto 1fr; row-gap: 1.25rem; } }
+.mave-page-head > .container-boutique { padding-block: 2.25rem 2rem; }
+.mave-page-head h1 { line-height: 1.2; font-size: clamp(2.1rem, 6vw, 3.4rem); }
+.mave-page-head + .container-boutique { padding-block: 2.25rem 3.5rem; }

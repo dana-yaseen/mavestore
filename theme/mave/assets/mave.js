@@ -77,7 +77,11 @@
 	addQtyButtons($('.mave-wc'));
 	if (window.jQuery) {
 		// the cart table is redrawn after updates
-		window.jQuery(document.body).on('updated_wc_div', function () { addQtyButtons($('.mave-wc')); });
+		window.jQuery(document.body).on('updated_wc_div wc_cart_emptied', function () {
+			addQtyButtons($('.mave-wc'));
+			var n = $$('.woocommerce-cart-form input.qty').reduce(function (sum, i) { return sum + (parseInt(i.value, 10) || 0); }, 0);
+			$$('.mave-cart-count').forEach(function (c) { c.textContent = n; c.classList.toggle('hidden', !n); });
+		});
 	}
 
 	/* ---------- Product page: photo slider ---------- */
@@ -251,4 +255,111 @@
 				.on('reset_image', function () { slider.setColour(null, ''); });
 		}
 	}
+
+	/* ---------- Shop: categories, sorting and pages change in place, without reloading ---------- */
+	var shop = $('#mave-shop'), pages = {}, wanted = '';
+	function load(url) {
+		if (!pages[url]) {
+			pages[url] = fetch(url, { credentials: 'same-origin' }).then(function (r) {
+				if (!r.ok) throw new Error(r.status);
+				return r.text();
+			}).then(function (html) {
+				var doc = new DOMParser().parseFromString(html, 'text/html');
+				var part = doc.getElementById('mave-shop');
+				if (!part) throw new Error('no shop');
+				return { html: part.innerHTML, title: doc.title };
+			});
+			pages[url].catch(function () { delete pages[url]; });
+		}
+		return pages[url];
+	}
+	function chipsTop() { var c = $('.mave-cat-chips', shop); return c ? c.getBoundingClientRect().top : 0; }
+	function showShop(url, how) {
+		wanted = url;
+		shop.classList.add('is-busy');
+		shop.setAttribute('aria-busy', 'true');
+		load(url).then(function (page) {
+			if (wanted !== url) return; // another category was tapped meanwhile
+			var chips = $('.mave-cat-chips', shop), left = chips ? chips.scrollLeft : 0, before = chipsTop();
+			shop.innerHTML = page.html;
+			document.title = page.title;
+			if (how !== 'back') history.pushState({ mave: 1 }, '', url);
+			chips = $('.mave-cat-chips', shop);
+			if (chips) chips.scrollLeft = left;
+			if (how === 'page') { chips && chips.scrollIntoView({ block: 'start' }); window.scrollBy(0, -110); }
+			else if (how !== 'back') window.scrollBy(0, chipsTop() - before); // the category bar stays under her finger
+			shop.classList.remove('is-busy');
+			shop.removeAttribute('aria-busy');
+		}).catch(function () { location.href = url; });
+	}
+	if (shop && window.fetch && window.DOMParser && history.pushState) {
+		history.replaceState({ mave: 1 }, '', location.href);
+		var hit = function (e) { return e.target.closest && e.target.closest('.mave-cat-chips a, .mave-pagination a'); };
+		shop.addEventListener('pointerdown', function (e) { var a = hit(e); if (a) load(a.href); }, { passive: true }); // a head start while the finger is still down
+		shop.addEventListener('click', function (e) {
+			var a = hit(e);
+			if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+			e.preventDefault();
+			showShop(a.href, a.closest('.mave-pagination') ? 'page' : 'cat');
+		});
+		shop.addEventListener('change', function (e) {
+			if (e.target.id !== 'sort-products') return;
+			var f = e.target.form, q = new URLSearchParams(new FormData(f));
+			if (q.get('orderby') === 'menu_order') q.delete('orderby');
+			var qs = q.toString();
+			showShop(f.action.split('?')[0] + (qs ? '?' + qs : ''), 'cat');
+		});
+		window.addEventListener('popstate', function () { if ($('#mave-shop')) showShop(location.href.split('#')[0], 'back'); });
+	} else if (shop) {
+		shop.addEventListener('change', function (e) { if (e.target.id === 'sort-products') e.target.form.submit(); });
+	}
+
+	/* ---------- "وصل حديثاً" and "الأكثر مبيعاً" glide to their section on the homepage ---------- */
+	document.addEventListener('click', function (e) {
+		var a = e.target.closest && e.target.closest('a[href*="#"]');
+		if (!a || a.pathname !== location.pathname || a.host !== location.host) return;
+		var to = a.hash.length > 1 && document.getElementById(a.hash.slice(1));
+		if (!to || /^mave-/.test(to.id)) return;
+		e.preventDefault();
+		setMenu(false);
+		to.scrollIntoView({ behavior: 'smooth', block: 'start' });
+		history.replaceState(null, '', a.hash);
+	});
+
+	/* ---------- Quick add on cards ---------- */
+	document.addEventListener('click', function (e) {
+		var a = e.target.closest && e.target.closest('a.ajax_add_to_cart');
+		if (!a || !window.maveShop || !maveShop.add || !window.fetch) return;
+		e.preventDefault();
+		if (a.classList.contains('loading')) return;
+		a.classList.add('loading');
+		var body = new URLSearchParams({ product_id: a.dataset.product_id, quantity: a.dataset.quantity || 1 });
+		fetch(maveShop.add, { method: 'POST', credentials: 'same-origin', body: body }).then(function (r) { return r.json(); }).then(function (r) {
+			if (!r || r.error) { location.href = (r && r.product_url) || a.href; return; }
+			Object.keys(r.fragments || {}).forEach(function (sel) {
+				if (sel.indexOf('widget_shopping_cart') > -1) return;
+				$$(sel).forEach(function (el) { el.outerHTML = r.fragments[sel]; });
+			});
+			a.classList.remove('loading');
+			var card = a.closest('article');
+			if (card && !$('.added_to_cart', card)) {
+				var link = document.createElement('a');
+				link.className = 'added_to_cart wc-forward';
+				link.href = maveShop.cart;
+				link.textContent = 'انضافت ✓ عرض السلة';
+				card.appendChild(link);
+			}
+		}).catch(function () { location.href = a.href; });
+	});
+
+	/* ---------- Cart: a new quantity is counted by itself ---------- */
+	var cartTimer;
+	document.addEventListener('change', function (e) {
+		if (!e.target.matches || !e.target.matches('.woocommerce-cart-form input.qty')) return;
+		clearTimeout(cartTimer);
+		cartTimer = setTimeout(function () {
+			var b = $('.woocommerce-cart-form [name=update_cart]');
+			if (b) { b.disabled = false; b.removeAttribute('aria-disabled'); b.click(); }
+		}, 500);
+	});
 })();

@@ -10,8 +10,8 @@ $account_url   = $is_manager ? mave_manage_url() : wc_get_page_permalink( 'myacc
 $account_label = $is_manager ? 'إدارة المتجر' : ( is_user_logged_in() ? 'حسابي' : 'تسجيل الدخول' );
 $links    = array(
 	'المتجر'        => $shop,
-	'وصل حديثاً'    => add_query_arg( 'orderby', 'date', $shop ),
-	'الأكثر مبيعاً' => add_query_arg( 'orderby', 'popularity', $shop ),
+	'وصل حديثاً'    => home_url( '/#new' ),  // sections of the homepage
+	'الأكثر مبيعاً' => home_url( '/#best' ),
 );
 ?><!DOCTYPE html>
 <html <?php language_attributes(); ?>>

@@ -33,8 +33,8 @@ $grid = function ( $products ) {
 };
 
 $shop   = mave_shop_url();
-$newest = wc_get_products( array( 'status' => 'publish', 'visibility' => 'catalog', 'limit' => 4, 'orderby' => 'date', 'order' => 'DESC' ) );
-$best   = wc_get_products( array( 'status' => 'publish', 'visibility' => 'catalog', 'limit' => 4, 'orderby' => 'meta_value_num', 'meta_key' => 'total_sales', 'order' => 'DESC' ) );
+$newest = mave_home_products( 'new' );  // chosen in the phone panel (منتجات الواجهة), else automatic
+$best   = mave_home_products( 'best' );
 
 get_template_part( 'parts/motes' );
 get_template_part( 'parts/hero' );
@@ -52,7 +52,7 @@ get_template_part( 'parts/hero' );
 		<?php foreach ( mave_categories() as $i => $cat ) : ?>
 			<a class="group block" href="<?php echo esc_url( get_term_link( $cat ) ); ?>">
 				<div class="relative overflow-hidden bg-secondary">
-					<img src="<?php echo esc_url( mave_category_image( $cat ) ); ?>" alt="<?php echo esc_attr( 'قسم ' . $cat->name ); ?>" loading="lazy" class="editorial-image aspect-[4/5] w-full object-cover">
+					<img src="<?php echo esc_url( mave_category_image( $cat ) ); ?>" alt="<?php echo esc_attr( 'قسم ' . $cat->name ); ?>" loading="lazy" decoding="async" class="editorial-image aspect-square w-full object-cover">
 					<span class="absolute left-3 top-3 font-serif text-sm italic text-primary/70"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span>
 					<span class="absolute bottom-3 right-3 flex size-9 translate-y-2 items-center justify-center bg-background opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100"><?php echo mave_icon( 'arrow-up-right', 'size-4' ); ?></span>
 				</div>
@@ -66,7 +66,7 @@ get_template_part( 'parts/hero' );
 </section>
 </div>
 <div class="reveal-section">
-<section class="border-y border-border/60 py-20 md:py-28">
+<section id="new" class="border-y border-border/60 py-20 md:py-28">
 	<div class="container-boutique">
 		<?php $section_head( mave_t( 'new_eyebrow' ), mave_t( 'new_title' ), mave_t( 'new_text' ), add_query_arg( 'orderby', 'date', $shop ) ); ?>
 		<?php $grid( $newest ); ?>
@@ -76,7 +76,7 @@ get_template_part( 'parts/hero' );
 </div>
 <div class="reveal-section"><?php get_template_part( 'parts/gift' ); ?></div>
 <div class="reveal-section">
-<section class="bg-secondary py-20 md:py-28">
+<section id="best" class="bg-secondary py-20 md:py-28">
 	<div class="container-boutique">
 		<?php $section_head( mave_t( 'best_eyebrow' ), mave_t( 'best_title' ), mave_t( 'best_text' ), add_query_arg( 'orderby', 'popularity', $shop ) ); ?>
 		<?php $grid( $best ); ?>

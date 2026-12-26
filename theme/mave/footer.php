@@ -3,16 +3,14 @@
  * Footer: same markup as the approved design. Contact details are still placeholders
  * until the store's WhatsApp / email / social links are confirmed.
  */
-$page_link = function ( $slug ) {
+// Only pages that exist: a page the manager deletes disappears from here too
+$service = array();
+foreach ( array( 'about', 'faq', 'shipping-policy', 'refund_returns', 'terms', 'privacy-policy', 'contact' ) as $slug ) {
 	$p = get_page_by_path( $slug );
-	return $p ? get_permalink( $p ) : '#';
-};
-$service = array(
-	'أسئلة شائعة'       => $page_link( 'faq' ),
-	'التوصيل والإرجاع' => $page_link( 'shipping-policy' ),
-	'حسابي'             => wc_get_page_permalink( 'myaccount' ),
-	'سياسة الخصوصية'    => get_privacy_policy_url() ?: '#',
-);
+	if ( $p && 'publish' === $p->post_status ) {
+		$service[ $p->post_title ] = get_permalink( $p );
+	}
+}
 ?>
 </main>
 <footer class="bg-primary text-primary-foreground">
@@ -45,7 +43,6 @@ $service = array(
 					<li><a class="text-primary-foreground/80 transition-colors hover:text-champagne" href="<?php echo esc_url( mave_whatsapp_url() ); ?>" target="_blank" rel="noopener">واتساب: <span dir="ltr"><?php echo esc_html( mave_t( 'whatsapp' ) ); ?></span></a></li>
 					<li><a class="text-primary-foreground/80 transition-colors hover:text-champagne" href="<?php echo esc_url( mave_instagram_url() ); ?>" target="_blank" rel="noopener">إنستغرام: <span dir="ltr">@<?php echo esc_html( mave_instagram_handle() ); ?></span></a></li>
 				</ul>
-				<a class="mt-6 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] text-champagne" href="<?php echo esc_url( $page_link( 'contact' ) ); ?>">خدمة العملاء <?php echo mave_icon( 'arrow-up-right', 'size-3.5' ); ?></a>
 			</div>
 		</div>
 		<div class="flex flex-col gap-3 pt-7 text-[0.65rem] uppercase tracking-[0.12em] text-primary-foreground/45 sm:flex-row sm:items-center sm:justify-between">

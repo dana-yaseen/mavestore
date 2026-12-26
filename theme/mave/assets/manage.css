@@ -93,7 +93,7 @@ h1, h2, .m-name { font-family: "El Messiri", Tajawal, serif; font-weight: 600; m
 .m-row-side { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; text-align: left; }
 .m-row-side b { font-weight: 700; white-space: nowrap; }
 .m-row-side small { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
-.m-prod img, .m-noimg { width: 60px; height: 60px; flex: none; border-radius: 10px; object-fit: cover; background: #f1ebe3; display: grid; place-items: center; color: var(--muted); }
+.m-prod img, .m-noimg { width: 60px; height: 60px; flex: none; border-radius: 10px; object-fit: contain; background: #f1ebe3; display: grid; place-items: center; color: var(--muted); }
 .m-link > .mi:first-child { color: var(--gold); }
 .m-link > .mi:last-child { color: #c9bbad; }
 .m-empty { padding: 28px 16px; border: 1px dashed #dccfbf; border-radius: var(--r); text-align: center; color: var(--muted); }
@@ -138,7 +138,7 @@ h1, h2, .m-name { font-family: "El Messiri", Tajawal, serif; font-weight: 600; m
 
 .m-items { list-style: none; margin: 0; padding: 0; }
 .m-items li { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid #f1ebe3; }
-.m-items img, .m-items .m-noimg { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; }
+.m-items img, .m-items .m-noimg { width: 56px; height: 56px; border-radius: 10px; object-fit: contain; }
 .m-items div { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .m-items strong { font-weight: 500; }
 .m-items span { font-size: 13px; color: var(--muted); }
@@ -170,13 +170,13 @@ h1, h2, .m-name { font-family: "El Messiri", Tajawal, serif; font-weight: 600; m
 
 .m-photo { position: relative; display: block; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: #f1ebe3; cursor: pointer; }
 .m-photo.is-wide { aspect-ratio: 4 / 3; margin-bottom: 14px; }
-.m-photo img { width: 100%; height: 100%; object-fit: cover; }
+.m-photo img { width: 100%; height: 100%; object-fit: contain; }
 .m-photo input, .m-colour-img input, .m-g-add input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .m-photo-empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--muted); }
 .m-photo-btn { position: absolute; bottom: 10px; inset-inline-start: 10px; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 18px; background: rgb(59 46 37 / .78); color: var(--ivory); font-size: 13.5px; pointer-events: none; }
 .m-gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .m-g { position: relative; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: #f1ebe3; }
-.m-g img { width: 100%; height: 100%; object-fit: cover; }
+.m-g img { width: 100%; height: 100%; object-fit: contain; }
 .m-g input[type=checkbox] { position: absolute; opacity: 0; }
 .m-g-x { position: absolute; top: 4px; inset-inline-end: 4px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: rgb(255 255 255 / .9); color: var(--ink); cursor: pointer; }
 .m-g:has(input:checked) img { opacity: .3; }
@@ -187,7 +187,7 @@ h1, h2, .m-name { font-family: "El Messiri", Tajawal, serif; font-weight: 600; m
 .m-colours { display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
 .m-colour { display: flex; gap: 10px; align-items: flex-start; padding: 10px; border: 1px solid #efe7dd; border-radius: 12px; background: #fff; }
 .m-colour-img { position: relative; display: grid; place-items: center; width: 64px; height: 64px; flex: none; border-radius: 10px; overflow: hidden; background: #f1ebe3; color: var(--muted); }
-.m-colour-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.m-colour-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .m-colour-fields { flex: 1; min-width: 0; }
 .m-colour-fields .m-two { margin: 8px 0 0; gap: 8px; }
 .m-colour-fields label span { display: block; margin-bottom: 2px; font-size: 11.5px; color: var(--muted); }
@@ -204,7 +204,7 @@ h1, h2, .m-name { font-family: "El Messiri", Tajawal, serif; font-weight: 600; m
 /* Categories */
 .m-cats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .m-cat { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); overflow: hidden; }
-.m-cat img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #f1ebe3; }
+.m-cat img { width: 100%; aspect-ratio: 1; object-fit: cover; background: #f1ebe3; }
 .m-cat strong { padding: 10px 12px 0; font-weight: 700; }
 .m-cat span { padding: 0 12px 10px; font-size: 12.5px; color: var(--muted); }
 
@@ -235,3 +235,25 @@ h1, h2, .m-name { font-family: "El Messiri", Tajawal, serif; font-weight: 600; m
 .m-pagetext { min-height: 340px; line-height: 1.7; }
 .m-howto { padding: 10px 12px; border-radius: 10px; background: var(--ivory); }
 .m-howto p { margin: 2px 0; }
+
+/* Homepage products, notifications, hosting */
+.m-photo.is-square { aspect-ratio: 1; }
+.m-pick { cursor: pointer; }
+.m-pick input { position: absolute; opacity: 0; }
+.m-tick { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border: 1.5px solid #d3c3b0; border-radius: 50%; color: transparent; }
+.m-pick:has(input:checked) { background: #f6f0e8; }
+.m-pick:has(input:checked) .m-tick { border-color: var(--brown); background: var(--brown); color: var(--ivory); }
+.m-pick:has(input:focus-visible) { outline: 2px solid var(--gold); outline-offset: -2px; }
+.m-ul, .m-ol { margin: 8px 0 4px; padding-inline-start: 20px; }
+.m-ul li, .m-ol li { margin-bottom: 8px; }
+.m-bar { height: 10px; border-radius: 5px; background: #eee6dc; overflow: hidden; }
+.m-bar span { display: block; height: 100%; border-radius: 5px; background: var(--brown); }
+.m-gap { margin-top: 8px; }
+.m-note[dir=ltr] { text-align: left; font-size: 13.5px; overflow-wrap: anywhere; }
+.m-card .m-btn + .m-btn { margin-top: 8px; }
+.m-howto a { color: var(--brown); text-decoration: underline; }
+.m-nudge { display: flex; align-items: center; gap: 12px; margin-top: 12px; border-color: var(--gold); }
+.m-nudge > .mi { color: var(--gold); }
+.m-nudge span { flex: 1; font-size: 13px; color: var(--muted); }
+.m-nudge strong { display: block; font-size: 15px; color: var(--ink); }
+

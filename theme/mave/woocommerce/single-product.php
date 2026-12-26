@@ -38,7 +38,7 @@ while ( have_posts() ) :
 		<a class="inline-flex items-center gap-2 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground" href="<?php echo esc_url( $cat ? get_term_link( $cat ) : mave_shop_url() ); ?>"><?php echo mave_icon( 'arrow-left', 'size-3.5' ); ?> <?php echo esc_html( $cat ? $cat->name : 'المتجر' ); ?></a>
 		<div id="product-<?php the_ID(); ?>" <?php wc_product_class( 'mt-6 grid gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16', $product ); ?>>
 			<div class="mave-gallery relative min-w-0 self-start overflow-hidden bg-card" data-slides="<?php echo esc_attr( wp_json_encode( $slides ) ); ?>" aria-roledescription="معرض صور" aria-label="<?php echo esc_attr( 'صور ' . $product->get_name() ); ?>">
-				<img src="<?php echo esc_url( $slides[0] ); ?>" alt="<?php echo esc_attr( $product->get_name() ); ?>" class="mave-main-image aspect-square w-full object-cover" fetchpriority="high" draggable="false">
+				<img src="<?php echo esc_url( $slides[0] ); ?>" alt="<?php echo esc_attr( $product->get_name() ); ?>" class="mave-main-image mave-whole aspect-square w-full" fetchpriority="high" draggable="false">
 				<span class="mave-colour-tag" hidden></span>
 				<button type="button" class="mave-arrow mave-arrow-prev" aria-label="الصورة السابقة" hidden><?php echo mave_icon( 'chevron-down', 'size-5', '1.5' ); ?></button>
 				<button type="button" class="mave-arrow mave-arrow-next" aria-label="الصورة التالية" hidden><?php echo mave_icon( 'chevron-down', 'size-5', '1.5' ); ?></button>
@@ -57,7 +57,7 @@ while ( have_posts() ) :
 					<div class="text-sm leading-7 text-muted-foreground"><?php echo wp_kses_post( wpautop( $product->get_short_description() ) ); ?></div>
 				<?php endif; ?>
 				<div class="mave-buy mt-8"><?php woocommerce_template_single_add_to_cart(); ?></div>
-				<p class="mt-4 border-l-2 border-champagne pl-3 text-xs leading-relaxed text-muted-foreground">الدفع نقداً عند الاستلام. التوصيل للضفة الغربية 20 ₪.</p>
+				<p class="mt-4 border-l-2 border-champagne pl-3 text-xs leading-relaxed text-muted-foreground">الدفع نقداً عند الاستلام. <?php $areas = mave_delivery_line(); echo $areas ? esc_html( 'التوصيل: ' . $areas . '.' ) : ''; ?></p>
 				<div class="mt-9 divide-y divide-border border-y border-border">
 					<details class="group py-4" open>
 						<summary class="flex cursor-pointer list-none items-center justify-between text-xs font-semibold uppercase tracking-[0.12em]">التفاصيل <?php echo mave_icon( 'plus', 'size-3.5 transition-transform group-open:rotate-45' ); ?></summary>
@@ -65,7 +65,7 @@ while ( have_posts() ) :
 					</details>
 					<details class="group py-4">
 						<summary class="flex cursor-pointer list-none items-center justify-between text-xs font-semibold uppercase tracking-[0.12em]">التوصيل والإرجاع <?php echo mave_icon( 'plus', 'size-3.5 transition-transform group-open:rotate-45' ); ?></summary>
-						<p class="pt-3 text-xs leading-6 text-muted-foreground">التوصيل: الضفة 20 ₪، القدس 30 ₪، الداخل 70 ₪. الاستبدال حسب سياسة الإرجاع.</p>
+						<p class="pt-3 text-xs leading-6 text-muted-foreground"><?php echo $areas ? esc_html( 'التوصيل: ' . $areas . '.' ) : ''; ?> الاستبدال حسب سياسة الإرجاع.</p>
 					</details>
 				</div>
 			</div>

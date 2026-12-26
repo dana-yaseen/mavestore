@@ -15,7 +15,7 @@ $btn     = 'absolute inset-x-3 bottom-3 flex min-h-10 translate-y-0 items-center
 <article class="group min-w-0" data-testid="product-card">
 	<div class="relative overflow-hidden bg-card">
 		<a class="block overflow-hidden" aria-label="<?php echo esc_attr( 'عرض ' . $name ); ?>" href="<?php echo esc_url( $url ); ?>">
-			<img src="<?php echo esc_url( $img ); ?>" alt="<?php echo esc_attr( $name ); ?>" loading="lazy" class="editorial-image aspect-square w-full object-cover">
+			<img src="<?php echo esc_url( $img ); ?>"<?php echo mave_srcset( $product->get_image_id(), 'woocommerce_thumbnail', '(min-width: 64rem) 23vw, (min-width: 48rem) 31vw, 46vw' ); // phpcs:ignore ?> alt="<?php echo esc_attr( $name ); ?>" loading="lazy" decoding="async" class="mave-whole editorial-image aspect-square w-full">
 		</a>
 		<?php if ( ! $product->is_in_stock() ) : ?>
 			<span class="eyebrow pointer-events-none absolute left-3 top-3 bg-background/90 px-2.5 py-1.5 text-[0.52rem] text-muted-foreground">نفدت الكمية</span>

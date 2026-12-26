@@ -21,9 +21,11 @@ $on      = 'border-primary bg-primary text-primary-foreground';
 $off     = 'border-border bg-transparent hover:border-champagne';
 $total   = (int) $GLOBALS['wp_query']->found_posts;
 ?>
+<div id="mave-shop">
 <section class="border-b border-border bg-secondary/55">
 	<div class="container-boutique grid gap-8 py-14 md:grid-cols-[1fr_0.6fr] md:items-end md:py-20">
 		<div>
+			<a class="mave-back" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo mave_icon( 'arrow-left', 'size-4' ); ?> الصفحة الرئيسية</a>
 			<p class="eyebrow mb-5 text-champagne"><?php echo $current ? 'قسم' : 'مجموعة MAVE'; ?></p>
 			<h1 class="max-w-3xl font-serif text-5xl font-medium leading-[0.98] tracking-[-0.03em] sm:text-6xl md:text-7xl"><?php echo esc_html( is_search() ? 'نتائج البحث: ' . get_search_query() : $title ); ?></h1>
 		</div>
@@ -39,10 +41,10 @@ $total   = (int) $GLOBALS['wp_query']->found_posts;
 			<input type="hidden" name="post_type" value="product">
 			<button type="submit" class="text-[0.6rem] font-semibold uppercase tracking-[0.13em]">بحث</button>
 		</form>
-		<form class="flex items-center gap-3 self-end lg:self-auto" method="get">
+		<form class="mave-sort flex items-center gap-3 self-end lg:self-auto" method="get" action="<?php echo esc_url( is_search() ? home_url( '/' ) : ( $current ? get_term_link( $current ) : mave_shop_url() ) ); ?>">
 			<?php echo mave_icon( 'sliders-horizontal', 'size-4 text-champagne', '1.4' ); ?>
 			<label for="sort-products" class="text-xs text-muted-foreground">ترتيب حسب</label>
-			<select id="sort-products" name="orderby" class="h-10 border-b border-border bg-transparent pr-6 text-xs font-medium outline-hidden" onchange="this.form.submit()">
+			<select id="sort-products" name="orderby" class="h-10 border-b border-border bg-transparent pr-6 text-xs font-medium outline-hidden">
 				<?php foreach ( $sorts as $value => $label ) : ?>
 					<option value="<?php echo esc_attr( $value ); ?>" <?php selected( $orderby, $value ); ?>><?php echo esc_html( $label ); ?></option>
 				<?php endforeach; ?>
@@ -52,7 +54,7 @@ $total   = (int) $GLOBALS['wp_query']->found_posts;
 			<?php endif; ?>
 		</form>
 	</div>
-	<div class="hide-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 py-6 md:-mx-10 md:px-10 lg:mx-0 lg:flex-wrap lg:px-0">
+	<div class="mave-cat-chips hide-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 py-6 md:-mx-10 md:px-10 lg:mx-0 lg:flex-wrap lg:px-0">
 		<a class="<?php echo esc_attr( $chip . ( $current ? $off : $on ) ); ?>" href="<?php echo esc_url( mave_shop_url() ); ?>" <?php echo $current ? '' : 'aria-current="page"'; ?>>الكل</a>
 		<?php foreach ( mave_categories() as $cat ) : $active = $current && $current->term_id === $cat->term_id; ?>
 			<a class="<?php echo esc_attr( $chip . ( $active ? $on : $off ) ); ?>" href="<?php echo esc_url( get_term_link( $cat ) ); ?>" <?php echo $active ? 'aria-current="page"' : ''; ?>><?php echo esc_html( $cat->name ); ?></a>
@@ -76,6 +78,7 @@ $total   = (int) $GLOBALS['wp_query']->found_posts;
 		<p class="pb-28 pt-6 text-sm text-muted-foreground">ما في منتجات هون لسا.</p>
 	<?php endif; ?>
 </section>
+</div>
 <section class="bg-secondary">
 	<div class="container-boutique flex flex-col items-start justify-between gap-6 py-10 sm:flex-row sm:items-center">
 		<div><p class="eyebrow mb-2 text-champagne">تبحثين عن شيء معيّن؟</p><p class="font-serif text-2xl">اكتشفي فنّ الهدية المدروسة.</p></div>

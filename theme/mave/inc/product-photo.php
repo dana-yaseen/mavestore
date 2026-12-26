@@ -5,7 +5,7 @@
  * When a photo is uploaded to a product (product image, gallery, or the CSV product import),
  * a plain white / light-grey studio background is replaced by the store's ivory background,
  * and the product is centred at the same size in every photo, with a soft shadow under it.
- * Photos with a busy background (hands, people, collages) are only cropped to a square.
+ * Every other photo (hands, people, collages) stays exactly as uploaded: nothing is cut.
  *
  * No AI and no outside service: plain PHP image functions (GD).
  * To upload a photo as it is, put "-raw" in its file name (e.g. bag-raw.jpg).
@@ -43,8 +43,8 @@ function mave_photo_on_upload( $upload ) {
 	}
 	$info     = pathinfo( $upload['file'] );
 	$original = $info['dirname'] . '/' . $info['filename'] . '-original.' . $info['extension'];
-	if ( @copy( $upload['file'], $original ) ) {
-		mave_photo_process( $upload['file'] );
+	if ( @copy( $upload['file'], $original ) && 'ivory' !== mave_photo_process( $upload['file'] ) ) {
+		wp_delete_file( $original ); // nothing was changed
 	}
 	return $upload;
 }
@@ -61,7 +61,7 @@ add_action( 'delete_attachment', function ( $id ) {
 } );
 
 /**
- * Process one image file in place. Returns 'ivory', 'cropped' or false.
+ * Process one image file in place. Returns 'ivory' (changed), 'kept' (left as it is) or false.
  */
 function mave_photo_process( $file ) {
 	if ( ! function_exists( 'imagecreatefromstring' ) ) {
@@ -72,6 +72,11 @@ function mave_photo_process( $file ) {
 		return false;
 	}
 	imagepalettetotruecolor( $src );
+	// phone photos are often stored lying down, with a note saying how to turn them
+	$turn = function_exists( 'exif_read_data' ) ? (int) ( @exif_read_data( $file )['Orientation'] ?? 1 ) : 1;
+	if ( in_array( $turn, array( 3, 6, 8 ), true ) ) {
+		$src = imagerotate( $src, array( 3 => 180, 6 => 270, 8 => 90 )[ $turn ], 0 );
+	}
 	$w = imagesx( $src );
 	$h = imagesy( $src );
 	if ( max( $w, $h ) > MAVE_PHOTO_WORK ) {
@@ -121,7 +126,7 @@ function mave_photo_process( $file ) {
 	}
 	// only plain white / light-grey backgrounds are replaced (a tinted one, e.g. pink, would leak into light parts of the product)
 	if ( $close / count( $edge ) < 0.9 || min( $bg ) <= 200 || max( $bg ) - min( $bg ) >= 15 ) {
-		return mave_photo_square_crop( $src, $file );
+		return 'kept';
 	}
 
 	// background = plain pixels connected to the edge (flood fill)
@@ -231,14 +236,6 @@ function mave_photo_ivory( $size ) {
 	return $canvas;
 }
 
-function mave_photo_square_crop( $src, $file ) {
-	$s   = min( imagesx( $src ), imagesy( $src ) );
-	$out = imagecreatetruecolor( MAVE_PHOTO_SIZE, MAVE_PHOTO_SIZE );
-	imagecopyresampled( $out, $src, 0, 0, intdiv( imagesx( $src ) - $s, 2 ), intdiv( imagesy( $src ) - $s, 2 ), MAVE_PHOTO_SIZE, MAVE_PHOTO_SIZE, $s, $s );
-	mave_photo_save( $out, $file );
-	return 'cropped';
-}
-
 /** Save in the file's own format, so WordPress sees the type it expects. */
 function mave_photo_save( $img, $file ) {
 	$ext = strtolower( pathinfo( $file, PATHINFO_EXTENSION ) );
@@ -250,3 +247,13 @@ function mave_photo_save( $img, $file ) {
 		imagejpeg( $img, $file, 86 );
 	}
 }
+
+/* ---------- Photos keep their own shape everywhere: smaller copies are never cut ---------- */
+foreach ( array( 'thumbnail', 'gallery_thumbnail' ) as $mave_size ) {
+	add_filter( 'woocommerce_get_image_size_' . $mave_size, function () use ( $mave_size ) {
+		$w = 'thumbnail' === $mave_size ? 800 : 240;
+		return array( 'width' => $w, 'height' => '', 'crop' => 0 );
+	} );
+}
+// A phone photo can be 4000 px wide: 1600 is plenty for the store and saves space
+add_filter( 'big_image_size_threshold', fn() => 1600 );

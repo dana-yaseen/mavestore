@@ -276,7 +276,7 @@ function mave_settings_page() {
 		array( 'dashicons-car', 'التوصيل وأسعاره', 'الضفة 20، القدس 30، الداخل 70: الأسعار وتشغيل وإطفاء كل منطقة', admin_url( 'admin.php?page=wc-settings&tab=shipping' ) ),
 		array( 'dashicons-money-alt', 'طريقة الدفع', 'الدفع عند الاستلام: الاسم والجملة اللي بتشوفها الزبونة', admin_url( 'admin.php?page=wc-settings&tab=checkout&section=cod' ) ),
 		array( 'dashicons-email', 'إيميلات الطلبات', 'الإيميل اللي بيوصلك مع كل طلب جديد، ولمين بيروح', admin_url( 'admin.php?page=wc-settings&tab=email&section=wc_email_new_order' ) ),
-		array( 'dashicons-whatsapp', 'إشعار واتساب (اختياري)', 'رسالة واتساب مع كل طلب', admin_url( 'admin.php?page=mave-notify' ) ),
+		array( 'dashicons-whatsapp', 'إشعار واتساب (اختياري)', 'رسالة واتساب مع كل طلب', mave_manage_url( 'notify' ) ),
 		array( 'dashicons-media-document', 'صفحات المتجر', 'من نحن، سياسة الإرجاع، الأسئلة، تواصل معنا', admin_url( 'edit.php?post_type=page' ) ),
 		array( 'dashicons-format-image', 'الصور والملفات', 'كل الصور المرفوعة', admin_url( 'upload.php' ) ),
 		array( 'dashicons-store', 'اسم المتجر', 'اسم الموقع والوصف واللغة', admin_url( 'options-general.php' ) ),

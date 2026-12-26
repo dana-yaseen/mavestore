@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const MAVE_VERSION = '0.1.0';
+const MAVE_VERSION = '0.2.0';
 
 /* Store contact (shown in the footer). */
 const MAVE_WHATSAPP         = '972569337579';      // international format, digits only
@@ -43,14 +43,16 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'mave-rtl', "$uri/assets/rtl.css", array( 'mave-lovable' ), $ver( 'assets/rtl.css' ) );
 	wp_enqueue_style( 'mave-theme', "$uri/assets/theme.css", array( 'mave-rtl' ), $ver( 'assets/theme.css' ) );
 	wp_enqueue_script( 'mave', "$uri/assets/mave.js", array(), $ver( 'assets/mave.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
-	if ( function_exists( 'is_woocommerce' ) ) {
-		wp_enqueue_script( 'wc-add-to-cart' ); // quick add on product cards
-	}
+	wp_localize_script( 'mave', 'maveShop', array(
+		'add'  => class_exists( 'WC_AJAX' ) ? WC_AJAX::get_endpoint( 'add_to_cart' ) : '',
+		'cart' => function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : '',
+	) );
 } );
 
 // WooCommerce's own look is replaced by the design, except on cart / checkout / account
 add_filter( 'woocommerce_enqueue_styles', function ( $styles ) {
 	if ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout() || is_account_page() ) ) {
+		unset( $styles['woocommerce-general'] ); // its purple buttons and boxes: theme.css draws these instead
 		return $styles;
 	}
 	return array();
@@ -82,21 +84,21 @@ function mave_categories() {
 function mave_category_image( $term ) {
 	$id = (int) get_term_meta( $term->term_id, 'thumbnail_id', true );
 	if ( $id ) {
-		return wp_get_attachment_image_url( $id, 'large' );
+		return wp_get_attachment_image_url( $id, 'medium_large' );
 	}
 	$design = array(
-		'bags'            => 'category-bags.webp',
-		'beauty-makeup'   => 'category-beauty.webp',
-		'accessories'     => 'category-accessories.webp',
-		'shawls-scarves'  => 'category-shawls.webp',
-		'cups-drinkware'  => 'category-cups.webp',
-		'lifestyle-gifts' => 'category-lifestyle.webp',
+		'bags'            => 'category-bags-sm.webp',
+		'beauty-makeup'   => 'category-beauty-sm.webp',
+		'accessories'     => 'category-accessories-sm.webp',
+		'shawls-scarves'  => 'category-shawls-sm.webp',
+		'cups-drinkware'  => 'category-cups-sm.webp',
+		'lifestyle-gifts' => 'category-lifestyle-sm.webp',
 	);
 	return isset( $design[ $term->slug ] ) ? mave_img( $design[ $term->slug ] ) : wc_placeholder_img_src( 'large' );
 }
 
 function mave_logo_url() {
-	return mave_img( 'MAVE-logo.webp' ); // without the small tagline under the logo
+	return mave_img( 'MAVE-logo-sm.webp' ); // without the small tagline under the logo
 }
 
 /** Price as in the design: current price, then the old price struck through. */
@@ -194,6 +196,13 @@ require_once __DIR__ . '/inc/notifications.php';
 /* ---------- The manager's phone panel at /manage ---------- */
 require_once __DIR__ . '/inc/site-content.php';
 require_once __DIR__ . '/inc/manager.php';
+require_once __DIR__ . '/inc/manager-extra.php';
+require_once __DIR__ . '/inc/push.php';
+require_once __DIR__ . '/inc/mail.php';
+
+/* ---------- Order form details, delivery areas, speed ---------- */
+require_once __DIR__ . '/inc/checkout.php';
+require_once __DIR__ . '/inc/speed.php';
 
 /* ---------- WooCommerce behaviour ---------- */
 
@@ -231,7 +240,7 @@ add_action( 'pre_get_posts', function ( $q ) {
 // changes, so labels and order must match the order form above): no postcode, state or last name.
 function mave_address_locale( $f = array() ) {
 	$f['first_name'] = array( 'label' => 'الاسم الكامل', 'priority' => 10, 'required' => true );
-	$f['phone']      = array( 'label' => 'رقم الجوال', 'priority' => 20, 'required' => true, 'placeholder' => 'مثلاً 0591234567' );
+	$f['phone']      = array( 'label' => 'رقم الجوال', 'priority' => 20, 'required' => true, 'placeholder' => '0591234567' );
 	$f['last_name']  = array( 'required' => false, 'hidden' => true );
 	$f['company']    = array( 'required' => false, 'hidden' => true );
 	$f['country']    = array( 'label' => 'المنطقة', 'priority' => 30, 'required' => true );
@@ -254,25 +263,27 @@ add_filter( 'gettext', function ( $t, $text, $domain ) {
 	if ( 'woocommerce' === $domain && ( 'Billing &amp; Shipping' === $text || 'Billing details' === $text ) ) {
 		return 'معلومات التوصيل';
 	}
+	if ( 'woocommerce' === $domain && 'Billing address' === $text ) {
+		return 'عنوان التوصيل';
+	}
 	return $t;
 }, 10, 3 );
 
 /* ---------- Order form (checkout) ----------
  * Classic checkout (set up by setup/backend-setup.php): what the courier needs, in this order:
- * full name, mobile, area, city, detailed address, all required. E-mail is optional.
+ * full name, mobile (with its WhatsApp prefix), area, city, detailed address, all required. No e-mail.
  * The delivery address is the same as these details (no separate shipping form).
  */
 add_filter( 'woocommerce_checkout_fields', function ( $fields ) {
-	foreach ( array( 'billing_last_name', 'billing_company', 'billing_address_2', 'billing_postcode', 'billing_state' ) as $k ) {
+	foreach ( array( 'billing_last_name', 'billing_company', 'billing_address_2', 'billing_postcode', 'billing_state', 'billing_email' ) as $k ) {
 		unset( $fields['billing'][ $k ] );
 	}
 	$set = array(
 		'billing_first_name' => array( 'الاسم الكامل', 10, true, 'text', 'name', '' ),
-		'billing_phone'      => array( 'رقم الجوال', 20, true, 'tel', 'tel', 'مثلاً 0591234567' ),
+		'billing_phone'      => array( 'رقم الجوال', 20, true, 'tel', 'tel', '0591234567' ),
 		'billing_country'    => array( 'المنطقة', 30, true, 'country', 'country', '' ),
 		'billing_city'       => array( 'المدينة / البلدة', 40, true, 'text', 'address-level2', '' ),
 		'billing_address_1'  => array( 'العنوان بالتفصيل', 50, true, 'text', 'street-address', 'الحي، الشارع، أقرب معلم' ),
-		'billing_email'      => array( 'البريد الإلكتروني', 60, false, 'email', 'email', 'لنبعتلك تأكيد الطلب' ),
 	);
 	foreach ( $set as $key => $f ) {
 		if ( ! isset( $fields['billing'][ $key ] ) ) {

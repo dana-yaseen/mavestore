@@ -14,7 +14,13 @@ while ( have_posts() ) :
 		</div>
 	</section>
 	<div class="container-boutique py-10 md:py-16 <?php echo $is_wc ? 'mave-wc' : 'mave-prose max-w-3xl'; ?>">
-		<?php the_content(); ?>
+		<?php
+		if ( $is_wc && is_cart() ) {
+			echo do_shortcode( '[woocommerce_cart]' ); // the light cart in the store's look, instead of WooCommerce's heavy one
+		} else {
+			the_content();
+		}
+		?>
 	</div>
 	<?php
 endwhile;

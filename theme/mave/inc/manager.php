@@ -81,6 +81,11 @@ add_action( 'template_redirect', function () {
 	if ( ! get_query_var( 'mave_manage' ) ) {
 		return;
 	}
+	$v = sanitize_key( $_GET['v'] ?? '' );
+	if ( 'manifest' === $v || 'sw' === $v ) { // the phone asks for these on its own, without the sign-in
+		'sw' === $v ? mave_push_worker() : mave_manage_manifest();
+		exit;
+	}
 	nocache_headers();
 	if ( ! is_user_logged_in() ) {
 		wp_safe_redirect( wp_login_url( mave_manage_url() ) );
@@ -88,10 +93,6 @@ add_action( 'template_redirect', function () {
 	}
 	if ( ! current_user_can( 'manage_woocommerce' ) ) {
 		wp_die( 'هاي الصفحة لإدارة المتجر بس.', 'MAVE', array( 'response' => 403 ) );
-	}
-	if ( 'manifest' === ( $_GET['v'] ?? '' ) ) {
-		mave_manage_manifest();
-		exit;
 	}
 	if ( 'POST' === $_SERVER['REQUEST_METHOD'] ) {
 		mave_manage_handle_post();
@@ -152,6 +153,29 @@ function mave_manage_handle_post() {
 			break;
 		case 'page_save':
 			mave_manage_page_save();
+			break;
+		case 'page_trash':
+			mave_manage_page_trash();
+			break;
+		case 'page_restore':
+			mave_manage_page_restore();
+			break;
+		case 'picks_save':
+			mave_manage_picks_save();
+			break;
+		case 'wa_save':
+			mave_manage_wa_save();
+			break;
+		case 'mail_save':
+			mave_mail_save();
+			break;
+		case 'push_on':
+		case 'push_off':
+		case 'push_test':
+			mave_push_handle( $do );
+			break;
+		case 'photo_fix':
+			wp_send_json( array( 'left' => mave_photo_fix_step() ) );
 			break;
 	}
 	mave_manage_done( '' );
@@ -536,6 +560,7 @@ function mave_manage_delivery_save() {
 		$wpdb->update( "{$wpdb->prefix}woocommerce_shipping_zone_methods", array( 'is_enabled' => empty( $row['on'] ) ? 0 : 1 ), array( 'instance_id' => $iid ) );
 	}
 	WC_Cache_Helper::get_transient_version( 'shipping', true );
+	mave_cache_clear();
 	mave_manage_done( 'delivery', array(), 'انحفظت أسعار التوصيل ✓' );
 }
 
