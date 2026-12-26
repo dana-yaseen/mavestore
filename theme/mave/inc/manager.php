@@ -628,6 +628,10 @@ function mave_manage_manifest() {
 		'display'          => 'standalone',
 		'background_color' => '#F8F5F0',
 		'theme_color'      => '#F8F5F0',
-		'icons'            => array( array( 'src' => mave_img( 'icon-512.png' ), 'sizes' => '512x512', 'type' => 'image/png' ) ),
+		'icons'            => array(
+			array( 'src' => mave_img( 'app-192.png' ), 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'any' ),
+			array( 'src' => mave_img( 'app-512.png' ), 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any' ),
+			array( 'src' => mave_img( 'app-512.png' ), 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'maskable' ),
+		),
 	), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
 }

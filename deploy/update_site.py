@@ -54,6 +54,7 @@ def main():
     ap.add_argument("--site", required=True)
     ap.add_argument("--ftp-host", default="ftpupload.net")
     ap.add_argument("--login", default="mave", help="store account for the new-password page")
+    ap.add_argument("--clean-orders", action="store_true", help="also open a one-time page that deletes trial orders")
     a = ap.parse_args()
     ftp = connect(a.ftp_host, a.user)
     ftp.cwd("htdocs")
@@ -120,7 +121,7 @@ def main():
     print("INSTALLER LEFTOVERS REMOVED:", len(left))
     print("RESULT: the store is updated")
 
-    if input("\nForgot the STORE password? Type y to choose a new one, or just Enter: ").strip().lower() == "y":
+    if not a.clean_orders and input("\nForgot the STORE password? Type y to choose a new one, or just Enter: ").strip().lower() == "y":
         name = f"mave-key-{secrets.token_hex(6)}.php"
         with open(os.path.join(HERE, "reset_link.php"), encoding="utf-8") as fh:
             code = fh.read().replace("__UNTIL__", str(int(time.time()) + 900)).replace("__LOGIN__", re.sub(r"[^\w.@-]", "", a.login))
@@ -128,6 +129,14 @@ def main():
         link = f"https://{a.site}/{name}"
         webbrowser.open(link)
         print("Choose the new password on the page that opened. It works once, for 15 minutes.")
+        print("If it does not open on this computer, type this address on your phone:\n  " + link)
+    if a.clean_orders:
+        name = f"mave-key-{secrets.token_hex(6)}.php"
+        with open(os.path.join(HERE, "clean_orders.php"), encoding="utf-8") as fh:
+            ftp.storbinary("STOR " + name, io.BytesIO(fh.read().replace("__UNTIL__", str(int(time.time()) + 1800)).encode()))
+        link = f"https://{a.site}/{name}"
+        webbrowser.open(link)
+        print("\nORDERS PAGE: check the list, then press the red button. It works for 30 minutes.")
         print("If it does not open on this computer, type this address on your phone:\n  " + link)
     ftp.quit()
 

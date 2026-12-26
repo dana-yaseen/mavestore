@@ -341,3 +341,14 @@ add_filter( 'woocommerce_product_get_default_attributes', '__return_empty_array'
 
 // Arabic labels for WooCommerce buttons that the design shows
 add_filter( 'woocommerce_product_single_add_to_cart_text', fn() => 'أضيفي إلى السلة' );
+
+// The store's icon on every page (browser tab, "add to home screen"), unless one is chosen in WordPress
+add_filter( 'get_site_icon_url', function ( $url, $size ) {
+	if ( $url && false === strpos( $url, 'images/w-logo' ) ) { // not WordPress's own W
+		return $url;
+	}
+	return mave_img( $size <= 48 ? 'tab-48.png' : ( $size <= 180 ? 'app-180.png' : ( $size <= 192 ? 'app-192.png' : 'app-512.png' ) ) );
+}, 10, 2 );
+add_action( 'wp_head', function () {
+	echo '<meta name="apple-mobile-web-app-title" content="MAVE"><meta name="application-name" content="MAVE">' . "\n";
+} );
