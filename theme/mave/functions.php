@@ -206,6 +206,8 @@ require_once __DIR__ . '/inc/manager.php';
 require_once __DIR__ . '/inc/manager-extra.php';
 require_once __DIR__ . '/inc/push.php';
 require_once __DIR__ . '/inc/mail.php';
+require_once __DIR__ . '/inc/vault.php';
+require_once __DIR__ . '/inc/demo.php';
 
 /* ---------- Order form details, delivery areas, speed ---------- */
 require_once __DIR__ . '/inc/checkout.php';

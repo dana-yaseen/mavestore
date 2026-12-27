@@ -119,9 +119,9 @@ function mave_manage_render() {
 		'orders'   => array( 'الطلبات', 'orders', array( 'orders', 'order' ) ),
 		'products' => array( 'المنتجات', 'products', array( 'products', 'product' ) ),
 		'cats'     => array( 'الأقسام', 'cats', array( 'cats', 'cat' ) ),
-		'more'     => array( 'المزيد', 'more', array( 'more', 'delivery', 'account', 'site', 'pages', 'page', 'picks', 'notify', 'mail', 'hosting' ) ),
+		'more'     => array( 'المزيد', 'more', array( 'more', 'delivery', 'account', 'site', 'pages', 'page', 'picks', 'notify', 'mail', 'hosting', 'vault', 'demo' ) ),
 	);
-	$views = array( 'home', 'orders', 'order', 'products', 'product', 'cats', 'cat', 'more', 'delivery', 'account', 'site', 'pages', 'page', 'picks', 'notify', 'mail', 'hosting' );
+	$views = array( 'home', 'orders', 'order', 'products', 'product', 'cats', 'cat', 'more', 'delivery', 'account', 'site', 'pages', 'page', 'picks', 'notify', 'mail', 'hosting', 'vault', 'demo' );
 	if ( ! in_array( $v, $views, true ) ) {
 		$v = 'home';
 	}
@@ -721,7 +721,11 @@ function mave_m_view_more() {
 		array( 'user', 'حسابي وكلمة السر', 'اسمك، إيميلك وتغيير كلمة السر', mave_manage_url( 'account' ) ),
 		array( 'mail', 'إيميل المتجر', 'عشان «نسيت كلمة السر» توصلك', mave_manage_url( 'mail' ) ),
 		array( 'server', 'ترقية الاستضافة', 'إذا المساحة المجانية ما عادت تكفّي', mave_manage_url( 'hosting' ) ),
+		array( 'lock', 'كلمات سر الاستضافة', 'محفوظين ومقفولين بكلمة سر المتجر', mave_manage_url( 'vault' ) ),
 	);
+	if ( mave_demo_state() || ! get_option( 'mave_demo_done' ) ) {
+		$links[] = array( 'camera', 'بيانات للتصوير', 'منتجات وطلبات وهمية للفيديو، وبتنحذف بضغطة', mave_manage_url( 'demo' ) );
+	}
 	echo '<div class="m-list">';
 	foreach ( $links as $l ) {
 		printf( '<a class="m-row m-link" href="%s">%s<div class="m-row-main"><strong>%s</strong><span>%s</span></div>%s</a>', esc_url( $l[3] ), mave_mi( $l[0] ), esc_html( $l[1] ), esc_html( $l[2] ), mave_mi( 'next', 18 ) ); // phpcs:ignore

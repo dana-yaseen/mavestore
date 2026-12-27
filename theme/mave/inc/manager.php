@@ -187,6 +187,16 @@ function mave_manage_handle_post() {
 		case 'mail_save':
 			mave_mail_save();
 			break;
+		case 'vault_save':
+		case 'vault_show':
+		case 'vault_clear':
+			mave_vault_handle( $do );
+			break;
+		case 'demo_fill':
+		case 'demo_clear':
+		case 'demo_go':
+			mave_demo_handle( $do );
+			break;
 		case 'push_on':
 		case 'push_off':
 		case 'push_test':
