@@ -56,7 +56,7 @@ while ( have_posts() ) :
 				<?php if ( $product->get_short_description() ) : ?>
 					<div class="text-sm leading-7 text-muted-foreground"><?php echo wp_kses_post( wpautop( $product->get_short_description() ) ); ?></div>
 				<?php endif; ?>
-				<div class="mave-buy mt-8"><?php woocommerce_template_single_add_to_cart(); ?></div>
+				<div class="mave-buy mt-8"><?php if ( '' === (string) $product->get_price() ) : ?><p class="stock out-of-stock">هاد المنتج مش متوفر للطلب حالياً.</p><?php else : woocommerce_template_single_add_to_cart(); endif; ?></div>
 				<p class="mt-4 border-l-2 border-champagne pl-3 text-xs leading-relaxed text-muted-foreground">الدفع نقداً عند الاستلام. <?php $areas = mave_delivery_line(); echo $areas ? esc_html( 'التوصيل: ' . $areas . '.' ) : ''; ?></p>
 				<div class="mt-9 divide-y divide-border border-y border-border">
 					<details class="group py-4" open>

@@ -11,6 +11,42 @@
 		window.addEventListener('pagehide', function () { sessionStorage.setItem(spot, main.scrollTop); });
 	} catch (e) { /* private mode */ }
 
+	// Phone photos are 3–12 MB each: shrink them on the phone first, so saving is quick and never too big
+	var MAX = 1600, busy = 0;
+	function shrink(file) {
+		if (!/^image\/(jpeg|png|webp|heic|heif)$/i.test(file.type) || file.size < 700 * 1024) return Promise.resolve(file);
+		return new Promise(function (done) {
+			var img = new Image(), url = URL.createObjectURL(file);
+			img.onerror = function () { URL.revokeObjectURL(url); done(file); };
+			img.onload = function () {
+				var k = Math.min(1, MAX / Math.max(img.naturalWidth, img.naturalHeight));
+				var c = document.createElement('canvas'), png = file.type === 'image/png';
+				c.width = Math.max(1, Math.round(img.naturalWidth * k));
+				c.height = Math.max(1, Math.round(img.naturalHeight * k));
+				c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+				URL.revokeObjectURL(url);
+				c.toBlob(function (b) {
+					done(b && b.size < file.size ? new File([b], file.name.replace(/\.\w+$/, '') + (png ? '.png' : '.jpg'), { type: b.type }) : file);
+				}, png ? 'image/png' : 'image/jpeg', 0.9);
+			};
+			img.src = url;
+		});
+	}
+	document.addEventListener('change', function (e) {
+		var input = e.target;
+		if (input.type !== 'file' || !input.files || !input.files.length || !window.DataTransfer) return;
+		var picked = input.files;
+		busy++;
+		input.mavePending = Array.prototype.reduce.call(picked, function (p, f) {
+			return p.then(function (list) { return shrink(f).then(function (x) { list.push(x); return list; }); });
+		}, Promise.resolve([])).then(function (list) {
+			if (input.files !== picked) return; // she chose again meanwhile
+			var dt = new DataTransfer();
+			list.forEach(function (f) { dt.items.add(f); });
+			input.files = dt.files;
+		}).catch(function () {}).then(function () { busy--; });
+	});
+
 	// Show the chosen photo right away
 	document.addEventListener('change', function (e) {
 		var input = e.target;
@@ -63,6 +99,12 @@
 	}
 
 	// Confirm before cancelling / deleting
+	// Back button after saving: the save button must work again
+	window.addEventListener('pageshow', function (e) {
+		if (!e.persisted) return;
+		document.querySelectorAll('[data-saving][data-label]').forEach(function (b) { b.disabled = false; b.textContent = b.getAttribute('data-label'); });
+	});
+
 	document.addEventListener('submit', function (e) {
 		var form = e.target;
 		var q = form.getAttribute('data-confirm');
@@ -71,7 +113,20 @@
 			return;
 		}
 		var btn = form.querySelector('[data-saving]');
+		if (busy) { // photos are still being shrunk: send as soon as they are ready
+			e.preventDefault();
+			if (form.maveWaiting) return;
+			form.maveWaiting = true;
+			if (btn) btn.classList.add('is-busy');
+			(function wait() {
+				if (busy) return setTimeout(wait, 80);
+				form.maveWaiting = false;
+				form.requestSubmit ? form.requestSubmit() : form.submit();
+			})();
+			return;
+		}
 		if (btn) {
+			btn.setAttribute('data-label', btn.textContent);
 			setTimeout(function () {
 				btn.disabled = true;
 				btn.textContent = btn.getAttribute('data-saving');

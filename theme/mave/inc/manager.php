@@ -37,6 +37,9 @@ add_filter( 'query_vars', function ( $vars ) {
 	return $vars;
 } );
 
+// The panel's own ?cat=… and ?page=… must not make WordPress look for (and miss) a blog page
+add_filter( 'request', fn( $q ) => empty( $q['mave_manage'] ) ? $q : array( 'mave_manage' => 1 ) );
+
 /* ---------- Order statuses in the store's words, plus "قيد التوصيل" ---------- */
 add_action( 'init', function () {
 	register_post_status( 'wc-shipping', array(
@@ -87,6 +90,7 @@ add_action( 'template_redirect', function () {
 		exit;
 	}
 	nocache_headers();
+	status_header( 200 );
 	if ( ! is_user_logged_in() ) {
 		wp_safe_redirect( wp_login_url( mave_manage_url() ) );
 		exit;
@@ -102,8 +106,19 @@ add_action( 'template_redirect', function () {
 	exit;
 }, 1 );
 
+/** Photos that could not be saved in this request (counted, so the manager is told). */
+function mave_manage_photo_failed( $add = 0 ) {
+	static $n = 0;
+	return $n += $add;
+}
+
 /** Redirect back with a short message for the next page. */
 function mave_manage_done( $view, $args = array(), $msg = '', $bad = false ) {
+	$lost = mave_manage_photo_failed();
+	if ( $lost && ! $bad ) {
+		$msg = 'انحفظ، بس ' . ( 1 === $lost ? 'في صورة ما انرفعت' : 'في ' . $lost . ' صور ما انرفعوا' ) . '. جرّبي صورة JPG أو PNG، أو أصغر.';
+		$bad = true;
+	}
 	if ( $msg ) {
 		set_transient( 'mave_manage_msg_' . get_current_user_id(), array( $msg, $bad ), 60 );
 	}
@@ -119,6 +134,9 @@ function mave_manage_take_msg() {
 }
 
 function mave_manage_handle_post() {
+	if ( ! $_POST && (int) ( $_SERVER['CONTENT_LENGTH'] ?? 0 ) > 0 ) { // more than the server takes in one go: PHP drops everything
+		mave_manage_done( '', array(), 'الصور كبيرة كتير على مرة وحدة، وما انحفظ إشي. ارفعي عدد أقل كل مرة.', true );
+	}
 	if ( ! isset( $_POST['_mave'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_mave'] ) ), 'mave_manage' ) ) {
 		mave_manage_done( '', array(), 'انتهت صلاحية الصفحة، جرّبي كمان مرة.', true );
 	}
@@ -250,7 +268,11 @@ function mave_manage_upload( $field, $index = null, $post_id = 0 ) {
 			'size'     => $f['size'][ $index ],
 		);
 	}
-	if ( UPLOAD_ERR_OK !== (int) $f['error'] || empty( $f['tmp_name'] ) ) {
+	if ( UPLOAD_ERR_NO_FILE === (int) $f['error'] ) {
+		return 0;
+	}
+	if ( UPLOAD_ERR_OK !== (int) $f['error'] || empty( $f['tmp_name'] ) || ! wp_getimagesize( $f['tmp_name'] ) ) {
+		mave_manage_photo_failed( 1 );
 		return 0;
 	}
 	mave_manage_media_includes();
@@ -258,7 +280,11 @@ function mave_manage_upload( $field, $index = null, $post_id = 0 ) {
 	$_REQUEST['post_id'] = $post_id; // tells the photo tool this is a product photo
 	$id = media_handle_upload( 'mave_one', $post_id, array(), array( 'test_form' => false, 'mimes' => array( 'jpg|jpeg|jpe' => 'image/jpeg', 'png' => 'image/png', 'webp' => 'image/webp', 'heic' => 'image/heic' ) ) );
 	unset( $_FILES['mave_one'], $_REQUEST['post_id'] );
-	return is_wp_error( $id ) ? 0 : (int) $id;
+	if ( is_wp_error( $id ) ) {
+		mave_manage_photo_failed( 1 );
+		return 0;
+	}
+	return (int) $id;
 }
 
 /* ---------- Products ---------- */
@@ -300,6 +326,21 @@ function mave_manage_product_save() {
 			$new[ (int) $i ] = $row;
 		}
 	}
+	// The same colour twice can't be sold: keep the first
+	$twice = false;
+	$used  = array();
+	foreach ( array_filter( $existing ) as $row ) {
+		$used[] = sanitize_text_field( $row['name'] );
+	}
+	foreach ( $new as $i => $row ) {
+		$n = sanitize_text_field( $row['name'] );
+		if ( in_array( $n, $used, true ) ) {
+			unset( $new[ $i ] );
+			$twice = true;
+		}
+		$used[] = $n;
+	}
+	$twice       = $twice || count( $used ) !== count( array_unique( $used ) );
 	$has_colours = (bool) array_filter( $existing ) || (bool) $new;
 
 	// Simple ↔ with colours
@@ -440,6 +481,12 @@ function mave_manage_product_save() {
 		}
 	}
 	wc_delete_product_transients( $id );
+	if ( $twice ) {
+		mave_manage_done( 'product', array( 'id' => $id ), 'انحفظ، بس في لونين بنفس الاسم. كل لون لازم يكون إله اسم لحاله.', true );
+	}
+	if ( '' === (string) wc_get_product( $id )->get_price() ) {
+		mave_manage_done( 'product', array( 'id' => $id ), 'انحفظ، بس بدون سعر. الزبونة ما بتقدر تطلبه لحد ما تحطي سعر.', true );
+	}
 	mave_manage_done( 'product', array( 'id' => $id ), 'انحفظ المنتج ✓' );
 }
 

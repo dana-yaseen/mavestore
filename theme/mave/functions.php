@@ -74,10 +74,17 @@ function mave_categories() {
 		'taxonomy'   => 'product_cat',
 		'hide_empty' => false,
 		'exclude'    => array( (int) get_option( 'default_product_cat' ) ),
-		'meta_key'   => 'order',
-		'orderby'    => 'meta_value_num',
 	) );
-	return is_wp_error( $terms ) ? array() : $terms;
+	if ( is_wp_error( $terms ) ) {
+		return array();
+	}
+	// By the store's order. A category the manager just added has no order yet: it goes last.
+	$place = function ( $t ) {
+		$o = get_term_meta( $t->term_id, 'order', true );
+		return '' === $o ? 100000 + $t->term_id : (int) $o;
+	};
+	usort( $terms, fn( $a, $b ) => $place( $a ) <=> $place( $b ) );
+	return $terms;
 }
 
 /** Category image: the one set in the dashboard, else the design's image for that category. */
