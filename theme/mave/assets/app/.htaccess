@@ -1,0 +1,7 @@
+# The free host blocks every file type except pictures and .css for a phone without its cookie,
+# so the two app files are named .css. This gives them their real type.
+<IfModule mod_mime.c>
+<FilesMatch "\.css$">
+ForceType application/manifest+json
+</FilesMatch>
+</IfModule>

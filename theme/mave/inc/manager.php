@@ -675,5 +675,5 @@ function mave_manage_account_save() {
 /* ---------- "Add to home screen": opens like an app ---------- */
 function mave_manage_manifest() {
 	header( 'Content-Type: application/manifest+json; charset=utf-8' );
-	readfile( get_template_directory() . '/assets/app/panel.json' ); // phones that added the app before still ask here
+	readfile( get_template_directory() . '/assets/app/panel.css' ); // phones that added the app before still ask here
 }

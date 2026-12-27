@@ -360,8 +360,8 @@ add_filter( 'get_site_icon_url', function ( $url, $size ) {
 }, 10, 2 );
 add_action( 'wp_head', function () {
 	echo '<meta name="apple-mobile-web-app-title" content="MAVE"><meta name="application-name" content="MAVE">' . "\n";
-	echo '<link rel="manifest" href="' . esc_url( get_template_directory_uri() . '/assets/app/store.json' ) . '">' . "\n";
+	echo '<link rel="manifest" crossorigin="use-credentials" href="' . esc_url( get_template_directory_uri() . '/assets/app/store.css' ) . '">' . "\n";
 } );
 add_action( 'login_head', function () { // the manager may add the app from the sign-in page
-	echo '<meta name="apple-mobile-web-app-title" content="MAVE"><link rel="manifest" href="' . esc_url( get_template_directory_uri() . '/assets/app/panel.json' ) . '">' . "\n";
+	echo '<meta name="apple-mobile-web-app-title" content="MAVE"><link rel="manifest" crossorigin="use-credentials" href="' . esc_url( get_template_directory_uri() . '/assets/app/panel.css' ) . '">' . "\n";
 } );
