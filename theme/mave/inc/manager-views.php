@@ -140,9 +140,9 @@ function mave_manage_render() {
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="MAVE">
 <title>إدارة المتجر — MAVE</title>
-<link rel="manifest" crossorigin="use-credentials" href="<?php echo esc_url( mave_manage_url( 'manifest' ) ); ?>">
-<link rel="icon" sizes="192x192" href="<?php echo esc_url( mave_img( 'app-192.png' ) ); ?>">
-<link rel="apple-touch-icon" href="<?php echo esc_url( mave_img( 'app-180.png' ) ); ?>">
+<link rel="manifest" href="<?php echo esc_url( $uri . '/assets/app/panel.json' ); // a plain file: the host blocks PHP pages for a phone that sends no cookie ?>">
+<link rel="icon" sizes="192x192" href="<?php echo esc_url( mave_img( 'mave-app-192.png' ) ); ?>">
+<link rel="apple-touch-icon" href="<?php echo esc_url( mave_img( 'mave-app-180.png' ) ); ?>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600&family=Tajawal:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="<?php echo esc_url( $uri . '/assets/manage.css?v=' . $ver( 'assets/manage.css' ) ); ?>">

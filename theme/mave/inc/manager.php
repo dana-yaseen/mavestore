@@ -665,20 +665,5 @@ function mave_manage_account_save() {
 /* ---------- "Add to home screen": opens like an app ---------- */
 function mave_manage_manifest() {
 	header( 'Content-Type: application/manifest+json; charset=utf-8' );
-	echo wp_json_encode( array(
-		'name'             => 'MAVE — إدارة المتجر',
-		'short_name'       => 'MAVE',
-		'lang'             => 'ar',
-		'dir'              => 'rtl',
-		'start_url'        => mave_manage_url(),
-		'scope'            => home_url( '/' ),
-		'display'          => 'standalone',
-		'background_color' => '#F8F5F0',
-		'theme_color'      => '#F8F5F0',
-		'icons'            => array(
-			array( 'src' => mave_img( 'app-192.png' ), 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'any' ),
-			array( 'src' => mave_img( 'app-512.png' ), 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any' ),
-			array( 'src' => mave_img( 'app-512.png' ), 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'maskable' ),
-		),
-	), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
+	readfile( get_template_directory() . '/assets/app/panel.json' ); // phones that added the app before still ask here
 }

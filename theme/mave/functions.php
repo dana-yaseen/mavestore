@@ -354,8 +354,12 @@ add_filter( 'get_site_icon_url', function ( $url, $size ) {
 	if ( $url && false === strpos( $url, 'images/w-logo' ) ) { // not WordPress's own W
 		return $url;
 	}
-	return mave_img( $size <= 48 ? 'tab-48.png' : ( $size <= 180 ? 'app-180.png' : ( $size <= 192 ? 'app-192.png' : 'app-512.png' ) ) );
+	return mave_img( $size <= 48 ? 'tab-48.png' : ( $size <= 180 ? 'mave-app-180.png' : ( $size <= 192 ? 'mave-app-192.png' : 'mave-app-512.png' ) ) );
 }, 10, 2 );
 add_action( 'wp_head', function () {
 	echo '<meta name="apple-mobile-web-app-title" content="MAVE"><meta name="application-name" content="MAVE">' . "\n";
+	echo '<link rel="manifest" href="' . esc_url( get_template_directory_uri() . '/assets/app/store.json' ) . '">' . "\n";
+} );
+add_action( 'login_head', function () { // the manager may add the app from the sign-in page
+	echo '<meta name="apple-mobile-web-app-title" content="MAVE"><link rel="manifest" href="' . esc_url( get_template_directory_uri() . '/assets/app/panel.json' ) . '">' . "\n";
 } );

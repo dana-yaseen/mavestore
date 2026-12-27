@@ -10,7 +10,7 @@ import argparse, ftplib, getpass, io, os, re, secrets, sys, time, webbrowser
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 THEME = os.path.join(os.path.dirname(HERE), "theme", "mave")
-TEXT = (".php", ".css", ".js")
+TEXT = (".php", ".css", ".js", ".json")
 
 
 def merge_htaccess(old, new):
@@ -101,6 +101,8 @@ def main():
         print(f"\r[{i}/{len(files)}] {f:<50}", end="", flush=True)
     mkdirs("wp-content/mu-plugins")
     put(os.path.join(THEME, "mu", "mave-cache.php"), "wp-content/mu-plugins/mave-cache.php")
+    for name in ("apple-touch-icon.png", "apple-touch-icon-precomposed.png"):  # iPhones also look for these by name
+        put(os.path.join(THEME, "assets", "img", "mave-app-180.png"), name)
     print(f"\nTHEME: {sent} files sent")
 
     old = b""

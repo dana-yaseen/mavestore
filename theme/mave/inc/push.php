@@ -204,7 +204,7 @@ self.addEventListener('push', function (e) {
 	var d = {};
 	try { d = e.data.json(); } catch (x) {}
 	e.waitUntil(self.registration.showNotification(d.title || 'MAVE', {
-		body: d.body || '', icon: <?php echo wp_json_encode( mave_img( 'app-192.png' ) ); ?>, badge: <?php echo wp_json_encode( mave_img( 'app-192.png' ) ); ?>,
+		body: d.body || '', icon: <?php echo wp_json_encode( mave_img( 'mave-app-192.png' ) ); ?>, badge: <?php echo wp_json_encode( mave_img( 'mave-app-192.png' ) ); ?>,
 		tag: d.tag || 'mave', renotify: true, dir: 'rtl', lang: 'ar', data: { url: d.url }
 	}));
 });
