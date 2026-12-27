@@ -252,7 +252,7 @@ function mave_photo_save( $img, $file ) {
 foreach ( array( 'thumbnail', 'gallery_thumbnail' ) as $mave_size ) {
 	add_filter( 'woocommerce_get_image_size_' . $mave_size, function () use ( $mave_size ) {
 		$w = 'thumbnail' === $mave_size ? 800 : 240;
-		return array( 'width' => $w, 'height' => '', 'crop' => 0 );
+		return array( 'width' => $w, 'height' => 9999, 'crop' => 0 ); // a number, not '': WordPress stops with an error on '' for photos that aren't square
 	} );
 }
 // A phone photo can be 4000 px wide: 1600 is plenty for the store and saves space
