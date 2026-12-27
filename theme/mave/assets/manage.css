@@ -259,3 +259,4 @@ h1, h2, .m-name { font-family: "El Messiri", Tajawal, serif; font-weight: 600; m
 .m-nudge strong { display: block; font-size: 15px; color: var(--ink); }
 
 .m-btn.is-busy { opacity: .7; }
+.m-fold > .m-btn.is-block { width: calc(100% - 32px); margin: 4px 16px 16px; }

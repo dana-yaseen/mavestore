@@ -100,5 +100,32 @@ function mave_m_view_vault() {
 		</section>
 		<div class="m-savebar"><button class="m-btn is-primary is-block" data-saving="عم يحفظ…">حفظ</button></div>
 	</form>
+	<h2 class="m-h2">كيف بتغيّريهم؟</h2>
+	<details class="m-card m-fold">
+		<summary>كلمة سر المتجر<?php echo mave_mi( 'next', 18 ); // phpcs:ignore ?></summary>
+		<p>هاي اللي بتدخلي فيها على هاي اللوحة. بتتغيّر من هون، وما بتأثر على الموقع.</p>
+		<a class="m-btn is-block" href="<?php echo esc_url( mave_manage_url( 'account' ) ); ?>">تغيير كلمة سر المتجر</a>
+	</details>
+	<details class="m-card m-fold">
+		<summary>كلمة سر الدخول على InfinityFree<?php echo mave_mi( 'next', 18 ); // phpcs:ignore ?></summary>
+		<p>تغييرها ما بيأثر على الموقع.</p>
+		<ol class="m-ol">
+			<li>ادخلي على حساب الاستضافة من الزر تحت.</li>
+			<li>اضغطي على إيميلك فوق، واختاري <strong>Manage Authentication</strong>.</li>
+			<li>من <strong>Password Login</strong> غيّري كلمة السر.</li>
+			<li>ارجعي لهون واحفظي الجديدة.</li>
+		</ol>
+		<a class="m-btn is-block" href="https://dash.infinityfree.com/" target="_blank" rel="noopener">افتحي InfinityFree</a>
+	</details>
+	<details class="m-card m-fold">
+		<summary>كلمة سر الاستضافة<?php echo mave_mi( 'next', 18 ); // phpcs:ignore ?></summary>
+		<p><strong>لا تغيّريها لحالك.</strong> الموقع بيستعملها، وإذا تغيّرت بيوقف لحد ما تنحط الجديدة بملف الإعدادات.</p>
+		<p>إذا لازم تتغيّر، احكي مع اللي عملتلك الموقع قبل. وإذا تغيّرت بالغلط ووقف الموقع:</p>
+		<ol class="m-ol">
+			<li>من حساب الاستضافة افتحي <strong>File Manager</strong>، وبعدها مجلد <span dir="ltr">htdocs</span>.</li>
+			<li>افتحي ملف <span dir="ltr">wp-config.php</span> للتعديل، ولاقي السطر اللي فيه <span dir="ltr">DB_PASSWORD</span>.</li>
+			<li>غيّري كلمة السر القديمة بالجديدة بين علامتين التنصيص بس، واحفظي.</li>
+		</ol>
+	</details>
 	<?php
 }
