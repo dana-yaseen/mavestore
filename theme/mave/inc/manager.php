@@ -102,6 +102,11 @@ add_action( 'template_redirect', function () {
 		mave_manage_handle_post();
 		exit;
 	}
+	mave_visit_note();
+	if ( 'backup' === $v || 'calendar' === $v ) {
+		'backup' === $v ? mave_backup_send() : mave_free_ics();
+		exit;
+	}
 	mave_manage_render();
 	exit;
 }, 1 );

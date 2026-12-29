@@ -33,6 +33,8 @@ function mave_mi( $name, $size = 22 ) {
 		'search'   => '<path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/>',
 		'pin'      => '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
 		'lock'     => '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+		'calendar' => '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
+		'download' => '<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>',
 		'x'        => '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
 	);
 	return '<svg class="mi" width="' . (int) $size . '" height="' . (int) $size . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . ( $p[ $name ] ?? '' ) . '</svg>';
@@ -119,9 +121,9 @@ function mave_manage_render() {
 		'orders'   => array( 'الطلبات', 'orders', array( 'orders', 'order' ) ),
 		'products' => array( 'المنتجات', 'products', array( 'products', 'product' ) ),
 		'cats'     => array( 'الأقسام', 'cats', array( 'cats', 'cat' ) ),
-		'more'     => array( 'المزيد', 'more', array( 'more', 'delivery', 'account', 'site', 'pages', 'page', 'picks', 'notify', 'mail', 'hosting', 'vault', 'demo' ) ),
+		'more'     => array( 'المزيد', 'more', array( 'more', 'delivery', 'account', 'site', 'pages', 'page', 'picks', 'notify', 'mail', 'hosting', 'vault', 'demo', 'free' ) ),
 	);
-	$views = array( 'home', 'orders', 'order', 'products', 'product', 'cats', 'cat', 'more', 'delivery', 'account', 'site', 'pages', 'page', 'picks', 'notify', 'mail', 'hosting', 'vault', 'demo' );
+	$views = array( 'home', 'orders', 'order', 'products', 'product', 'cats', 'cat', 'more', 'delivery', 'account', 'site', 'pages', 'page', 'picks', 'notify', 'mail', 'hosting', 'vault', 'demo', 'free' );
 	if ( ! in_array( $v, $views, true ) ) {
 		$v = 'home';
 	}
@@ -216,6 +218,7 @@ function mave_m_view_home() {
 
 	<a class="m-btn is-primary is-block" href="<?php echo esc_url( mave_manage_url( 'product', array( 'new' => 1 ) ) ); ?>"><?php echo mave_mi( 'plus', 20 ); // phpcs:ignore ?> إضافة منتج جديد</a>
 
+	<?php mave_m_free_nudge(); ?>
 	<a class="m-card m-nudge" href="<?php echo esc_url( mave_manage_url( 'notify' ) ); ?>" data-push-nudge hidden><?php echo mave_mi( 'bell' ); // phpcs:ignore ?><span><strong>فعّلي إشعارات الطلبات</strong>عشان يوصلك كل طلب على هالجوال</span><?php echo mave_mi( 'next', 18 ); // phpcs:ignore ?></a>
 
 	<h2 class="m-h2">آخر الطلبات <a href="<?php echo esc_url( mave_manage_url( 'orders', array( 's' => 'all' ) ) ); ?>">الكل</a></h2>
@@ -720,6 +723,7 @@ function mave_m_view_more() {
 		array( 'page', 'صفحات المتجر', 'من نحن، سياسة الإرجاع، الأسئلة، تواصل معنا', mave_manage_url( 'pages' ) ),
 		array( 'user', 'حسابي وكلمة السر', 'اسمك، إيميلك وتغيير كلمة السر', mave_manage_url( 'account' ) ),
 		array( 'mail', 'إيميل المتجر', 'عشان «نسيت كلمة السر» توصلك', mave_manage_url( 'mail' ) ),
+		array( 'calendar', 'الاستضافة المجانية والنسخ', 'شروطها، تذكير بالزيارة، ونسخة احتياطية', mave_manage_url( 'free' ) ),
 		array( 'server', 'ترقية الاستضافة', 'إذا المساحة المجانية ما عادت تكفّي', mave_manage_url( 'hosting' ) ),
 		array( 'lock', 'كلمات سر الاستضافة', 'محفوظين ومقفولين بكلمة سر المتجر', mave_manage_url( 'vault' ) ),
 	);
